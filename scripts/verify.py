@@ -8,7 +8,7 @@ Checks, each independent of the code that produced the numbers:
      data.json with a separate implementation, and compare.
   2. The narrative types no figures of its own: every number is a {placeholder}
      resolved from data.json facts or a sourced external fact. Allowed literals:
-     years, quarter names, and the supervisory thresholds 100%, 10%, 5% and 3%.
+     years, quarter names, and the supervisory thresholds 100%, 10%, 9%, 8%, 5%, 4% and 3%.
   3. Every placeholder resolves to a non-empty value, and every external fact
      has a source URL.
   4. report.html carries exactly the series in data.json, and no unfilled
@@ -25,7 +25,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_report import TOKEN, fill  # noqa: E402
 
 TOL = 0.05
-ALLOWED = re.compile(r"\b(19|20)\d{2}\b|\bQ[1-4]\b|\b(100|10|5|3)%")
+# Supervisory thresholds: Texas ratio 100%; PCA total risk-based 10% (well) and
+# 8% (adequate); leverage 5% (well) and 4% (adequate); CBLR 9%; state minimums like 3%.
+ALLOWED = re.compile(r"\b(19|20)\d{2}\b|\bQ[1-4]\b|\b(100|10|9|8|5|4|3)%")
 
 
 def f0(v):

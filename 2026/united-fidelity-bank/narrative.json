@@ -1,0 +1,48 @@
+{
+  "headline": "United Fidelity's problem loans went from {nonaccrual_prev_m:usd} to {nonaccrual_last_m:usd} in one quarter, after three years of paying more for deposits than it earned",
+  "title": "How United Fidelity Bank failed",
+  "dek": "The OCC closed the Evansville, Indiana, savings bank on {closed:date}. For almost five years its call reports showed few bad loans; then, in {last_quarter}, nonaccrual loans reached {npl_ratio_last:pct1} of the loan book and a {net_income_last_m:usdabs} loss took it from well capitalized to undercapitalized. First Citizens took the deposits and branches; the FDIC estimates the failure will cost the insurance fund {est_cost_m:usd}.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them. Above 100%, the bad assets are bigger than the cushion. United Fidelity's stayed in single digits for nineteen quarters and was {texas_prev:pct1} in {prev_quarter}. In {last_quarter}, its last call report before failure, it was {texas_last:pct1}. The warning arrived all at once."
+    },
+    "credit": {
+      "h2": "Problem loans went from {nonaccrual_prev_m:usd} to {nonaccrual_last_m:usd} in one quarter",
+      "p": "Nonaccrual loans, the ones on which the bank had stopped expecting interest, rose to {npl_ratio_last:pct1} of all loans in {last_quarter}, from {npl_ratio_prev:pct1} a quarter earlier. The bank set aside {provision_last_m:usd} for losses and charged off {net_chargeoffs_last_m:usd}, which used up nearly all of its {allowance_prev_m:usd} allowance. Reserves ended at {allowance_last_m:usd}, enough to cover {coverage_last:pct1} of problem loans. Most of the book was one kind of loan: multifamily real estate made up {multifamily_share_last:pct1} of loans."
+    },
+    "margin": {
+      "h2": "It paid more for deposits than it earned for {nim_negative_quarters:int} straight quarters",
+      "p": "Interest-bearing deposits cost {deposit_cost_first:pct2} a year in {first_quarter} and {deposit_cost_last:pct2} in {last_quarter}, while earning assets yielded only {asset_yield_last:pct2} at the end. From {nim_negative_since} on, interest expense exceeded interest income every quarter; net interest income for 2024 was {net_int_inc_2024_m:usd}. Noninterest income of {nonint_inc_2024_m:usd} that year kept some quarters profitable."
+    },
+    "funding": {
+      "h2": "Brokered deposits funded up to {brokered_peak:pct1} of the bank",
+      "p": "Non-interest-bearing deposits, the cheapest funding a bank has, were only {noninterest_first:pct1} of deposits at the start and {noninterest_last:pct1} at the end. As assets more than doubled, from {assets_first_m:usd} to a peak of {assets_peak_m:usd} in {assets_peak_quarter}, the bank leaned on brokered deposits. They peaked at {brokered_peak:pct1} of deposits in {brokered_peak_quarter} and were {brokered_last:pct1} at the last report."
+    },
+    "income": {
+      "h2": "One quarter's loss was {net_income_last_m:usdabs}",
+      "p": "United Fidelity earned {net_income_2022_m:usd} in 2022. As its margin turned negative, earnings fell to {net_income_2023_m:usd} in 2023 and {net_income_2024_m:usd} in 2024, then a loss of {net_income_2025_m:usdabs} in 2025. In {last_quarter} it lost {net_income_last_m:usdabs}; a {worst_tax_m:usdabs} tax benefit cushioned a {worst_pretax_m:usdabs} pre-tax loss."
+    },
+    "capital": {
+      "h2": "One quarter took it from well capitalized to undercapitalized",
+      "p": "Regulators call a bank well capitalized when its total risk-based capital ratio is at least 10% and its leverage ratio at least 5%. United Fidelity's equity grew from {equity_first_m:usd} to {equity_prev_m:usd} by {prev_quarter}, when its total risk-based ratio was {trbc_prev:pct2}. The {last_quarter} loss cut equity to {equity_last_m:usd}. Total risk-based capital fell to {trbc_last:pct2}, below the 8% minimum for an adequately capitalized bank, and leverage to {leverage_last:pct2}."
+    },
+    "resolution": {
+      "h2": "The FDIC expects to lose about {cost_pct_assets:pct0} of the bank's assets",
+      "p": "First-Citizens Bank & Trust Company assumed substantially all deposits and agreed to buy substantially all assets, and the bank's {ext.branches} branches reopen as First Citizens branches. The FDIC estimates the cost to the Deposit Insurance Fund at {est_cost_m:usd}, against {fdic_assets_m:usd} of assets."
+    }
+  },
+  "annotations": [
+    {"chart": "margin", "series": "nim", "quarter": "Q2 2023", "text": "Margin turns\nnegative", "dx": 16, "dy": 36, "anchor": "start"},
+    {"chart": "funding", "series": "brokered_share", "quarter": "Q4 2023", "text": "Peak {brokered_peak:pct1}", "dx": 16, "dy": -20, "anchor": "start"}
+  ],
+  "timeline_h2": "Regulators had flagged the problems",
+  "timeline": [
+    {"date": "2023-10-31", "text": "The OCC issues a consent order against the bank for unsafe or unsound practices in governance and risk management, credit underwriting and administration, liquidity risk and interest rate risk.", "url": "https://occ.gov/news-issuances/news-releases/2023/nr-occ-2023-126.html"},
+    {"date": "2024-06-18", "text": "The Federal Reserve Bank of Chicago signs a written agreement with the bank's holding companies, Pedcor Financial, Pedcor Financial Bancorp and Fidelity Federal Bancorp, barring dividends without approval and requiring a plan to improve the bank's earnings and condition.", "url": "https://federalreserve.gov/newsevents/pressreleases/files/enf20240625a1.pdf"},
+    {"date": "2026-11-27", "text": "The OCC closes the bank and names the FDIC receiver. First Citizens assumes substantially all deposits and buys substantially all assets.", "url": "https://www.fdic.gov/news/press-releases/2026/first-citizens-bank-trust-company-raleigh-north-carolina-assumes"}
+  ],
+  "notes": [],
+  "external": {
+    "branches": {"value": "22", "label": "United Fidelity branches reopening as First Citizens (FDIC press release)", "url": "https://www.fdic.gov/news/press-releases/2026/first-citizens-bank-trust-company-raleigh-north-carolina-assumes"}
+  }
+}

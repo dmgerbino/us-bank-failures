@@ -10,5 +10,18 @@
     "headline": "Nano Banc lost $75.3 million in 2025 as problem loans reached a quarter of its book, and its capital fell below the well-capitalized line in Q4 2025",
     "added": "2026-11-28",
     "published_at": "2026-11-28T00:01:00-05:00"
+  },
+  {
+    "slug": "2026/united-fidelity-bank",
+    "year": 2026,
+    "bank": "United Fidelity Bank, fsb",
+    "city": "Evansville",
+    "state": "IN",
+    "closed": "2026-11-27",
+    "acquirer": "First-Citizens Bank & Trust Company",
+    "headline": "United Fidelity's problem loans went from $16.2 million to $2.16 billion in one quarter, after three years of paying more for deposits than it earned",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:06:53-05:00",
+    "preliminary": true
   }
 ]

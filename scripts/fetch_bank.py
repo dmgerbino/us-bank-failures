@@ -202,6 +202,32 @@ def facts_from(qs, failure):
     f["leverage_below_quarter"] = qs[below]["quarter"] if below is not None else None
     f["leverage_min"] = min(v for v in lev if v is not None)
     f["leverage_min_quarter"] = qs[trough("leverage_ratio")]["quarter"]
+    # Loan mix at the last report (share of gross loans).
+    r = qs[-1]["raw"]
+    for key, field in (("multifamily", "LNREMULT"), ("nonres_cre", "LNRENRES"), ("construction", "LNRECONS"),
+                       ("residential", "LNRERES"), ("ci", "LNCI"), ("consumer", "LNCON")):
+        f[f"{key}_share_last"] = pct(n(r.get(field)), n(r.get("LNLSGR")))
+    # The quarter before the last, for one-quarter collapses.
+    if len(qs) > 1:
+        pm = qs[-2]["metrics"]
+        f.update({"prev_quarter": qs[-2]["quarter"], "texas_prev": pm["texas_ratio"],
+                  "nonaccrual_prev_m": pm["nonaccrual_m"], "allowance_prev_m": pm["allowance_m"],
+                  "leverage_prev": pm["leverage_ratio"], "trbc_prev": pm["total_rbc_ratio"],
+                  "npl_ratio_prev": pm["npl_ratio"]})
+    f["net_chargeoffs_last_m"] = qs[-1]["metrics"]["net_chargeoffs_m"]
+    f["provision_last_m"] = qs[-1]["metrics"]["provision_m"]
+    f["net_income_last_m"] = qs[-1]["metrics"]["net_income_m"]
+    trbc = [v for v in s("total_rbc_ratio") if v is not None]
+    if trbc:
+        f["trbc_first"] = qs[0]["metrics"]["total_rbc_ratio"]
+        f["trbc_peak"] = max(trbc)
+    # Negative net interest margin: how many quarters, and since when (if it lasted to the end).
+    nims = s("nim")
+    f["nim_negative_quarters"] = sum(1 for v in nims if v is not None and v < 0)
+    k = len(nims)
+    while k > 0 and nims[k - 1] is not None and nims[k - 1] < 0:
+        k -= 1
+    f["nim_negative_since"] = qs[k]["quarter"] if k < len(nims) else None
     # Calendar-year totals for full years in the window ($ millions), e.g. net_income_2025_m.
     years = {}
     for q in qs:
@@ -210,7 +236,8 @@ def facts_from(qs, failure):
         if len(qq) != 4:
             continue
         for key, field in (("net_income", "NETINC"), ("provision", "ELNATR"), ("nonint_exp", "NONIX"),
-                           ("tax", "ITAX"), ("net_chargeoffs", "NTLNLS")):
+                           ("tax", "ITAX"), ("net_chargeoffs", "NTLNLS"), ("nonint_inc", "NONII"),
+                           ("net_int_inc", "NIM")):
             f[f"{key}_{y}_m"] = round(sum(x["quarterly"][field] for x in qq) / 1000, 3)
     # The worst quarter, line by line ($ millions).
     wq = qs[worst]["quarterly"]
