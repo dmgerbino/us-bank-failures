@@ -1,0 +1,67 @@
+{
+  "headline": "Community Bank and Trust - West Georgia tripled in size in four years, and the loans it added went bad; the FDIC expects to lose {cost_pct_assets:pct0} of its assets",
+  "title": "How Community Bank and Trust - West Georgia failed",
+  "dek": "Georgia regulators closed the LaGrange bank on {closed:date}. After its equity was rebuilt in 2022 and 2023, its assets grew from {assets_first_m:usd} to {assets_last_m:usd}, and problem loans grew faster. The FDIC's inspector general blamed deficient oversight of an aggressive growth strategy. Anchor Bank took the insured deposits; the FDIC estimates the cost to the insurance fund at {est_cost_m:usd}.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. This bank's was already {texas_first:pct1} in {first_quarter}, fell as its equity was rebuilt, then crossed 100% in {texas_cross_100} as the growth turned sour. In {last_quarter}, after a loss wiped out most of its equity, it reached {texas_last:pct0}."
+    },
+    "credit": {
+      "h2": "Problem loans grew with the balance sheet",
+      "p": "Nonaccrual loans went from {nonaccrual_first_m:usd} in {first_quarter} to a peak of {nonaccrual_peak_m:usd} in {nonaccrual_peak_quarter}, and were {npl_ratio_last:pct1} of loans at the end. The bank charged off {net_chargeoffs_2025_m:usd} in 2025 alone. The inspector general found it had originated and acquired a large volume of low-quality loans; commercial and industrial loans were {ci_share_last:pct1} of the book."
+    },
+    "margin": {
+      "h2": "Higher deposit costs squeezed the margin",
+      "p": "Interest-bearing deposits cost {deposit_cost_first:pct2} in {first_quarter} and {deposit_cost_last:pct2} in {last_quarter}. Earning assets yielded {asset_yield_last:pct2} at the end, but net interest margin still fell from {nim_first:pct2} to {nim_last:pct2}."
+    },
+    "funding": {
+      "h2": "Growth was funded with interest-bearing deposits",
+      "p": "Non-interest-bearing accounts fell from {noninterest_first:pct1} of deposits to {noninterest_last:pct1} as the bank grew. It used little brokered money; brokered deposits peaked at {brokered_peak:pct1}."
+    },
+    "income": {
+      "h2": "Costs grew faster than the bank",
+      "p": "Noninterest expense rose from {nonint_exp_2022_m:usd} in 2022 to {nonint_exp_2025_m:usd} in 2025, and loan loss provisions from almost nothing to {provision_2025_m:usd}. The bank still reported a profit of {net_income_2025_m:usd} for 2025, then lost {worst_net_income_m:usdabs} in {worst_quarter}, its last report before closing."
+    },
+    "capital": {
+      "h2": "It started undercapitalized and ended almost without capital",
+      "p": "Regulators call a bank well capitalized when its leverage ratio is at least 5% and its total risk-based capital ratio at least 10%. In {first_quarter} this bank's leverage ratio was only {leverage_first:pct2}. Rebuilt equity lifted it to a peak of {leverage_peak:pct2} in {leverage_peak_quarter}, but growth and losses wore it down. In {last_quarter} equity fell from {equity_prev_m:usd} to {equity_last_m:usd}, leaving leverage at {leverage_last:pct2} and total risk-based capital at {trbc_last:pct2}."
+    },
+    "resolution": {
+      "h2": "Only insured deposits moved",
+      "p": "Anchor Bank of Palm Beach Gardens, Florida, assumed substantially all insured deposits and some assets, and the bank's three branches reopened as Anchor branches. About {ext.uninsured} of deposits were above the insurance limit and stayed with the FDIC receivership. The FDIC estimates the cost to the Deposit Insurance Fund at {est_cost_m:usd}."
+    }
+  },
+  "annotations": [
+    {
+      "chart": "capital",
+      "series": "leverage_ratio",
+      "quarter": "Q1 2024",
+      "text": "Peak after\nequity rebuilt",
+      "dx": -16,
+      "dy": -28,
+      "anchor": "end",
+      "wide_only": true
+    }
+  ],
+  "timeline_h2": "What regulators found",
+  "timeline": [
+    {
+      "date": "2026-05-01",
+      "text": "The Georgia Department of Banking and Finance closes the bank and names the FDIC receiver. Anchor Bank assumes the insured deposits.",
+      "url": "https://www.fdic.gov/news/press-releases/2026/anchor-bank-assumes-insured-deposits-community-bank-and-trust-west-georgia"
+    },
+    {
+      "date": "2026-11-03",
+      "text": "The FDIC's inspector general publishes a material loss review. It finds deficient management and board oversight of an aggressive growth strategy, weak risk management and controls, and a large volume of low-quality problem assets, and recommends the FDIC improve how it handles government-guaranteed loans.",
+      "url": "https://www.fdicoig.gov/news/summary-announcements/material-loss-review-community-bank-trust-west-georgia"
+    }
+  ],
+  "notes": [],
+  "external": {
+    "uninsured": {
+      "value": "$27 million",
+      "label": "Deposits above the insurance limit at closing (FDIC press release)",
+      "url": "https://www.fdic.gov/news/press-releases/2026/anchor-bank-assumes-insured-deposits-community-bank-and-trust-west-georgia"
+    }
+  }
+}

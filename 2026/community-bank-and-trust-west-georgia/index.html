@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var t=null;try{t=localStorage.getItem("usbf-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Community Bank and Trust - West Georgia failed</title>
+<meta name="description" content="Community Bank and Trust - West Georgia tripled in size in four years, and the loans it added went bad; the FDIC expects to lose 32% of its assets">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Dark is the default; light applies only when the reader picks it. */
+:root {
+  font-size: 16px;
+  --color-base:#000000; --color-surface:#0D0D0D; --color-border:#1F1F1F;
+  --color-secondary:#5B9BD5; --color-secondary-lt:#0A1520;
+  --color-accent:#FF6B52; --color-accent-lt:#1A0A08;
+  --color-text:#F0EDEA; --color-text-muted:#888580;
+  --color-warning:#F5A623; --color-warning-lt:#120A00;
+  --grid:#161616; --toggle-track:#1F1F1F; --toggle-knob:#F0EDEA;
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:32px; --space-xl:48px; --space-2xl:64px;
+  --sans:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --color-base:#F7F6F3; --color-surface:#FFFFFF; --color-border:#E2DFD8;
+  --color-secondary:#2C4A6E; --color-secondary-lt:#EDF2F9;
+  --color-accent:#C8412D; --color-accent-lt:#FDECEA;
+  --color-text:#1A1918; --color-text-muted:#5C5750;
+  --color-warning:#7A4F00; --color-warning-lt:#FFF4DC;
+  --grid:#ECE9E3; --toggle-track:#E2DFD8; --toggle-knob:#FFFFFF;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+html { background: var(--color-base); }
+body {
+  margin: 0; background: var(--color-base); color: var(--color-text);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.page { max-width: 760px; margin: 0 auto; padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-md); }
+.byline { font-size: .875rem; color: var(--color-text-muted); }
+.theme { display: flex; align-items: center; gap: var(--space-xs); font-size: .875rem; color: var(--color-text-muted); }
+.toggle { position: relative; display: inline-block; width: 52px; height: 28px; cursor: pointer; flex: none; }
+.toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.toggle-track { position: absolute; inset: 0; border-radius: 14px; background: var(--toggle-track); border: 1px solid var(--color-border); }
+.toggle-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--toggle-knob); border: 1px solid var(--color-border); transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.toggle input:checked + .toggle-track::after { transform: translateX(24px); }
+.toggle input:focus-visible + .toggle-track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.953rem, 6vw, 3.052rem); }
+h2 { font-size: 1.563rem; }
+.dek { font-size: 1.25rem; line-height: 1.45; color: var(--color-text-muted); margin: var(--space-sm) 0 0; max-width: 62ch; }
+section { padding-top: var(--space-xl); }
+section p { max-width: 64ch; margin: var(--space-sm) 0 0; }
+figure { margin: var(--space-md) 0 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: var(--space-sm) var(--space-sm) var(--space-xs); }
+figcaption { font-size: .875rem; color: var(--color-text-muted); padding-bottom: var(--space-xs); }
+.chart { width: 100%; min-height: 240px; touch-action: pan-y; }
+.chart svg { display: block; }
+.readout { font-size: .875rem; color: var(--color-text-muted); min-height: 1.5em; margin: 0; padding-top: var(--space-xs); border-top: 1px solid var(--color-border); }
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--color-text-muted); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .zero { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .threshold { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .note-line { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .note { fill: var(--color-text); }
+/* A halo in the chart's background colour keeps labels readable where a line passes behind them. */
+svg .note, svg .th-label { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
+svg .rule { stroke: var(--color-text-muted); stroke-width: 1; }
+.hero figure { margin-top: var(--space-lg); }
+.split { margin-top: var(--space-sm); }
+.split-row + .split-row { margin-top: var(--space-md); }
+.split-title { font-size: .875rem; color: var(--color-text-muted); margin: 0 0 var(--space-xs); }
+.bar { display: flex; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border); }
+.seg.keep { background: var(--color-secondary); }
+.seg.lose { background: var(--color-accent); }
+.seg.hatch { background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 8px); }
+.seg.dim { background: var(--color-accent); opacity: .35; }
+.legend { display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs); font-size: .875rem; }
+.legend div { color: var(--color-text-muted); }
+.legend strong { display: block; font-size: 1rem; color: var(--color-text); font-weight: 600; }
+.legend .right { text-align: right; }
+ol.timeline { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-left: 2px solid var(--color-border); }
+ol.timeline li { position: relative; padding: 0 0 var(--space-sm) var(--space-md); max-width: 64ch; }
+ol.timeline li::before { content: ''; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+ol.timeline time { display: block; font-size: .875rem; color: var(--color-text-muted); }
+table.data { width: 100%; border-collapse: collapse; font-size: .875rem; margin-top: var(--space-sm); }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+details.tbl { margin-top: var(--space-xs); font-size: .875rem; }
+details.tbl summary { cursor: pointer; color: var(--color-secondary); }
+.tbl-wrap { overflow-x: auto; }
+footer { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-text-muted); }
+footer h2 { font-family: var(--sans); font-size: 1rem; color: var(--color-text); font-weight: 600; }
+footer p, footer ul { max-width: 68ch; margin: var(--space-xs) 0 var(--space-md); }
+footer ul { padding-left: var(--space-sm); }
+footer li + li { margin-top: var(--space-xs); }
+</style>
+<!-- pub:og -->
+<meta name="author" content="David Gerbino">
+<meta property="article:author" content="David Gerbino">
+<meta property="article:published_time" content="2026-11-28T02:18:11-05:00">
+<meta property="article:modified_time" content="2026-11-28T02:19:52-05:00">
+<meta property="og:updated_time" content="2026-11-28T02:19:52-05:00">
+<meta name="publish_date" content="2026-11-28T02:18:11-05:00">
+<meta property="og:publish_date" content="2026-11-28T02:18:11-05:00">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="U.S. Bank Failures">
+<meta property="og:title" content="Community Bank and Trust - West Georgia failure, May 1, 2026">
+<meta property="og:description" content="Community Bank and Trust - West Georgia tripled in size in four years, and the loans it added went bad; the FDIC expects to lose 32% of its assets">
+<meta property="og:url" content="https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/">
+<meta property="og:image" content="https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/og.png?v=20261128T021952-1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Community Bank and Trust - West Georgia failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Community Bank and Trust - West Georgia failure, May 1, 2026">
+<meta name="twitter:description" content="Community Bank and Trust - West Georgia tripled in size in four years, and the loans it added went bad; the FDIC expects to lose 32% of its assets">
+<meta name="twitter:image" content="https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/og.png?v=20261128T021952-1">
+<meta name="twitter:image:alt" content="Community Bank and Trust - West Georgia failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
+<!-- /pub:og -->
+<link rel="canonical" href="https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Community Bank and Trust - West Georgia failure, May 1, 2026", "description": "Community Bank and Trust - West Georgia tripled in size in four years, and the loans it added went bad; the FDIC expects to lose 32% of its assets", "datePublished": "2026-11-28T02:18:11-05:00", "dateModified": "2026-11-28T02:19:52-05:00", "url": "https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/", "image": "https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/og.png", "author": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "about": {"@type": "BankOrCreditUnion", "name": "Community Bank and Trust - West Georgia", "address": "LaGrange, GA"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Community Bank and Trust - West Georgia call report series", "description": "Quarterly call report figures for Community Bank and Trust - West Georgia before its failure.", "url": "https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/", "creator": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/data.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/data.csv"}]}</script>
+</head>
+<body>
+<style>
+.pub-nav{max-width:760px;margin:0 auto;padding:12px 16px 0;font:600 .875rem/1.4 var(--sans,system-ui,-apple-system,sans-serif)}
+.pub-nav a{color:var(--color-secondary,#2C4A6E)}
+.pub-pre{max-width:760px;margin:8px auto 0;padding:0 16px;font:.875rem/1.5 var(--sans,system-ui,sans-serif);color:var(--color-warning,#7A4F00)}
+.pub-pre span{display:block;background:var(--color-warning-lt,#FFF4DC);border:1px solid var(--color-border,#E2DFD8);border-radius:8px;padding:8px 16px}
+.pub-dl{font-size:.875rem}
+</style><nav class="pub-nav"><a href="../../">← All U.S. bank failures</a></nav>
+
+<div class="page">
+<header class="top">
+  <span class="byline">U.S. bank failure report by <a href="https://dmgerbino.com">David Gerbino</a></span>
+  <div class="theme">
+    <span id="theme-label" aria-live="polite">Dark mode</span>
+    <label class="toggle" for="theme-toggle">
+      <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked>
+      <span class="toggle-track"></span>
+    </label>
+  </div>
+</header>
+<main>
+<section class="hero" style="padding-top:0"><h1>How Community Bank and Trust - West Georgia failed</h1><p class="dek">Georgia regulators closed the LaGrange bank on May 1, 2026. After its equity was rebuilt in 2022 and 2023, its assets grew from $96.1 million to $293 million, and problem loans grew faster. The FDIC's inspector general blamed deficient oversight of an aggressive growth strategy. Anchor Bank took the insured deposits; the FDIC estimates the cost to the insurance fund at $97.3 million.</p>
+<p>The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. This bank's was already 65.6% in Q2 2021, fell as its equity was rebuilt, then crossed 100% in Q4 2024 as the growth turned sour. In Q1 2026, after a loss wiped out most of its equity, it reached 4070%.</p>
+<figure><figcaption>Texas ratio: problem assets as a share of tangible equity plus loan loss reserves</figcaption><div class="chart" id="c-texas"></div><p class="readout" id="c-texas-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Texas ratio</th></tr></thead><tbody><tr><td>Q2 2021</td><td>65.6%</td></tr><tr><td>Q3 2021</td><td>67.2%</td></tr><tr><td>Q4 2021</td><td>67.0%</td></tr><tr><td>Q1 2022</td><td>28.8%</td></tr><tr><td>Q2 2022</td><td>11.2%</td></tr><tr><td>Q3 2022</td><td>11.6%</td></tr><tr><td>Q4 2022</td><td>7.2%</td></tr><tr><td>Q1 2023</td><td>6.5%</td></tr><tr><td>Q2 2023</td><td>14.2%</td></tr><tr><td>Q3 2023</td><td>16.9%</td></tr><tr><td>Q4 2023</td><td>51.8%</td></tr><tr><td>Q1 2024</td><td>64.0%</td></tr><tr><td>Q2 2024</td><td>52.7%</td></tr><tr><td>Q3 2024</td><td>64.2%</td></tr><tr><td>Q4 2024</td><td>125.4%</td></tr><tr><td>Q1 2025</td><td>137.5%</td></tr><tr><td>Q2 2025</td><td>244.7%</td></tr><tr><td>Q3 2025</td><td>247.9%</td></tr><tr><td>Q4 2025</td><td>209.6%</td></tr><tr><td>Q1 2026</td><td>4069.9%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Problem loans grew with the balance sheet</h2><p>Nonaccrual loans went from $0.3 million in Q2 2021 to a peak of $36.4 million in Q2 2025, and were 17.3% of loans at the end. The bank charged off $10.1 million in 2025 alone. The inspector general found it had originated and acquired a large volume of low-quality loans; commercial and industrial loans were 44.7% of the book.</p><figure><figcaption>Nonaccrual loans vs. allowance for credit losses</figcaption><div class="chart" id="c-credit"></div><p class="readout" id="c-credit-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Nonaccrual</th><th>Reserves</th><th>Coverage</th></tr></thead><tbody><tr><td>Q2 2021</td><td>$0.3M</td><td>$0.5M</td><td>137%</td></tr><tr><td>Q3 2021</td><td>$0.4M</td><td>$0.5M</td><td>133%</td></tr><tr><td>Q4 2021</td><td>$0.3M</td><td>$0.5M</td><td>138%</td></tr><tr><td>Q1 2022</td><td>$0.3M</td><td>$0.5M</td><td>139%</td></tr><tr><td>Q2 2022</td><td>$0.2M</td><td>$0.5M</td><td>206%</td></tr><tr><td>Q3 2022</td><td>$0.2M</td><td>$0.5M</td><td>200%</td></tr><tr><td>Q4 2022</td><td>$0.2M</td><td>$0.5M</td><td>197%</td></tr><tr><td>Q1 2023</td><td>$0.2M</td><td>$0.5M</td><td>229%</td></tr><tr><td>Q2 2023</td><td>$0.7M</td><td>$0.7M</td><td>106%</td></tr><tr><td>Q3 2023</td><td>$0.6M</td><td>$0.8M</td><td>120%</td></tr><tr><td>Q4 2023</td><td>$1.9M</td><td>$1.8M</td><td>92%</td></tr><tr><td>Q1 2024</td><td>$8.3M</td><td>$5.5M</td><td>66%</td></tr><tr><td>Q2 2024</td><td>$6.8M</td><td>$7.1M</td><td>105%</td></tr><tr><td>Q3 2024</td><td>$8.0M</td><td>$8.4M</td><td>106%</td></tr><tr><td>Q4 2024</td><td>$22.3M</td><td>$7.6M</td><td>34%</td></tr><tr><td>Q1 2025</td><td>$22.0M</td><td>$7.4M</td><td>34%</td></tr><tr><td>Q2 2025</td><td>$36.4M</td><td>$11.7M</td><td>32%</td></tr><tr><td>Q3 2025</td><td>$20.2M</td><td>$8.2M</td><td>40%</td></tr><tr><td>Q4 2025</td><td>$15.4M</td><td>$4.7M</td><td>30%</td></tr><tr><td>Q1 2026</td><td>$26.6M</td><td>$8.0M</td><td>30%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Higher deposit costs squeezed the margin</h2><p>Interest-bearing deposits cost 0.18% in Q2 2021 and 3.77% in Q1 2026. Earning assets yielded 6.09% at the end, but net interest margin still fell from 3.02% to 2.39%.</p><figure><figcaption>Cost of interest-bearing deposits vs. net interest margin, annualized by quarter</figcaption><div class="chart" id="c-margin"></div><p class="readout" id="c-margin-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Deposit cost</th><th>NIM</th><th>Asset yield</th></tr></thead><tbody><tr><td>Q2 2021</td><td>0.18%</td><td>3.02%</td><td>3.15%</td></tr><tr><td>Q3 2021</td><td>0.18%</td><td>2.50%</td><td>2.64%</td></tr><tr><td>Q4 2021</td><td>0.13%</td><td>2.56%</td><td>2.67%</td></tr><tr><td>Q1 2022</td><td>0.10%</td><td>2.56%</td><td>2.63%</td></tr><tr><td>Q2 2022</td><td>0.09%</td><td>3.09%</td><td>3.16%</td></tr><tr><td>Q3 2022</td><td>0.09%</td><td>4.16%</td><td>4.23%</td></tr><tr><td>Q4 2022</td><td>0.06%</td><td>5.41%</td><td>5.46%</td></tr><tr><td>Q1 2023</td><td>0.41%</td><td>6.10%</td><td>6.44%</td></tr><tr><td>Q2 2023</td><td>1.67%</td><td>6.29%</td><td>7.61%</td></tr><tr><td>Q3 2023</td><td>1.58%</td><td>6.53%</td><td>7.77%</td></tr><tr><td>Q4 2023</td><td>2.51%</td><td>5.57%</td><td>7.61%</td></tr><tr><td>Q1 2024</td><td>3.16%</td><td>6.32%</td><td>8.68%</td></tr><tr><td>Q2 2024</td><td>3.33%</td><td>6.56%</td><td>8.88%</td></tr><tr><td>Q3 2024</td><td>3.46%</td><td>6.38%</td><td>8.85%</td></tr><tr><td>Q4 2024</td><td>3.74%</td><td>4.79%</td><td>7.68%</td></tr><tr><td>Q1 2025</td><td>3.57%</td><td>4.70%</td><td>7.52%</td></tr><tr><td>Q2 2025</td><td>3.77%</td><td>0.92%</td><td>4.14%</td></tr><tr><td>Q3 2025</td><td>3.78%</td><td>5.15%</td><td>8.82%</td></tr><tr><td>Q4 2025</td><td>3.86%</td><td>6.87%</td><td>10.66%</td></tr><tr><td>Q1 2026</td><td>3.77%</td><td>2.39%</td><td>6.09%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Growth was funded with interest-bearing deposits</h2><p>Non-interest-bearing accounts fell from 26.8% of deposits to 15.0% as the bank grew. It used little brokered money; brokered deposits peaked at 1.9%.</p><figure><figcaption>Share of total deposits</figcaption><div class="chart" id="c-funding"></div><p class="readout" id="c-funding-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Non-interest</th><th>Brokered</th></tr></thead><tbody><tr><td>Q2 2021</td><td>26.8%</td><td>0.0%</td></tr><tr><td>Q3 2021</td><td>26.9%</td><td>0.0%</td></tr><tr><td>Q4 2021</td><td>27.6%</td><td>0.0%</td></tr><tr><td>Q1 2022</td><td>31.0%</td><td>0.0%</td></tr><tr><td>Q2 2022</td><td>30.6%</td><td>0.0%</td></tr><tr><td>Q3 2022</td><td>26.5%</td><td>0.0%</td></tr><tr><td>Q4 2022</td><td>26.4%</td><td>0.0%</td></tr><tr><td>Q1 2023</td><td>27.6%</td><td>0.0%</td></tr><tr><td>Q2 2023</td><td>29.6%</td><td>0.0%</td></tr><tr><td>Q3 2023</td><td>22.8%</td><td>0.0%</td></tr><tr><td>Q4 2023</td><td>22.9%</td><td>0.0%</td></tr><tr><td>Q1 2024</td><td>30.6%</td><td>0.0%</td></tr><tr><td>Q2 2024</td><td>30.6%</td><td>0.0%</td></tr><tr><td>Q3 2024</td><td>26.4%</td><td>0.0%</td></tr><tr><td>Q4 2024</td><td>20.5%</td><td>1.5%</td></tr><tr><td>Q1 2025</td><td>15.1%</td><td>1.5%</td></tr><tr><td>Q2 2025</td><td>13.7%</td><td>0.6%</td></tr><tr><td>Q3 2025</td><td>12.4%</td><td>1.9%</td></tr><tr><td>Q4 2025</td><td>11.4%</td><td>1.9%</td></tr><tr><td>Q1 2026</td><td>15.0%</td><td>1.7%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Costs grew faster than the bank</h2><p>Noninterest expense rose from $5.0 million in 2022 to $21.7 million in 2025, and loan loss provisions from almost nothing to $7.1 million. The bank still reported a profit of $4.5 million for 2025, then lost $5.0 million in Q1 2026, its last report before closing.</p><figure><figcaption>Quarterly net income</figcaption><div class="chart" id="c-income"></div><p class="readout" id="c-income-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Net income</th><th>Provision</th></tr></thead><tbody><tr><td>Q2 2021</td><td>−$0.1M</td><td>$0.0M</td></tr><tr><td>Q3 2021</td><td>−$0.1M</td><td>$0.0M</td></tr><tr><td>Q4 2021</td><td>−$0.1M</td><td>$0.0M</td></tr><tr><td>Q1 2022</td><td>$0.7M</td><td>$0.0M</td></tr><tr><td>Q2 2022</td><td>−$0.3M</td><td>$0.0M</td></tr><tr><td>Q3 2022</td><td>$0.2M</td><td>$0.0M</td></tr><tr><td>Q4 2022</td><td>$0.5M</td><td>−$0.0M</td></tr><tr><td>Q1 2023</td><td>$0.2M</td><td>$0.1M</td></tr><tr><td>Q2 2023</td><td>$0.6M</td><td>$0.2M</td></tr><tr><td>Q3 2023</td><td>$0.0M</td><td>$0.1M</td></tr><tr><td>Q4 2023</td><td>$0.4M</td><td>$1.0M</td></tr><tr><td>Q1 2024</td><td>$0.0M</td><td>$0.5M</td></tr><tr><td>Q2 2024</td><td>$0.2M</td><td>$0.5M</td></tr><tr><td>Q3 2024</td><td>−$0.6M</td><td>$1.0M</td></tr><tr><td>Q4 2024</td><td>$1.4M</td><td>$1.1M</td></tr><tr><td>Q1 2025</td><td>$0.0M</td><td>$1.0M</td></tr><tr><td>Q2 2025</td><td>−$0.6M</td><td>$6.1M</td></tr><tr><td>Q3 2025</td><td>$1.8M</td><td>$0.0M</td></tr><tr><td>Q4 2025</td><td>$3.3M</td><td>$0.0M</td></tr><tr><td>Q1 2026</td><td>−$5.0M</td><td>$6.4M</td></tr></tbody></table></div></details></figure></section>
+<section><h2>It started undercapitalized and ended almost without capital</h2><p>Regulators call a bank well capitalized when its leverage ratio is at least 5% and its total risk-based capital ratio at least 10%. In Q2 2021 this bank's leverage ratio was only 2.64%. Rebuilt equity lifted it to a peak of 9.84% in Q1 2024, but growth and losses wore it down. In Q1 2026 equity fell from $17.0 million to $3.8 million, leaving leverage at 0.16% and total risk-based capital at 1.49%.</p><figure><figcaption>Regulatory capital ratios. Dashed lines mark the well-capitalized minimums: 10% total risk-based, 5% leverage.</figcaption><div class="chart" id="c-capital"></div><p class="readout" id="c-capital-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Leverage</th><th>Total risk-based</th><th>Equity</th></tr></thead><tbody><tr><td>Q2 2021</td><td>2.64%</td><td>7.73%</td><td>$2.2M</td></tr><tr><td>Q3 2021</td><td>2.52%</td><td>7.95%</td><td>$2.1M</td></tr><tr><td>Q4 2021</td><td>2.59%</td><td>8.42%</td><td>$2.0M</td></tr><tr><td>Q1 2022</td><td>8.52%</td><td>23.18%</td><td>$5.2M</td></tr><tr><td>Q2 2022</td><td>8.10%</td><td>21.21%</td><td>$3.3M</td></tr><tr><td>Q3 2022</td><td>8.66%</td><td>21.36%</td><td>$2.7M</td></tr><tr><td>Q4 2022</td><td>9.16%</td><td>20.12%</td><td>$3.2M</td></tr><tr><td>Q1 2023</td><td>8.99%</td><td>16.09%</td><td>$3.5M</td></tr><tr><td>Q2 2023</td><td>8.32%</td><td>14.02%</td><td>$3.9M</td></tr><tr><td>Q3 2023</td><td>8.31%</td><td>13.34%</td><td>$3.4M</td></tr><tr><td>Q4 2023</td><td>7.63%</td><td>11.77%</td><td>$4.4M</td></tr><tr><td>Q1 2024</td><td>9.84%</td><td>13.29%</td><td>$9.2M</td></tr><tr><td>Q2 2024</td><td>8.80%</td><td>13.15%</td><td>$9.6M</td></tr><tr><td>Q3 2024</td><td>8.23%</td><td>11.89%</td><td>$10.2M</td></tr><tr><td>Q4 2024</td><td>8.03%</td><td>10.75%</td><td>$11.0M</td></tr><tr><td>Q1 2025</td><td>7.33%</td><td>9.50%</td><td>$12.7M</td></tr><tr><td>Q2 2025</td><td>5.14%</td><td>6.94%</td><td>$11.5M</td></tr><tr><td>Q3 2025</td><td>5.14%</td><td>9.17%</td><td>$13.6M</td></tr><tr><td>Q4 2025</td><td>6.70%</td><td>9.68%</td><td>$17.0M</td></tr><tr><td>Q1 2026</td><td>0.16%</td><td>1.49%</td><td>$3.8M</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Only insured deposits moved</h2><p>Anchor Bank of Palm Beach Gardens, Florida, assumed substantially all insured deposits and some assets, and the bank's three branches reopened as Anchor branches. About $27 million of deposits were above the insurance limit and stayed with the FDIC receivership. The FDIC estimates the cost to the Deposit Insurance Fund at $97.3 million.</p><figure><figcaption>Resolution, $ millions</figcaption><div class="split" role="img" aria-label="the FDIC estimates a $97.3M cost to the Deposit Insurance Fund."><div class="split-row"><p class="split-title">Total assets, $306M</p><div class="bar"><div class="seg hatch" style="flex:97.3"></div><div class="seg dim" style="flex:208.39999999999998"></div></div><div class="legend"><div>Est. cost to insurance fund<strong>$97.3M</strong></div><div class="right">Remainder<strong>$208M</strong></div></div></div></div><p class="readout">Source: FDIC BankFind failures data (latest estimate); assets last call report before failure.</p></figure></section>
+<section><h2>What regulators found</h2><ol class="timeline"><li><time datetime="2026-05-01">May 1, 2026</time>The Georgia Department of Banking and Finance closes the bank and names the FDIC receiver. Anchor Bank assumes the insured deposits. <a href="https://www.fdic.gov/news/press-releases/2026/anchor-bank-assumes-insured-deposits-community-bank-and-trust-west-georgia" target="_blank" rel="noopener">Source</a></li><li><time datetime="2026-11-03">November 3, 2026</time>The FDIC's inspector general publishes a material loss review. It finds deficient management and board oversight of an aggressive growth strategy, weak risk management and controls, and a large volume of low-quality problem assets, and recommends the FDIC improve how it handles government-guaranteed loans. <a href="https://www.fdicoig.gov/news/summary-announcements/material-loss-review-community-bank-trust-west-georgia" target="_blank" rel="noopener">Source</a></li></ol></section>
+</main>
+<footer>
+<h2>Data notes</h2>
+<p>Figures are from the bank's call reports as published by the FDIC, Q2 2021 to Q1 2026, and from the FDIC's failure announcement. Income is filed year to date; quarterly figures are the differences.</p>
+<p>Texas ratio = (nonaccrual loans + loans 90 or more days past due + other real estate owned) / (equity capital − intangible assets + allowance for credit losses). Net interest margin, asset yield and deposit cost are each quarter's income or expense, annualized, over the average of that quarter's and the prior quarter's balances, so they differ slightly from the year-to-date ratios the FDIC publishes.</p>
+<ul><li>In Q2 2022, retained earnings changed by −$2.0 million while net income was −$0.3 million; the call report doesn't explain the $1.7 million difference. In Q1 2026, retained earnings changed by −$13.2 million while net income was −$5.0 million; the call report doesn't explain the $8.2 million difference.</li></ul>
+<p class="pub-dl">Download the data: <a href="data.json">JSON</a>, <a href="data.csv">CSV</a></p>
+<!-- pub:method -->
+<style>
+.ms p{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;color:var(--fg,inherit);margin:.5rem 0;max-width:65ch}
+.ms ul{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;list-style:disc;padding-left:1.1rem;margin:.5rem 0}
+.ms li{margin:.35rem 0;max-width:65ch}
+.ms a{color:var(--accent,var(--brand,#2A6DB0))}
+.ms p.ms-note{color:var(--muted,#5A626C)}
+</style>
+<section class="ms" aria-labelledby="h-method">
+<h2 id="h-method">Method and sources</h2>
+<p>Quarterly figures cover Q2 2021 to Q1 2026 and come from Community Bank and Trust - West Georgia's call reports as published by the FDIC (BankFind), in thousands of dollars as filed. Income items are filed year to date and converted to single quarters; margins and deposit costs use average balances. The Texas ratio and other ratios are computed from the call report lines (definitions in Data notes), and every figure was recomputed independently before publishing. The estimated cost to the Deposit Insurance Fund is from the FDIC BankFind failures data (latest estimate); assets and deposits at failure are from the FDIC's failure announcement. Regulatory events link to the regulators' releases. Data was read on Nov 28, 2026.</p>
+<ul>
+<li><a href="https://www.fdic.gov/bank-failures/failed-bank-list/community-bank-and-trust-west-georgia" target="_blank" rel="noopener">Community Bank and Trust - West Georgia failed bank information (FDIC)</a></li>
+<li><a href="https://www.fdic.gov/news/press-releases/2026/anchor-bank-assumes-insured-deposits-community-bank-and-trust-west-georgia" target="_blank" rel="noopener">Community Bank and Trust - West Georgia failure press release (FDIC)</a></li>
+<li><a href="https://api.fdic.gov/banks/financials?filters=CERT:25796&amp;sort_by=REPDTE&amp;sort_order=DESC" target="_blank" rel="noopener">Community Bank and Trust - West Georgia call report data, Q2 2021 to Q1 2026 (FDIC BankFind)</a></li>
+<li><a href="https://banks.data.fdic.gov/bankfind-suite/bankfind/details/25796" target="_blank" rel="noopener">Community Bank and Trust - West Georgia institution profile (FDIC BankFind)</a></li>
+</ul>
+<p class="ms-note">Not investment advice.</p>
+</section>
+<!-- /pub:method -->
+</footer>
+</div>
+<script type="application/json" id="report-data">{"quarters": ["Q2 2021", "Q3 2021", "Q4 2021", "Q1 2022", "Q2 2022", "Q3 2022", "Q4 2022", "Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023", "Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024", "Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026"], "series": {"cblr": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], "texas_ratio": [65.59, 67.24, 66.95, 28.75, 11.2, 11.58, 7.24, 6.48, 14.21, 16.86, 51.78, 63.98, 52.7, 64.19, 125.39, 137.52, 244.67, 247.95, 209.56, 4069.94], "nonaccrual_m": [0.35, 0.363, 0.348, 0.345, 0.234, 0.241, 0.231, 0.226, 0.657, 0.647, 1.932, 8.282, 6.78, 7.955, 22.333, 21.996, 36.402, 20.202, 15.39, 26.599], "allowance_m": [0.481, 0.482, 0.481, 0.481, 0.482, 0.482, 0.454, 0.518, 0.695, 0.774, 1.786, 5.47, 7.119, 8.425, 7.578, 7.375, 11.719, 8.167, 4.689, 8.019], "reserve_coverage": [137.43, 132.78, 138.22, 139.42, 205.98, 200.0, 196.54, 229.2, 105.78, 119.63, 92.44, 66.05, 105.0, 105.91, 33.93, 33.53, 32.19, 40.43, 30.47, 30.15], "nim": [3.02, 2.5, 2.56, 2.56, 3.09, 4.16, 5.41, 6.1, 6.29, 6.53, 5.57, 6.32, 6.56, 6.38, 4.79, 4.7, 0.92, 5.15, 6.87, 2.39], "deposit_cost": [0.18, 0.18, 0.13, 0.1, 0.09, 0.09, 0.06, 0.41, 1.67, 1.58, 2.51, 3.16, 3.33, 3.46, 3.74, 3.57, 3.77, 3.78, 3.86, 3.77], "asset_yield": [3.15, 2.64, 2.67, 2.63, 3.16, 4.23, 5.46, 6.44, 7.61, 7.77, 7.61, 8.68, 8.88, 8.85, 7.68, 7.52, 4.14, 8.82, 10.66, 6.09], "brokered_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.48, 1.49, 0.61, 1.95, 1.86, 1.74], "noninterest_share": [26.75, 26.95, 27.62, 30.97, 30.57, 26.53, 26.38, 27.65, 29.6, 22.76, 22.9, 30.65, 30.58, 26.41, 20.53, 15.12, 13.68, 12.4, 11.41, 14.98], "net_income_m": [-0.11, -0.088, -0.103, 0.679, -0.336, 0.193, 0.471, 0.159, 0.602, 0.005, 0.385, 0.015, 0.22, -0.556, 1.414, 0.012, -0.638, 1.807, 3.32, -4.994], "provision_m": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.029, 0.058, 0.187, 0.09, 1.015, 0.48, 0.475, 0.958, 1.095, 1.023, 6.058, 0.003, 0.0, 6.359], "leverage_ratio": [2.64, 2.52, 2.59, 8.52, 8.1, 8.66, 9.16, 8.99, 8.32, 8.31, 7.63, 9.84, 8.8, 8.23, 8.03, 7.33, 5.14, 5.14, 6.7, 0.16], "total_rbc_ratio": [7.73, 7.95, 8.42, 23.18, 21.21, 21.36, 20.12, 16.09, 14.02, 13.34, 11.77, 13.29, 13.15, 11.89, 10.75, 9.5, 6.94, 9.17, 9.68, 1.49], "equity_m": [2.222, 2.149, 1.994, 5.248, 3.259, 2.705, 3.181, 3.461, 3.928, 3.353, 4.379, 9.206, 9.582, 10.203, 11.007, 12.665, 11.453, 13.611, 17.037, 3.826], "assets_m": [96.091, 92.184, 85.541, 85.409, 81.174, 84.996, 88.392, 91.095, 101.896, 106.525, 135.882, 148.365, 163.402, 176.191, 216.64, 236.091, 286.013, 274.356, 288.221, 292.567], "loans_m": [40.533, 31.798, 29.252, 27.81, 28.478, 30.747, 38.262, 43.516, 61.162, 64.691, 92.892, 110.64, 129.764, 147.54, 172.572, 186.346, 249.332, 177.596, 190.943, 190.603], "deposits_m": [93.682, 89.962, 83.462, 80.071, 77.786, 82.252, 85.144, 87.441, 97.37, 102.458, 130.786, 138.12, 152.258, 164.102, 203.294, 201.011, 245.624, 256.858, 268.292, 286.636]}, "charts": {"texas": {"aria": "Line chart: Community Bank and Trust - West Georgia Texas ratio went from 65.6% in Q2 2021 to 4069.9% in Q1 2026.", "readout": "Tap or hover a chart for any quarter. 20 quarters of call reports, Q2 2021 to Q1 2026."}, "credit": {"aria": "Line chart: nonaccrual loans went from $0.3M to $26.6M; reserves from $0.5M to $8.0M.", "readout": "Reserves covered 30.1% of nonaccrual loans in Q1 2026."}, "margin": {"aria": "Line chart: deposit cost went from 0.2% to 3.8%; net interest margin from 3.0% to 2.4%.", "readout": "Earning assets yielded 6.1% in Q1 2026."}, "funding": {"aria": "Line chart: non-interest-bearing deposits went from 26.8% to 15.0% of deposits; brokered deposits from 0.0% to 1.7%.", "readout": "Brokered deposits peaked at 1.9% of deposits in Q3 2025."}, "income": {"aria": "Bar chart of quarterly net income; the largest loss was \u2212$5.0M in Q1 2026.", "readout": "Cumulative net income, Q2 2021 to Q1 2026: $2.5M."}, "capital": {"aria": "Line chart: Tier 1 leverage ratio went from 2.6% to 0.2%, peaking at 9.8% in Q1 2024.", "readout": "Equity went from $2.2M to $3.8M."}}, "annotations": [{"chart": "capital", "series": "leverage_ratio", "quarter": "Q1 2024", "text": "Peak after\nequity rebuilt", "dx": -16, "dy": -28, "anchor": "end", "wide_only": true}]}</script>
+<script src="../../assets/d3.min.js"></script>
+<script>
+(function(){
+  // ---------- theme: dark unless the reader chose light ----------
+  var KEY = 'usbf-theme', root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle'), label = document.getElementById('theme-label');
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e) {}
+  function apply(d){ root.setAttribute('data-theme', d ? 'dark' : 'light'); toggle.checked = d; toggle.setAttribute('aria-checked', String(d)); label.textContent = d ? 'Dark mode' : 'Light mode'; }
+  apply(saved !== 'light');
+  toggle.addEventListener('change', function(){ apply(toggle.checked); try { localStorage.setItem(KEY, toggle.checked ? 'dark' : 'light'); } catch(e) {} });
+
+  var R = JSON.parse(document.getElementById('report-data').textContent);
+  var Q = R.quarters;
+  // Year ticks: the first quarter of each year shown (Q1), labelled with the year.
+  var YEARS = []; Q.forEach(function(q, i){ if (q.slice(0,2) === 'Q1') YEARS.push([i, q.slice(3)]); });
+
+  var fmtPct = function(d){ return function(v){ return v == null ? 'n/a' : v.toFixed(d) + '%'; }; };
+  var pct0 = fmtPct(0), pct1 = fmtPct(1), pct2 = fmtPct(2);
+  function usd(v){ if (v == null) return 'n/a'; var a = Math.abs(v), s = v < 0 ? '−$' : '$';
+    return a >= 1000 ? s + (a/1000).toFixed(2) + 'B' : a >= 100 ? s + a.toFixed(0) + 'M' : s + a.toFixed(1) + 'M'; }
+  function usd0(v){ var a = Math.abs(v), s = v < 0 ? '−$' : '$'; return a >= 1000 ? s + (a/1000).toFixed(1) + 'B' : s + a.toFixed(0) + 'M'; }
+  var FMT = { pct0: pct0, pct1: pct1, pct2: pct2, usd: usd, usd0: usd0 };
+  function narrow(){ return window.innerWidth < 520; }
+
+  function mount(id, draw){
+    var host = document.getElementById(id); if (!host) return;
+    var lastW = 0;
+    function redraw(){ var w = host.clientWidth; if (w) { lastW = w; host.innerHTML = ''; draw(host, w); } }
+    new ResizeObserver(function(){ if (Math.abs(host.clientWidth - lastW) > 1) redraw(); }).observe(host);
+    // Label widths are measured, so draw again once the web fonts arrive.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  }
+  function frame(host, W, H, aria){
+    return d3.select(host).append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('role', 'img').attr('aria-label', aria);
+  }
+  function measure(svg, strings, weight){
+    var t = svg.append('text').attr('font-weight', weight || 400), w = 0;
+    strings.forEach(function(s){ t.text(s); w = Math.max(w, t.node().getComputedTextLength()); });
+    t.remove(); return Math.ceil(w);
+  }
+  // Year labels thin out instead of overlapping.
+  function xAxis(svg, x, H, m){
+    var g = svg.append('g'), lastRight = -Infinity;
+    YEARS.forEach(function(y){
+      var t = g.append('text').attr('x', x(y[0])).attr('y', H - 6).attr('text-anchor','middle').text(y[1]);
+      var bb = t.node().getBBox();
+      if (bb.x < lastRight + 12 || bb.x < 0 || bb.x + bb.width > +svg.attr('width')) { t.remove(); return; }
+      lastRight = bb.x + bb.width;
+      g.append('line').attr('class','grid').attr('x1', x(y[0])).attr('x2', x(y[0])).attr('y1', H - m.b).attr('y2', H - m.b + 6);
+    });
+  }
+  // Notes never overlap other text: try four placements, else drop the note.
+  function hit(a, b){ return a.x < b.x + b.width + 4 && b.x < a.x + a.width + 4 && a.y < b.y + b.height + 2 && b.y < a.y + a.height + 2; }
+  function place(svg, draw){
+    var W = +svg.attr('width'), H = +svg.attr('height');
+    var others = svg.selectAll('text').nodes().map(function(el){ return el.getBBox(); });
+    return function(tries){
+      for (var k = 0; k < tries.length; k++){
+        var g = svg.append('g'); var t = draw(g, tries[k]); var bb = t.node().getBBox();
+        if (bb.x >= 0 && bb.x + bb.width <= W && bb.y >= 0 && bb.y + bb.height <= H && !others.some(function(o){ return hit(bb, o); })) return true;
+        g.remove();
+      }
+      return false;
+    };
+  }
+  function addNote(svg, px, py, n){
+    var flip = { start: 'end', end: 'start' }, dx = n.dx || 0, dy = n.dy || 0, an = n.anchor || 'start';
+    place(svg, function(g, c){
+      var tx = px + c.dx, ty = py + c.dy;
+      g.append('line').attr('class','note-line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty + (c.dy < 0 ? 6 : -14));
+      var t = g.append('text').attr('class','note').attr('x', tx).attr('y', ty).attr('text-anchor', c.anchor);
+      n.text.split('\n').forEach(function(line, j){ t.append('tspan').attr('x', tx).attr('dy', j ? '1.25em' : 0).text(line); });
+      return t;
+    })([{dx: dx, dy: dy, anchor: an}, {dx: dx, dy: -dy, anchor: an}, {dx: -dx, dy: dy, anchor: flip[an]}, {dx: -dx, dy: -dy, anchor: flip[an]}]);
+  }
+  function thresholdLabel(svg, x0, y, label, shortLabel){
+    [label, shortLabel].filter(Boolean).some(function(txt){
+      return place(svg, function(g, c){ return g.append('text').attr('class', 'th-label').attr('x', x0 + 4).attr('y', y + c.dy).text(txt); })([{dy: -8}, {dy: 18}]);
+    });
+  }
+
+  // ---------- line chart ----------
+  function lineChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = cfg.height || 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var all = [].concat.apply([], cfg.series.map(function(s){ return s.values.filter(function(v){ return v != null; }); }));
+      var lo = Math.min(0, d3.min(all)), hi = Math.max(d3.max(all), cfg.minTop || 0) * 1.08;
+      var y = d3.scaleLinear().domain([lo, hi]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(cfg.tickFmt)) + 12;
+      m.r = 18 + Math.max(
+        measure(svg, cfg.series.map(function(s){ return cfg.fmt(last(s.values)); }), 600),
+        measure(svg, cfg.series.map(function(s){ return s.label; })));
+      var x = d3.scaleLinear().domain([0, Q.length - 1]).range([m.l, W - m.r]);
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(cfg.tickFmt(t));
+      });
+      xAxis(svg, x, H, m);
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        svg.append('line').attr('class','threshold').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(th.y)).attr('y2', y(th.y));
+      });
+      var ends = [];
+      cfg.series.forEach(function(s){
+        var line = d3.line().defined(function(d){ return d != null; }).x(function(d,i){ return x(i); }).y(function(d){ return y(d); }).curve(d3.curveMonotoneX);
+        svg.append('path').attr('d', line(s.values)).attr('fill','none').style('stroke', s.color)
+          .attr('stroke-width', s.w || 2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+        var li = lastIndex(s.values); if (li < 0) return;
+        svg.append('circle').attr('cx', x(li)).attr('cy', y(s.values[li])).attr('r', 4).style('fill', s.color);
+        ends.push({ s: s, y: y(s.values[li]), x: x(li) });
+      });
+      // End labels: spread apart vertically so two lines ending close never collide.
+      ends.sort(function(a, b){ return a.y - b.y; });
+      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 36) ends[i].y = ends[i-1].y + 36;
+      // Keep the lowest two-line label clear of the year labels under the axis.
+      var over = ends.length ? ends[ends.length - 1].y - (H - m.b - 12) : 0;
+      if (over > 0) ends.forEach(function(e){ e.y -= over; });
+      ends.forEach(function(e){
+        var t = svg.append('text').attr('x', e.x + 10).attr('y', Math.max(m.t, e.y));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '-0.15em').style('fill', e.s.color).attr('font-weight', 600).text(cfg.fmt(last(e.s.values)));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '1.25em').text(e.s.label);
+      });
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        thresholdLabel(svg, m.l, y(th.y), narrow() ? (th.short || th.label) : th.label, th.short);
+      });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        var s = cfg.series.filter(function(s){ return s.key === n.series; })[0] || cfg.series[0];
+        if (s.values[i] == null) return;
+        addNote(svg, x(i), y(s.values[i]), n);
+      });
+      var focus = svg.append('g').style('display','none');
+      focus.append('line').attr('class','rule').attr('y1', m.t).attr('y2', H - m.b);
+      var dots = cfg.series.map(function(s){ return focus.append('circle').attr('r', 5).style('fill', s.color).style('stroke','var(--color-surface)').attr('stroke-width', 2); });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.round(x.invert(d3.pointer(ev)[0]))));
+        focus.style('display', null); focus.select('line').attr('x1', x(i)).attr('x2', x(i));
+        cfg.series.forEach(function(s, k){ dots[k].style('display', s.values[i] == null ? 'none' : null).attr('cx', x(i)).attr('cy', s.values[i] == null ? 0 : y(s.values[i])); });
+        readout.textContent = Q[i] + ': ' + cfg.series.map(function(s){ return s.label + ' ' + cfg.fmt(s.values[i]); }).join(', ');
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', H - m.t - m.b)
+        .attr('fill','transparent').on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ focus.style('display','none'); readout.textContent = cfg.readout || ''; });
+    });
+  }
+  function last(a){ var i = lastIndex(a); return i < 0 ? null : a[i]; }
+  function lastIndex(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i] != null) return i; return -1; }
+
+  // ---------- bar chart (net income) ----------
+  function barChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var lo = Math.min(0, d3.min(cfg.values)), hi = Math.max(0, d3.max(cfg.values));
+      var y = d3.scaleLinear().domain([lo * 1.08, hi * 1.08 || 1]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(usd0)) + 12;
+      var x = d3.scaleBand().domain(d3.range(Q.length)).range([m.l, W - m.r]).padding(0.25);
+      var xc = function(i){ return x(i) + x.bandwidth() / 2; };
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(usd0(t));
+      });
+      xAxis(svg, xc, H, m);
+      var bars = svg.append('g').selectAll('rect').data(cfg.values).enter().append('rect')
+        .attr('x', function(d,i){ return x(i); }).attr('width', x.bandwidth())
+        .attr('y', function(d){ return y(Math.max(0, d)); })
+        .attr('height', function(d){ return Math.max(1, Math.abs(y(d) - y(0))); })
+        .style('fill', function(d){ return d < 0 ? 'var(--color-accent)' : 'var(--color-secondary)'; });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        addNote(svg, xc(i), y(cfg.values[i]), n);
+      });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.floor((d3.pointer(ev)[0] - m.l) / x.step())));
+        bars.style('opacity', function(d, k){ return k === i ? 1 : 0.45; });
+        readout.textContent = Q[i] + ': net income ' + usd(cfg.values[i]);
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill','transparent')
+        .on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ bars.style('opacity', 1); readout.textContent = cfg.readout || ''; });
+    });
+  }
+
+  // ---------- wire the fixed chart set to the data ----------
+  var S = R.series, C = R.charts;
+  var ACC = 'var(--color-accent)', SEC = 'var(--color-secondary)', TXT = 'var(--color-text)';
+  function notes(id){ return (R.annotations || []).filter(function(a){ return a.chart === id; }); }
+
+  lineChart('c-texas', { aria: C.texas.aria, readout: C.texas.readout, tickFmt: pct0, fmt: pct1, height: 300, minTop: 110,
+    series: [{ key: 'texas_ratio', label: 'Texas ratio', values: S.texas_ratio, color: ACC, w: 2.5 }],
+    thresholds: [{ y: 100, label: '100%: insolvency warning', short: '100% warning' }], notes: notes('texas') });
+  lineChart('c-credit', { aria: C.credit.aria, readout: C.credit.readout, tickFmt: usd0, fmt: usd,
+    series: [{ key: 'nonaccrual_m', label: 'Nonaccrual', values: S.nonaccrual_m, color: ACC, w: 2.5 },
+             { key: 'allowance_m', label: 'Reserves', values: S.allowance_m, color: SEC }], notes: notes('credit') });
+  lineChart('c-margin', { aria: C.margin.aria, readout: C.margin.readout, tickFmt: pct0, fmt: pct2,
+    series: [{ key: 'deposit_cost', label: 'Deposit cost', values: S.deposit_cost, color: ACC, w: 2.5 },
+             { key: 'nim', label: 'Net int. margin', values: S.nim, color: SEC }], notes: notes('margin') });
+  lineChart('c-funding', { aria: C.funding.aria, readout: C.funding.readout, tickFmt: pct0, fmt: pct1,
+    series: [{ key: 'noninterest_share', label: 'Non-interest', values: S.noninterest_share, color: SEC },
+             { key: 'brokered_share', label: 'Brokered', values: S.brokered_share, color: ACC, w: 2.5 }], notes: notes('funding') });
+  barChart('c-income', { aria: C.income.aria, readout: C.income.readout, values: S.net_income_m, notes: notes('income') });
+  var capSeries = [{ key: 'leverage_ratio', label: 'Tier 1 leverage', values: S.leverage_ratio, color: TXT }];
+  var capThresh = [{ y: 5, label: '5% well capitalized, leverage', short: '5% leverage line' }];
+  // Banks in the community bank leverage ratio framework are well capitalized above 9% leverage.
+  if (S.cblr && S.cblr.some(Boolean)) capThresh.push({ y: 9, label: '9% community bank leverage minimum', short: '9% CBLR line' });
+  if (S.total_rbc_ratio.some(function(v){ return v != null; })) {
+    capSeries.unshift({ key: 'total_rbc_ratio', label: 'Total risk-based', values: S.total_rbc_ratio, color: SEC, w: 2.5 });
+    capThresh.unshift({ y: 10, label: '10% well capitalized, total', short: '10% total line' });
+  }
+  lineChart('c-capital', { aria: C.capital.aria, readout: C.capital.readout, tickFmt: pct0, fmt: pct1,
+    series: capSeries, thresholds: capThresh, notes: notes('capital') });
+})();
+</script>
+</body>
+</html>
