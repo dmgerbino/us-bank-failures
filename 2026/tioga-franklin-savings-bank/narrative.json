@@ -1,0 +1,67 @@
+{
+  "headline": "Tioga-Franklin Savings Bank's costly push into mortgages turned a profitable thrift into four years of losses, and no investor stepped in",
+  "title": "How Tioga-Franklin Savings Bank failed",
+  "dek": "Pennsylvania regulators closed the Philadelphia savings bank on {closed:date}, finding it in an unsafe and unsound condition. The FDIC's inspector general traced the failure to the cost of expanding its mortgage business: losses from 2023 on took its leverage ratio from {leverage_first:pct1} to {leverage_last:pct1}, and the bank couldn't find new investors. Second Federal Savings and Loan Association of Philadelphia took the deposits.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Tioga-Franklin's rose steadily as problem loans appeared and capital shrank, crossed 100% in {texas_cross_100}, and was {texas_last:pct1} at its last report, for {last_quarter}."
+    },
+    "credit": {
+      "h2": "Problem loans rose to {npl_ratio_last:pct1} of the book",
+      "p": "The bank had no nonaccrual loans until 2023. By {last_quarter} it had {nonaccrual_last_m:usd}, {npl_ratio_last:pct1} of loans, and reserves covered only {coverage_last:pct0} of them. Home loans were {residential_share_last:pct1} of the book, commercial real estate {nonres_cre_share_last:pct1} and business loans {ci_share_last:pct1}."
+    },
+    "margin": {
+      "h2": "Deposit costs more than doubled",
+      "p": "Interest-bearing deposits cost {deposit_cost_first:pct2} in {first_quarter} and {deposit_cost_last:pct2} in {last_quarter}. Earning assets yielded {asset_yield_last:pct2} at the end, and net interest margin was {nim_last:pct2}, not enough to cover the bank's higher operating costs."
+    },
+    "funding": {
+      "h2": "Brokered money came and went",
+      "p": "Brokered deposits peaked at {brokered_peak:pct1} of deposits in {brokered_peak_quarter} and fell to {brokered_last:pct1} by the end. Non-interest-bearing accounts were a small share throughout, {noninterest_last:pct1} at the last report."
+    },
+    "income": {
+      "h2": "Operating costs doubled and losses followed",
+      "p": "Noninterest expense rose from {nonint_exp_2022_m:usd} in 2022 to {nonint_exp_2024_m:usd} in 2024, the period of the mortgage expansion the inspector general described. The bank lost {net_income_2023_m:usdabs} in 2023, {net_income_2024_m:usdabs} in 2024 and {net_income_2025_m:usdabs} in 2025. In {worst_quarter}, a {worst_tax_m:usd} tax expense on a pre-tax loss, which usually means a write-off of deferred tax assets, deepened the loss to {worst_net_income_m:usdabs}."
+    },
+    "capital": {
+      "h2": "Capital ran down for three years",
+      "p": "Regulators call a bank well capitalized when its leverage ratio is at least 5% and its total risk-based capital ratio at least 10%. Tioga-Franklin's leverage ratio peaked at {leverage_peak:pct2} in {leverage_peak_quarter}, fell below 5% in {leverage_below_quarter}, and was {leverage_last:pct2} at the end, with total risk-based capital at {trbc_last:pct2}. Equity went from {equity_first_m:usd} to {equity_last_m:usd}."
+    },
+    "resolution": {
+      "h2": "The FDIC expects to lose {cost_pct_assets:pct1} of the bank's assets",
+      "p": "Second Federal Savings and Loan Association of Philadelphia assumed all deposits and agreed to buy substantially all assets, and the bank's single branch reopened under Second Federal. The FDIC estimates the cost to the Deposit Insurance Fund at {est_cost_m:usd}."
+    }
+  },
+  "annotations": [],
+  "timeline_h2": "What regulators found",
+  "timeline": [
+    {
+      "date": "2023-07",
+      "text": "After turnover in key board and executive positions that spring, examiners downgrade the bank's rating, citing asset quality, insufficient earnings and management oversight.",
+      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+    },
+    {
+      "date": "2024-04",
+      "text": "The FDIC and the Pennsylvania Department of Banking and Securities issue parallel consent orders.",
+      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+    },
+    {
+      "date": "2026-02",
+      "text": "The bank is rated in the lowest category and undercapitalized; by May it is significantly undercapitalized.",
+      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+    },
+    {
+      "date": "2026-08-21",
+      "text": "The Pennsylvania Department of Banking and Securities takes possession of the bank, citing an unsafe and unsound condition, and names the FDIC receiver.",
+      "url": "https://www.pa.gov/agencies/dobs/newsroom/pa-dobs-takes-possession-of-tioga-franklin-savings-bank"
+    },
+    {
+      "date": "2026-10",
+      "text": "The FDIC's inspector general, as reported by Banking Dive, finds the failure began with the cost of expanding the mortgage business; weak earnings led to liquidity and capital problems, and the bank failed when it couldn't find new investors.",
+      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+    }
+  ],
+  "notes": [
+    "The timeline's supervisory dates come from Banking Dive's account of the FDIC inspector general's failed bank review; the review itself wasn't available to read."
+  ],
+  "external": {}
+}
