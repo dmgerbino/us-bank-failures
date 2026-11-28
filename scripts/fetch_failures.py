@@ -63,6 +63,7 @@ def main():
         row["assets_as_of"] = det.get("as_of")
         row["assets_purchased_m"] = det.get("assets_purchased_m")
         row["est_cost_m"] = det.get("est_cost_m")
+        row["est_cost_initial_m"] = det.get("est_cost_m")   # the press release's first estimate
         row["cost_source"] = "FDIC press release (preliminary)" if det.get("est_cost_m") is not None else None
         apif = fdic.api_failure(r["cert"])
         if apif:

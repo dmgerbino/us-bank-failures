@@ -189,6 +189,7 @@ def facts_from(qs, failure):
         "closed": failure["closed"], "acquirer": failure["acquirer"], "regulator": failure.get("regulator"),
         "fdic_assets_m": failure.get("assets_m"), "fdic_deposits_m": failure.get("deposits_m"),
         "assets_purchased_m": failure.get("assets_purchased_m"), "est_cost_m": failure.get("est_cost_m"),
+        "est_cost_initial_m": failure.get("est_cost_initial_m"),
         "cost_pct_assets": round(100 * failure["est_cost_m"] / failure["assets_m"], 1)
         if failure.get("est_cost_m") and failure.get("assets_m") else None,
     }
@@ -287,7 +288,7 @@ def main():
                  "federal_regulator": inst.get("REGAGNT"), "holding_company": inst.get("NAMEHCR"),
                  "established": inst.get("ESTYMD"), "specialty": inst.get("SPECGRPN")},
         "failure": {k: failure.get(k) for k in ("closed", "acquirer", "regulator", "fund", "assets_m", "deposits_m",
-                                                  "assets_as_of", "assets_purchased_m", "est_cost_m", "cost_source",
+                                                  "assets_as_of", "assets_purchased_m", "est_cost_m", "est_cost_initial_m", "cost_source",
                                                   "resolution", "failure_page", "press_release")},
         "prior_raw": rows[0],   # the quarter before the first charted one, for averages and YTD
         "quarters": qs,

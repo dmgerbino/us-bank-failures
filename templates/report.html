@@ -244,7 +244,8 @@ __NOTES__
       // End labels: spread apart vertically so two lines ending close never collide.
       ends.sort(function(a, b){ return a.y - b.y; });
       for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 36) ends[i].y = ends[i-1].y + 36;
-      var over = ends.length ? ends[ends.length - 1].y - (H - m.b + 8) : 0;
+      // Keep the lowest two-line label clear of the year labels under the axis.
+      var over = ends.length ? ends[ends.length - 1].y - (H - m.b - 12) : 0;
       if (over > 0) ends.forEach(function(e){ e.y -= over; });
       ends.forEach(function(e){
         var t = svg.append('text').attr('x', e.x + 10).attr('y', Math.max(m.t, e.y));

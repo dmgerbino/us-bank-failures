@@ -9,7 +9,7 @@ Narrative text never types a figure. It cites computed facts as placeholders:
     {closed:date}      -> Sep 25, 2026  {nonaccrual_multiple:x} -> 17.1 times
     {ext.KEY}          -> an external fact from narrative.json "external", which
                           must carry its own source URL (cited in Method and sources)
-Formats: pct0 pct1 pct2 usd usd0 usd1 usdabs x date int raw (default raw).
+Formats: pct0 pct1 pct2 usd usd0 usd1 usdabs usdk x date int raw (default raw). usdk shows $ millions in thousands, for very small banks.
 
 narrative.json fields:
   headline     one-line finding (home list, og:description)
@@ -17,7 +17,7 @@ narrative.json fields:
   sections     {texas|credit|margin|funding|income|capital|resolution: {h2, p}}
                each h2 states the finding; p explains it
   annotations  [{chart, series?, quarter, text, dx, dy, anchor, wide_only?}]
-  timeline     [{date: YYYY-MM-DD, text, url}]  regulatory and enforcement events
+  timeline     [{date: YYYY-MM-DD | YYYY-MM | YYYY, text, url}]  regulatory and enforcement events
   notes        extra data notes (strings, placeholders allowed)
   external     {KEY: {value, label, url}}
 """
@@ -40,6 +40,9 @@ def fmt_value(v, f):
         raise ValueError("placeholder has no value")
     if f in ("pct0", "pct1", "pct2"):
         return f"{float(v):.{f[-1]}f}%"
+    if f == "usdk":     # tiny banks: $ millions shown in thousands, e.g. 0.067 -> $67,000
+        a, sign = abs(float(v)), "−" if float(v) < 0 else ""
+        return f"{sign}${round(a * 1000):,},000"
     if f == "usdabs":   # magnitude only, for "lost $75.3 million"
         return fmt_value(abs(float(v)), "usd1")
     if f in ("usd", "usd0", "usd1"):
@@ -193,14 +196,22 @@ def render(d, n):
     if n.get("timeline"):
         items = []
         for e in sorted(n["timeline"], key=lambda e: e["date"]):
-            day = (dt.date.fromisoformat(e["date"]).strftime("%B %-d, %Y") if len(e["date"]) == 10
-                   else dt.date.fromisoformat(e["date"] + "-01").strftime("%B %Y"))
+            ln = len(e["date"])   # YYYY-MM-DD, YYYY-MM, or YYYY when only the year is known
+            day = (dt.date.fromisoformat(e["date"]).strftime("%B %-d, %Y") if ln == 10
+                   else dt.date.fromisoformat(e["date"] + "-01").strftime("%B %Y") if ln == 7
+                   else e["date"])
             src = f' <a href="{html.escape(e["url"], quote=True)}" target="_blank" rel="noopener">Source</a>' if e.get("url") else ""
             items.append(f'<li><time datetime="{e["date"]}">{day}</time>{esc(f(e["text"]))}{src}</li>')
         out.append(f'<section><h2>{esc(f(n.get("timeline_h2") or "How regulators responded"))}</h2>'
                    f'<ol class="timeline">{"".join(items)}</ol></section>')
 
     notes = [f(x) for x in n.get("notes", [])]
+    first, latest = F.get("est_cost_initial_m"), F.get("est_cost_m")
+    if first and latest and abs(first - latest) / max(first, latest) > 0.1:
+        u = lambda v: fmt_value(v, "usd")
+        notes.append(f"The FDIC's estimate of the cost to the Deposit Insurance Fund has changed: its announcement at "
+                     f"closing put it at {u(first)}; its latest published estimate is {u(latest)}. Estimates change as "
+                     f"the FDIC sells the failed bank's assets. This report uses the latest.")
     for c in d["checks"]:
         if c["status"] in ("warn", "fail"):
             notes.append(c["detail"])

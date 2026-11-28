@@ -17,6 +17,7 @@
     "assets_as_of": "September 30, 2026",
     "assets_purchased_m": null,
     "est_cost_m": 1830.0,
+    "est_cost_initial_m": 1830.0,
     "cost_source": "FDIC press release (preliminary)",
     "fdic_confirmed": true
   },
@@ -37,6 +38,7 @@
     "assets_as_of": "June 30, 2026",
     "assets_purchased_m": 476.0,
     "est_cost_m": 114.0,
+    "est_cost_initial_m": 114.0,
     "cost_source": "FDIC press release (preliminary)",
     "fdic_confirmed": true
   },
@@ -57,6 +59,7 @@
     "assets_as_of": "June 30, 2026",
     "assets_purchased_m": null,
     "est_cost_m": 5.5,
+    "est_cost_initial_m": 5.5,
     "cost_source": "FDIC press release (preliminary)",
     "fdic_confirmed": true
   },
@@ -77,6 +80,7 @@
     "assets_as_of": "last call report before failure",
     "assets_purchased_m": null,
     "est_cost_m": 5.7,
+    "est_cost_initial_m": null,
     "cost_source": "FDIC BankFind failures data (latest estimate)",
     "resolution": "PA",
     "fdic_confirmed": true
@@ -98,6 +102,7 @@
     "assets_as_of": "last call report before failure",
     "assets_purchased_m": null,
     "est_cost_m": 1.2,
+    "est_cost_initial_m": 1.2,
     "cost_source": "FDIC BankFind failures data (latest estimate)",
     "resolution": "PA",
     "fdic_confirmed": true
@@ -119,6 +124,7 @@
     "assets_as_of": "last call report before failure",
     "assets_purchased_m": null,
     "est_cost_m": 97.3,
+    "est_cost_initial_m": 97.0,
     "cost_source": "FDIC BankFind failures data (latest estimate)",
     "resolution": "PI",
     "fdic_confirmed": true
@@ -140,6 +146,7 @@
     "assets_as_of": "last call report before failure",
     "assets_purchased_m": 251.0,
     "est_cost_m": 19.6,
+    "est_cost_initial_m": 19.7,
     "cost_source": "FDIC BankFind failures data (latest estimate)",
     "resolution": "PA",
     "fdic_confirmed": true
@@ -161,6 +168,7 @@
     "assets_as_of": "last call report before failure",
     "assets_purchased_m": null,
     "est_cost_m": 9.8,
+    "est_cost_initial_m": 23.7,
     "cost_source": "FDIC BankFind failures data (latest estimate)",
     "resolution": "PI",
     "fdic_confirmed": true
@@ -182,6 +190,7 @@
     "assets_as_of": "last call report before failure",
     "assets_purchased_m": 45.0,
     "est_cost_m": 31.9,
+    "est_cost_initial_m": 28.5,
     "cost_source": "FDIC BankFind failures data (latest estimate)",
     "resolution": "PA",
     "fdic_confirmed": true
