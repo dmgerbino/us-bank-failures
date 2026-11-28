@@ -1,0 +1,50 @@
+{
+  "headline": "The smallest standalone bank in the U.S. lost money almost every quarter for five years until its capital was gone",
+  "title": "How Kentland Federal Savings and Loan failed",
+  "dek": "The OCC closed the Kentland, Indiana, savings and loan on {closed:date}, finding it critically undercapitalized with no reasonable prospect of recovery. With {assets_last_m:usdk} in assets, it was too small for its income to cover its costs, and five years of small losses took its equity from {equity_first_m:usdk} to {equity_last_m:usdk}. Kentland Bank took the deposits.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Kentland's problem loans barely changed, but its capital kept shrinking, so the ratio crossed 100% in {texas_cross_100} and reached {texas_last:pct1} at its last report, for {last_quarter}."
+    },
+    "credit": {
+      "h2": "One problem loan was enough",
+      "p": "Kentland made home loans: residential mortgages were {residential_share_last:pct1} of its book. Nonaccrual loans never topped {nonaccrual_peak_m:usdk}, but at a bank this size that was {npl_ratio_last:pct1} of all loans, and reserves covered only {coverage_last:pct0} of it."
+    },
+    "margin": {
+      "h2": "Deposit costs tripled and the margin shrank",
+      "p": "Interest-bearing deposits cost {deposit_cost_first:pct2} in {first_quarter} and {deposit_cost_last:pct2} in {last_quarter}. Its mortgages yielded {asset_yield_last:pct2} at the end, but net interest margin fell from {nim_first:pct2} to {nim_last:pct2}, too thin to pay the costs of running a bank."
+    },
+    "funding": {
+      "h2": "Every deposit paid interest",
+      "p": "Kentland had no non-interest-bearing accounts and no brokered deposits. Its funding was the savings and time deposits of local customers, about {deposits_last_m:usdk} at the end."
+    },
+    "income": {
+      "h2": "Small losses, every year",
+      "p": "The bank lost {net_income_2022_m:usdk} in 2022, {net_income_2023_m:usdk} in 2023 and {net_income_2024_m:usdk} in 2024. In 2025 its noninterest expense rose to {nonint_exp_2025_m:usdk}, from {nonint_exp_2024_m:usdk} the year before, and the loss grew to {net_income_2025_m:usdk}."
+    },
+    "capital": {
+      "h2": "Capital ran out",
+      "p": "Kentland used the community bank leverage ratio framework for most of the period, under which a bank is well capitalized only above 9% leverage; under the standard framework the line is 5%. Its leverage ratio peaked at {leverage_peak:pct2} in {leverage_peak_quarter}, fell below 5% in {leverage_below_quarter}, and was {leverage_last:pct2} at the end, with equity of just {equity_last_m:usdk}."
+    },
+    "resolution": {
+      "h2": "Small in dollars, large as a share",
+      "p": "Kentland Bank assumed the deposits and the bank's single office. The FDIC estimates the cost to the Deposit Insurance Fund at {est_cost_m:usd}, {cost_pct_assets:pct0} of the bank's assets."
+    }
+  },
+  "annotations": [],
+  "timeline_h2": "The closing",
+  "timeline": [
+    {
+      "date": "2026-07-10",
+      "text": "The OCC closes the bank, citing substantial dissipation of assets and earnings from unsafe and unsound practices, losses that depleted its capital, and critical undercapitalization with no reasonable prospect of becoming adequately capitalized.",
+      "url": "https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-56.html"
+    },
+    {
+      "date": "2026-07-10",
+      "text": "Announcing that Kentland Bank will assume the deposits, the FDIC calls the failed bank the smallest standalone bank in the United States.",
+      "url": "https://www.fdic.gov/news/press-releases/2026/kentland-bank-assumes-all-deposits-kentland-federal-savings-and-loan"
+    }
+  ],
+  "notes": [],
+  "external": {}
+}

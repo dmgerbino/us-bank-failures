@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Kentland Federal Savings and Loan failed</title>
+<meta name="description" content="The smallest standalone bank in the U.S. lost money almost every quarter for five years until its capital was gone">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Dark is the default; light applies only when the reader picks it. */
+:root {
+  font-size: 16px;
+  --color-base:#000000; --color-surface:#0D0D0D; --color-border:#1F1F1F;
+  --color-secondary:#5B9BD5; --color-secondary-lt:#0A1520;
+  --color-accent:#FF6B52; --color-accent-lt:#1A0A08;
+  --color-text:#F0EDEA; --color-text-muted:#888580;
+  --color-warning:#F5A623; --color-warning-lt:#120A00;
+  --grid:#161616; --toggle-track:#1F1F1F; --toggle-knob:#F0EDEA;
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:32px; --space-xl:48px; --space-2xl:64px;
+  --sans:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --color-base:#F7F6F3; --color-surface:#FFFFFF; --color-border:#E2DFD8;
+  --color-secondary:#2C4A6E; --color-secondary-lt:#EDF2F9;
+  --color-accent:#C8412D; --color-accent-lt:#FDECEA;
+  --color-text:#1A1918; --color-text-muted:#5C5750;
+  --color-warning:#7A4F00; --color-warning-lt:#FFF4DC;
+  --grid:#ECE9E3; --toggle-track:#E2DFD8; --toggle-knob:#FFFFFF;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+html { background: var(--color-base); }
+body {
+  margin: 0; background: var(--color-base); color: var(--color-text);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.page { max-width: 760px; margin: 0 auto; padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-md); }
+.byline { font-size: .875rem; color: var(--color-text-muted); }
+.theme { display: flex; align-items: center; gap: var(--space-xs); font-size: .875rem; color: var(--color-text-muted); }
+.toggle { position: relative; display: inline-block; width: 52px; height: 28px; cursor: pointer; flex: none; }
+.toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.toggle-track { position: absolute; inset: 0; border-radius: 14px; background: var(--toggle-track); border: 1px solid var(--color-border); }
+.toggle-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--toggle-knob); border: 1px solid var(--color-border); transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.toggle input:checked + .toggle-track::after { transform: translateX(24px); }
+.toggle input:focus-visible + .toggle-track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.953rem, 6vw, 3.052rem); }
+h2 { font-size: 1.563rem; }
+.dek { font-size: 1.25rem; line-height: 1.45; color: var(--color-text-muted); margin: var(--space-sm) 0 0; max-width: 62ch; }
+section { padding-top: var(--space-xl); }
+section p { max-width: 64ch; margin: var(--space-sm) 0 0; }
+figure { margin: var(--space-md) 0 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: var(--space-sm) var(--space-sm) var(--space-xs); }
+figcaption { font-size: .875rem; color: var(--color-text-muted); padding-bottom: var(--space-xs); }
+.chart { width: 100%; min-height: 240px; touch-action: pan-y; }
+.chart svg { display: block; }
+.readout { font-size: .875rem; color: var(--color-text-muted); min-height: 1.5em; margin: 0; padding-top: var(--space-xs); border-top: 1px solid var(--color-border); }
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--color-text-muted); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .zero { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .threshold { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .note-line { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .note { fill: var(--color-text); }
+/* A halo in the chart's background colour keeps labels readable where a line passes behind them. */
+svg .note, svg .th-label { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
+svg .rule { stroke: var(--color-text-muted); stroke-width: 1; }
+.hero figure { margin-top: var(--space-lg); }
+.split { margin-top: var(--space-sm); }
+.split-row + .split-row { margin-top: var(--space-md); }
+.split-title { font-size: .875rem; color: var(--color-text-muted); margin: 0 0 var(--space-xs); }
+.bar { display: flex; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border); }
+.seg.keep { background: var(--color-secondary); }
+.seg.lose { background: var(--color-accent); }
+.seg.hatch { background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 8px); }
+.seg.dim { background: var(--color-accent); opacity: .35; }
+.legend { display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs); font-size: .875rem; }
+.legend div { color: var(--color-text-muted); }
+.legend strong { display: block; font-size: 1rem; color: var(--color-text); font-weight: 600; }
+.legend .right { text-align: right; }
+ol.timeline { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-left: 2px solid var(--color-border); }
+ol.timeline li { position: relative; padding: 0 0 var(--space-sm) var(--space-md); max-width: 64ch; }
+ol.timeline li::before { content: ''; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+ol.timeline time { display: block; font-size: .875rem; color: var(--color-text-muted); }
+table.data { width: 100%; border-collapse: collapse; font-size: .875rem; margin-top: var(--space-sm); }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+details.tbl { margin-top: var(--space-xs); font-size: .875rem; }
+details.tbl summary { cursor: pointer; color: var(--color-secondary); }
+.tbl-wrap { overflow-x: auto; }
+footer { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-text-muted); }
+footer h2 { font-family: var(--sans); font-size: 1rem; color: var(--color-text); font-weight: 600; }
+footer p, footer ul { max-width: 68ch; margin: var(--space-xs) 0 var(--space-md); }
+footer ul { padding-left: var(--space-sm); }
+footer li + li { margin-top: var(--space-xs); }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <span class="byline">U.S. bank failure report by <a href="https://dmgerbino.com">David Gerbino</a></span>
+  <div class="theme">
+    <span id="theme-label" aria-live="polite">Dark mode</span>
+    <label class="toggle" for="theme-toggle">
+      <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked>
+      <span class="toggle-track"></span>
+    </label>
+  </div>
+</header>
+<main>
+<section class="hero" style="padding-top:0"><h1>How Kentland Federal Savings and Loan failed</h1><p class="dek">The OCC closed the Kentland, Indiana, savings and loan on July 10, 2026, finding it critically undercapitalized with no reasonable prospect of recovery. With $3,727,000 in assets, it was too small for its income to cover its costs, and five years of small losses took its equity from $507,000 to $67,000. Kentland Bank took the deposits.</p>
+<p>The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Kentland's problem loans barely changed, but its capital kept shrinking, so the ratio crossed 100% in Q3 2025 and reached 217.8% at its last report, for Q1 2026.</p>
+<figure><figcaption>Texas ratio: problem assets as a share of tangible equity plus loan loss reserves</figcaption><div class="chart" id="c-texas"></div><p class="readout" id="c-texas-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Texas ratio</th></tr></thead><tbody><tr><td>Q2 2021</td><td>9.1%</td></tr><tr><td>Q3 2021</td><td>8.9%</td></tr><tr><td>Q4 2021</td><td>9.0%</td></tr><tr><td>Q1 2022</td><td>8.8%</td></tr><tr><td>Q2 2022</td><td>8.7%</td></tr><tr><td>Q3 2022</td><td>8.8%</td></tr><tr><td>Q4 2022</td><td>8.8%</td></tr><tr><td>Q1 2023</td><td>0.0%</td></tr><tr><td>Q2 2023</td><td>0.0%</td></tr><tr><td>Q3 2023</td><td>0.0%</td></tr><tr><td>Q4 2023</td><td>60.1%</td></tr><tr><td>Q1 2024</td><td>68.1%</td></tr><tr><td>Q2 2024</td><td>72.6%</td></tr><tr><td>Q3 2024</td><td>60.9%</td></tr><tr><td>Q4 2024</td><td>67.7%</td></tr><tr><td>Q1 2025</td><td>82.2%</td></tr><tr><td>Q2 2025</td><td>70.8%</td></tr><tr><td>Q3 2025</td><td>130.8%</td></tr><tr><td>Q4 2025</td><td>154.9%</td></tr><tr><td>Q1 2026</td><td>217.8%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>One problem loan was enough</h2><p>Kentland made home loans: residential mortgages were 94.6% of its book. Nonaccrual loans never topped $231,000, but at a bank this size that was 6.3% of all loans, and reserves covered only 15% of it.</p><figure><figcaption>Nonaccrual loans vs. allowance for credit losses</figcaption><div class="chart" id="c-credit"></div><p class="readout" id="c-credit-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Nonaccrual</th><th>Reserves</th><th>Coverage</th></tr></thead><tbody><tr><td>Q2 2021</td><td>$0.0M</td><td>$0.0M</td><td>61%</td></tr><tr><td>Q3 2021</td><td>$0.0M</td><td>$0.0M</td><td>64%</td></tr><tr><td>Q4 2021</td><td>$0.0M</td><td>$0.0M</td><td>67%</td></tr><tr><td>Q1 2022</td><td>$0.0M</td><td>$0.0M</td><td>70%</td></tr><tr><td>Q2 2022</td><td>$0.0M</td><td>$0.0M</td><td>73%</td></tr><tr><td>Q3 2022</td><td>$0.0M</td><td>$0.0M</td><td>75%</td></tr><tr><td>Q4 2022</td><td>$0.0M</td><td>$0.0M</td><td>79%</td></tr><tr><td>Q1 2023</td><td>$0.0M</td><td>$0.0M</td><td>n/a</td></tr><tr><td>Q2 2023</td><td>$0.0M</td><td>$0.0M</td><td>n/a</td></tr><tr><td>Q3 2023</td><td>$0.0M</td><td>$0.0M</td><td>n/a</td></tr><tr><td>Q4 2023</td><td>$0.0M</td><td>$0.0M</td><td>n/a</td></tr><tr><td>Q1 2024</td><td>$0.0M</td><td>$0.0M</td><td>n/a</td></tr><tr><td>Q2 2024</td><td>$0.2M</td><td>$0.0M</td><td>13%</td></tr><tr><td>Q3 2024</td><td>$0.2M</td><td>$0.0M</td><td>13%</td></tr><tr><td>Q4 2024</td><td>$0.2M</td><td>$0.0M</td><td>15%</td></tr><tr><td>Q1 2025</td><td>$0.2M</td><td>$0.0M</td><td>14%</td></tr><tr><td>Q2 2025</td><td>$0.2M</td><td>$0.0M</td><td>13%</td></tr><tr><td>Q3 2025</td><td>$0.2M</td><td>$0.0M</td><td>14%</td></tr><tr><td>Q4 2025</td><td>$0.2M</td><td>$0.0M</td><td>14%</td></tr><tr><td>Q1 2026</td><td>$0.2M</td><td>$0.0M</td><td>15%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Deposit costs tripled and the margin shrank</h2><p>Interest-bearing deposits cost 1.06% in Q2 2021 and 3.16% in Q1 2026. Its mortgages yielded 5.46% at the end, but net interest margin fell from 3.88% to 2.16%, too thin to pay the costs of running a bank.</p><figure><figcaption>Cost of interest-bearing deposits vs. net interest margin, annualized by quarter</figcaption><div class="chart" id="c-margin"></div><p class="readout" id="c-margin-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Deposit cost</th><th>NIM</th><th>Asset yield</th></tr></thead><tbody><tr><td>Q2 2021</td><td>1.06%</td><td>3.88%</td><td>4.88%</td></tr><tr><td>Q3 2021</td><td>0.82%</td><td>4.06%</td><td>4.76%</td></tr><tr><td>Q4 2021</td><td>1.03%</td><td>3.92%</td><td>4.83%</td></tr><tr><td>Q1 2022</td><td>0.81%</td><td>3.89%</td><td>4.66%</td></tr><tr><td>Q2 2022</td><td>0.64%</td><td>3.95%</td><td>4.66%</td></tr><tr><td>Q3 2022</td><td>0.85%</td><td>3.53%</td><td>4.44%</td></tr><tr><td>Q4 2022</td><td>0.71%</td><td>3.60%</td><td>4.67%</td></tr><tr><td>Q1 2023</td><td>0.87%</td><td>3.54%</td><td>4.76%</td></tr><tr><td>Q2 2023</td><td>1.76%</td><td>2.80%</td><td>4.90%</td></tr><tr><td>Q3 2023</td><td>1.92%</td><td>2.72%</td><td>4.73%</td></tr><tr><td>Q4 2023</td><td>2.04%</td><td>2.47%</td><td>4.93%</td></tr><tr><td>Q1 2024</td><td>2.38%</td><td>2.20%</td><td>4.70%</td></tr><tr><td>Q2 2024</td><td>2.53%</td><td>2.38%</td><td>4.90%</td></tr><tr><td>Q3 2024</td><td>2.71%</td><td>2.21%</td><td>4.97%</td></tr><tr><td>Q4 2024</td><td>2.85%</td><td>1.32%</td><td>4.89%</td></tr><tr><td>Q1 2025</td><td>4.41%</td><td>0.68%</td><td>4.77%</td></tr><tr><td>Q2 2025</td><td>3.16%</td><td>1.75%</td><td>4.86%</td></tr><tr><td>Q3 2025</td><td>4.44%</td><td>0.40%</td><td>4.93%</td></tr><tr><td>Q4 2025</td><td>3.42%</td><td>1.36%</td><td>4.95%</td></tr><tr><td>Q1 2026</td><td>3.16%</td><td>2.16%</td><td>5.46%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Every deposit paid interest</h2><p>Kentland had no non-interest-bearing accounts and no brokered deposits. Its funding was the savings and time deposits of local customers, about $3,656,000 at the end.</p><figure><figcaption>Share of total deposits</figcaption><div class="chart" id="c-funding"></div><p class="readout" id="c-funding-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Non-interest</th><th>Brokered</th></tr></thead><tbody><tr><td>Q2 2021</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q3 2021</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q4 2021</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q1 2022</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q2 2022</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q3 2022</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q4 2022</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q1 2023</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q2 2023</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q3 2023</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q4 2023</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q1 2024</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q2 2024</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q3 2024</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q4 2024</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q1 2025</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q2 2025</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q3 2025</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q4 2025</td><td>0.0%</td><td>0.0%</td></tr><tr><td>Q1 2026</td><td>0.0%</td><td>0.0%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Small losses, every year</h2><p>The bank lost −$67,000 in 2022, −$61,000 in 2023 and −$42,000 in 2024. In 2025 its noninterest expense rose to $346,000, from $194,000 the year before, and the loss grew to −$308,000.</p><figure><figcaption>Quarterly net income</figcaption><div class="chart" id="c-income"></div><p class="readout" id="c-income-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Net income</th><th>Provision</th></tr></thead><tbody><tr><td>Q2 2021</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q3 2021</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q4 2021</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q1 2022</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q2 2022</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q3 2022</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q4 2022</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q1 2023</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q2 2023</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q3 2023</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q4 2023</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q1 2024</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q2 2024</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q3 2024</td><td>$0.1M</td><td>$0.0M</td></tr><tr><td>Q4 2024</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q1 2025</td><td>−$0.1M</td><td>$0.0M</td></tr><tr><td>Q2 2025</td><td>−$0.1M</td><td>$0.0M</td></tr><tr><td>Q3 2025</td><td>−$0.1M</td><td>$0.0M</td></tr><tr><td>Q4 2025</td><td>−$0.0M</td><td>$0.0M</td></tr><tr><td>Q1 2026</td><td>−$0.0M</td><td>$0.0M</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Capital ran out</h2><p>Kentland used the community bank leverage ratio framework for most of the period, under which a bank is well capitalized only above 9% leverage; under the standard framework the line is 5%. Its leverage ratio peaked at 15.96% in Q3 2021, fell below 5% in Q3 2025, and was 1.66% at the end, with equity of just $67,000.</p><figure><figcaption>Regulatory capital ratios. Dashed lines mark the well-capitalized minimums: 10% total risk-based, 5% leverage, and 9% leverage for quarters in the community bank leverage ratio framework.</figcaption><div class="chart" id="c-capital"></div><p class="readout" id="c-capital-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Leverage</th><th>Total risk-based</th><th>Equity</th></tr></thead><tbody><tr><td>Q2 2021</td><td>14.78%</td><td>n/a</td><td>$0.5M</td></tr><tr><td>Q3 2021</td><td>15.96%</td><td>n/a</td><td>$0.5M</td></tr><tr><td>Q4 2021</td><td>15.67%</td><td>n/a</td><td>$0.5M</td></tr><tr><td>Q1 2022</td><td>14.30%</td><td>n/a</td><td>$0.5M</td></tr><tr><td>Q2 2022</td><td>13.71%</td><td>n/a</td><td>$0.4M</td></tr><tr><td>Q3 2022</td><td>13.56%</td><td>n/a</td><td>$0.4M</td></tr><tr><td>Q4 2022</td><td>13.04%</td><td>n/a</td><td>$0.4M</td></tr><tr><td>Q1 2023</td><td>12.93%</td><td>n/a</td><td>$0.4M</td></tr><tr><td>Q2 2023</td><td>12.77%</td><td>n/a</td><td>$0.4M</td></tr><tr><td>Q3 2023</td><td>12.53%</td><td>n/a</td><td>$0.4M</td></tr><tr><td>Q4 2023</td><td>11.81%</td><td>n/a</td><td>$0.3M</td></tr><tr><td>Q1 2024</td><td>10.69%</td><td>n/a</td><td>$0.3M</td></tr><tr><td>Q2 2024</td><td>10.08%</td><td>n/a</td><td>$0.3M</td></tr><tr><td>Q3 2024</td><td>10.48%</td><td>n/a</td><td>$0.3M</td></tr><tr><td>Q4 2024</td><td>9.26%</td><td>n/a</td><td>$0.3M</td></tr><tr><td>Q1 2025</td><td>7.47%</td><td>8.45%</td><td>$0.2M</td></tr><tr><td>Q2 2025</td><td>8.81%</td><td>21.52%</td><td>$0.3M</td></tr><tr><td>Q3 2025</td><td>4.25%</td><td>8.74%</td><td>$0.1M</td></tr><tr><td>Q4 2025</td><td>3.01%</td><td>8.06%</td><td>$0.1M</td></tr><tr><td>Q1 2026</td><td>1.66%</td><td>4.16%</td><td>$0.1M</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Small in dollars, large as a share</h2><p>Kentland Bank assumed the deposits and the bank's single office. The FDIC estimates the cost to the Deposit Insurance Fund at $1.2 million, 32% of the bank's assets.</p><figure><figcaption>Resolution, $ millions</figcaption><div class="split" role="img" aria-label="the FDIC estimates a $1.2M cost to the Deposit Insurance Fund."><div class="split-row"><p class="split-title">Total assets, $3.8M</p><div class="bar"><div class="seg hatch" style="flex:1.2"></div><div class="seg dim" style="flex:2.5999999999999996"></div></div><div class="legend"><div>Est. cost to insurance fund<strong>$1.2M</strong></div><div class="right">Remainder<strong>$2.6M</strong></div></div></div></div><p class="readout">Source: FDIC BankFind failures data (latest estimate); assets last call report before failure.</p></figure></section>
+<section><h2>The closing</h2><ol class="timeline"><li><time datetime="2026-07-10">July 10, 2026</time>The OCC closes the bank, citing substantial dissipation of assets and earnings from unsafe and unsound practices, losses that depleted its capital, and critical undercapitalization with no reasonable prospect of becoming adequately capitalized. <a href="https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-56.html" target="_blank" rel="noopener">Source</a></li><li><time datetime="2026-07-10">July 10, 2026</time>Announcing that Kentland Bank will assume the deposits, the FDIC calls the failed bank the smallest standalone bank in the United States. <a href="https://www.fdic.gov/news/press-releases/2026/kentland-bank-assumes-all-deposits-kentland-federal-savings-and-loan" target="_blank" rel="noopener">Source</a></li></ol></section>
+</main>
+<footer>
+<h2>Data notes</h2>
+<p>Figures are from the bank's call reports as published by the FDIC, Q2 2021 to Q1 2026, and from the FDIC's failure announcement. Income is filed year to date; quarterly figures are the differences.</p>
+<p>Texas ratio = (nonaccrual loans + loans 90 or more days past due + other real estate owned) / (equity capital − intangible assets + allowance for credit losses). Net interest margin, asset yield and deposit cost are each quarter's income or expense, annualized, over the average of that quarter's and the prior quarter's balances, so they differ slightly from the year-to-date ratios the FDIC publishes.</p>
+<ul><li>The bank used the community bank leverage ratio framework in 15 of 20 quarters (Q2 2021 to Q4 2024). In those quarters it reports no risk-based ratios, and well capitalized means a leverage ratio above 9%, so the capital chart shows that line too.</li></ul>
+<!-- pub:method -->
+<style>
+.ms p{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;color:var(--fg,inherit);margin:.5rem 0;max-width:65ch}
+.ms ul{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;list-style:disc;padding-left:1.1rem;margin:.5rem 0}
+.ms li{margin:.35rem 0;max-width:65ch}
+.ms a{color:var(--accent,var(--brand,#2A6DB0))}
+.ms p.ms-note{color:var(--muted,#5A626C)}
+</style>
+<section class="ms" aria-labelledby="h-method">
+<h2 id="h-method">Method and sources</h2>
+<p>Quarterly figures cover Q2 2021 to Q1 2026 and come from Kentland Federal Savings and Loan Association's call reports as published by the FDIC (BankFind), in thousands of dollars as filed. Income items are filed year to date and converted to single quarters; margins and deposit costs use average balances. The Texas ratio and other ratios are computed from the call report lines (definitions in Data notes), and every figure was recomputed independently before publishing. The estimated cost to the Deposit Insurance Fund is from the FDIC BankFind failures data (latest estimate); assets and deposits at failure are from the FDIC's failure announcement. Regulatory events link to the regulators' releases. Data was read on Nov 28, 2026.</p>
+<ul>
+<li><a href="https://www.fdic.gov/bank-failures/failed-bank-list/kentland-federal-savings-and-loan-association" target="_blank" rel="noopener">Kentland Federal Savings and Loan Association failed bank information (FDIC)</a></li>
+<li><a href="https://www.fdic.gov/news/press-releases/2026/kentland-bank-assumes-all-deposits-kentland-federal-savings-and-loan" target="_blank" rel="noopener">Kentland Federal Savings and Loan Association failure press release (FDIC)</a></li>
+<li><a href="https://api.fdic.gov/banks/financials?filters=CERT:28722&amp;sort_by=REPDTE&amp;sort_order=DESC" target="_blank" rel="noopener">Kentland Federal Savings and Loan Association call report data, Q2 2021 to Q1 2026 (FDIC BankFind)</a></li>
+<li><a href="https://banks.data.fdic.gov/bankfind-suite/bankfind/details/28722" target="_blank" rel="noopener">Kentland Federal Savings and Loan Association institution profile (FDIC BankFind)</a></li>
+</ul>
+<p class="ms-note">Not investment advice.</p>
+</section>
+<!-- /pub:method -->
+</footer>
+</div>
+<script type="application/json" id="report-data">{"quarters": ["Q2 2021", "Q3 2021", "Q4 2021", "Q1 2022", "Q2 2022", "Q3 2022", "Q4 2022", "Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023", "Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024", "Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026"], "series": {"cblr": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false], "texas_ratio": [9.12, 8.95, 8.98, 8.85, 8.7, 8.77, 8.76, 0.0, 0.0, 0.0, 60.11, 68.06, 72.64, 60.86, 67.66, 82.18, 70.75, 130.77, 154.93, 217.82], "nonaccrual_m": [0.049, 0.047, 0.045, 0.043, 0.041, 0.04, 0.038, 0.0, 0.0, 0.0, 0.0, 0.0, 0.231, 0.227, 0.226, 0.226, 0.225, 0.221, 0.22, 0.22], "allowance_m": [0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.029, 0.029, 0.029, 0.029, 0.029, 0.03, 0.034, 0.031, 0.03, 0.03, 0.03, 0.034], "reserve_coverage": [61.22, 63.83, 66.67, 69.77, 73.17, 75.0, 78.95, null, null, null, null, null, 12.55, 13.22, 15.04, 13.72, 13.33, 13.57, 13.64, 15.45], "nim": [3.88, 4.06, 3.92, 3.89, 3.95, 3.53, 3.6, 3.54, 2.8, 2.72, 2.47, 2.2, 2.38, 2.21, 1.32, 0.68, 1.75, 0.4, 1.36, 2.16], "deposit_cost": [1.06, 0.82, 1.03, 0.81, 0.64, 0.85, 0.71, 0.87, 1.76, 1.92, 2.04, 2.38, 2.53, 2.71, 2.85, 4.41, 3.16, 4.44, 3.42, 3.16], "asset_yield": [4.88, 4.76, 4.83, 4.66, 4.66, 4.44, 4.67, 4.76, 4.9, 4.73, 4.93, 4.7, 4.9, 4.97, 4.89, 4.77, 4.86, 4.93, 4.95, 5.46], "brokered_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "noninterest_share": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "net_income_m": [-0.01, -0.013, -0.024, -0.015, -0.015, -0.015, -0.022, -0.008, -0.014, -0.015, -0.024, -0.037, -0.016, 0.054, -0.043, -0.056, -0.076, -0.149, -0.027, -0.045], "provision_m": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.004], "leverage_ratio": [14.78, 15.96, 15.67, 14.3, 13.71, 13.56, 13.04, 12.93, 12.77, 12.53, 11.81, 10.69, 10.08, 10.48, 9.26, 7.47, 8.81, 4.25, 3.01, 1.66], "total_rbc_ratio": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 8.45, 21.52, 8.74, 8.06, 4.16], "equity_m": [0.507, 0.495, 0.471, 0.456, 0.441, 0.426, 0.404, 0.396, 0.382, 0.367, 0.342, 0.306, 0.289, 0.343, 0.3, 0.244, 0.288, 0.139, 0.112, 0.067], "assets_m": [3.424, 2.855, 3.015, 3.292, 3.189, 3.134, 3.081, 3.075, 2.974, 2.932, 2.897, 2.878, 2.865, 3.295, 3.252, 3.287, 3.33, 3.235, 3.817, 3.727], "loans_m": [2.867, 2.601, 2.453, 2.418, 2.951, 2.794, 2.792, 2.793, 2.69, 2.66, 2.625, 2.606, 2.574, 3.059, 2.828, 2.835, 2.875, 2.895, 3.325, 3.491], "deposits_m": [2.612, 2.237, 2.42, 2.531, 2.444, 2.254, 2.272, 2.323, 2.232, 2.358, 2.346, 2.367, 2.37, 2.946, 2.946, 3.042, 3.033, 3.094, 3.691, 3.656]}, "charts": {"texas": {"aria": "Line chart: Kentland Federal Savings and Loan Association Texas ratio went from 9.1% in Q2 2021 to 217.8% in Q1 2026.", "readout": "Tap or hover a chart for any quarter. 20 quarters of call reports, Q2 2021 to Q1 2026."}, "credit": {"aria": "Line chart: nonaccrual loans went from $0.0M to $0.2M; reserves from $0.0M to $0.0M.", "readout": "Reserves covered 15.4% of nonaccrual loans in Q1 2026."}, "margin": {"aria": "Line chart: deposit cost went from 1.1% to 3.2%; net interest margin from 3.9% to 2.2%.", "readout": "Earning assets yielded 5.5% in Q1 2026."}, "funding": {"aria": "Line chart: non-interest-bearing deposits went from 0.0% to 0.0% of deposits; brokered deposits from 0.0% to 0.0%.", "readout": "Brokered deposits peaked at 0.0% of deposits in Q2 2021."}, "income": {"aria": "Bar chart of quarterly net income; the largest loss was \u2212$0.1M in Q3 2025.", "readout": "Cumulative net income, Q2 2021 to Q1 2026: \u2212$0.6M."}, "capital": {"aria": "Line chart: Tier 1 leverage ratio went from 14.8% to 1.7%, peaking at 16.0% in Q3 2021.", "readout": "Equity went from $0.5M to $0.1M."}}, "annotations": []}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function(){
+  // ---------- theme: dark unless the reader chose light ----------
+  var KEY = 'usbf-theme', root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle'), label = document.getElementById('theme-label');
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e) {}
+  function apply(d){ root.setAttribute('data-theme', d ? 'dark' : 'light'); toggle.checked = d; toggle.setAttribute('aria-checked', String(d)); label.textContent = d ? 'Dark mode' : 'Light mode'; }
+  apply(saved !== 'light');
+  toggle.addEventListener('change', function(){ apply(toggle.checked); try { localStorage.setItem(KEY, toggle.checked ? 'dark' : 'light'); } catch(e) {} });
+
+  var R = JSON.parse(document.getElementById('report-data').textContent);
+  var Q = R.quarters;
+  // Year ticks: the first quarter of each year shown (Q1), labelled with the year.
+  var YEARS = []; Q.forEach(function(q, i){ if (q.slice(0,2) === 'Q1') YEARS.push([i, q.slice(3)]); });
+
+  var fmtPct = function(d){ return function(v){ return v == null ? 'n/a' : v.toFixed(d) + '%'; }; };
+  var pct0 = fmtPct(0), pct1 = fmtPct(1), pct2 = fmtPct(2);
+  function usd(v){ if (v == null) return 'n/a'; var a = Math.abs(v), s = v < 0 ? '−$' : '$';
+    return a >= 1000 ? s + (a/1000).toFixed(2) + 'B' : a >= 100 ? s + a.toFixed(0) + 'M' : s + a.toFixed(1) + 'M'; }
+  function usd0(v){ var a = Math.abs(v), s = v < 0 ? '−$' : '$'; return a >= 1000 ? s + (a/1000).toFixed(1) + 'B' : s + a.toFixed(0) + 'M'; }
+  var FMT = { pct0: pct0, pct1: pct1, pct2: pct2, usd: usd, usd0: usd0 };
+  function narrow(){ return window.innerWidth < 520; }
+
+  function mount(id, draw){
+    var host = document.getElementById(id); if (!host) return;
+    var lastW = 0;
+    function redraw(){ var w = host.clientWidth; if (w) { lastW = w; host.innerHTML = ''; draw(host, w); } }
+    new ResizeObserver(function(){ if (Math.abs(host.clientWidth - lastW) > 1) redraw(); }).observe(host);
+    // Label widths are measured, so draw again once the web fonts arrive.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  }
+  function frame(host, W, H, aria){
+    return d3.select(host).append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('role', 'img').attr('aria-label', aria);
+  }
+  function measure(svg, strings, weight){
+    var t = svg.append('text').attr('font-weight', weight || 400), w = 0;
+    strings.forEach(function(s){ t.text(s); w = Math.max(w, t.node().getComputedTextLength()); });
+    t.remove(); return Math.ceil(w);
+  }
+  // Year labels thin out instead of overlapping.
+  function xAxis(svg, x, H, m){
+    var g = svg.append('g'), lastRight = -Infinity;
+    YEARS.forEach(function(y){
+      var t = g.append('text').attr('x', x(y[0])).attr('y', H - 6).attr('text-anchor','middle').text(y[1]);
+      var bb = t.node().getBBox();
+      if (bb.x < lastRight + 12 || bb.x < 0 || bb.x + bb.width > +svg.attr('width')) { t.remove(); return; }
+      lastRight = bb.x + bb.width;
+      g.append('line').attr('class','grid').attr('x1', x(y[0])).attr('x2', x(y[0])).attr('y1', H - m.b).attr('y2', H - m.b + 6);
+    });
+  }
+  // Notes never overlap other text: try four placements, else drop the note.
+  function hit(a, b){ return a.x < b.x + b.width + 4 && b.x < a.x + a.width + 4 && a.y < b.y + b.height + 2 && b.y < a.y + a.height + 2; }
+  function place(svg, draw){
+    var W = +svg.attr('width'), H = +svg.attr('height');
+    var others = svg.selectAll('text').nodes().map(function(el){ return el.getBBox(); });
+    return function(tries){
+      for (var k = 0; k < tries.length; k++){
+        var g = svg.append('g'); var t = draw(g, tries[k]); var bb = t.node().getBBox();
+        if (bb.x >= 0 && bb.x + bb.width <= W && bb.y >= 0 && bb.y + bb.height <= H && !others.some(function(o){ return hit(bb, o); })) return true;
+        g.remove();
+      }
+      return false;
+    };
+  }
+  function addNote(svg, px, py, n){
+    var flip = { start: 'end', end: 'start' }, dx = n.dx || 0, dy = n.dy || 0, an = n.anchor || 'start';
+    place(svg, function(g, c){
+      var tx = px + c.dx, ty = py + c.dy;
+      g.append('line').attr('class','note-line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty + (c.dy < 0 ? 6 : -14));
+      var t = g.append('text').attr('class','note').attr('x', tx).attr('y', ty).attr('text-anchor', c.anchor);
+      n.text.split('\n').forEach(function(line, j){ t.append('tspan').attr('x', tx).attr('dy', j ? '1.25em' : 0).text(line); });
+      return t;
+    })([{dx: dx, dy: dy, anchor: an}, {dx: dx, dy: -dy, anchor: an}, {dx: -dx, dy: dy, anchor: flip[an]}, {dx: -dx, dy: -dy, anchor: flip[an]}]);
+  }
+  function thresholdLabel(svg, x0, y, label, shortLabel){
+    [label, shortLabel].filter(Boolean).some(function(txt){
+      return place(svg, function(g, c){ return g.append('text').attr('class', 'th-label').attr('x', x0 + 4).attr('y', y + c.dy).text(txt); })([{dy: -8}, {dy: 18}]);
+    });
+  }
+
+  // ---------- line chart ----------
+  function lineChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = cfg.height || 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var all = [].concat.apply([], cfg.series.map(function(s){ return s.values.filter(function(v){ return v != null; }); }));
+      var lo = Math.min(0, d3.min(all)), hi = Math.max(d3.max(all), cfg.minTop || 0) * 1.08;
+      var y = d3.scaleLinear().domain([lo, hi]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(cfg.tickFmt)) + 12;
+      m.r = 18 + Math.max(
+        measure(svg, cfg.series.map(function(s){ return cfg.fmt(last(s.values)); }), 600),
+        measure(svg, cfg.series.map(function(s){ return s.label; })));
+      var x = d3.scaleLinear().domain([0, Q.length - 1]).range([m.l, W - m.r]);
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(cfg.tickFmt(t));
+      });
+      xAxis(svg, x, H, m);
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        svg.append('line').attr('class','threshold').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(th.y)).attr('y2', y(th.y));
+      });
+      var ends = [];
+      cfg.series.forEach(function(s){
+        var line = d3.line().defined(function(d){ return d != null; }).x(function(d,i){ return x(i); }).y(function(d){ return y(d); }).curve(d3.curveMonotoneX);
+        svg.append('path').attr('d', line(s.values)).attr('fill','none').style('stroke', s.color)
+          .attr('stroke-width', s.w || 2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+        var li = lastIndex(s.values); if (li < 0) return;
+        svg.append('circle').attr('cx', x(li)).attr('cy', y(s.values[li])).attr('r', 4).style('fill', s.color);
+        ends.push({ s: s, y: y(s.values[li]), x: x(li) });
+      });
+      // End labels: spread apart vertically so two lines ending close never collide.
+      ends.sort(function(a, b){ return a.y - b.y; });
+      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 36) ends[i].y = ends[i-1].y + 36;
+      // Keep the lowest two-line label clear of the year labels under the axis.
+      var over = ends.length ? ends[ends.length - 1].y - (H - m.b - 12) : 0;
+      if (over > 0) ends.forEach(function(e){ e.y -= over; });
+      ends.forEach(function(e){
+        var t = svg.append('text').attr('x', e.x + 10).attr('y', Math.max(m.t, e.y));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '-0.15em').style('fill', e.s.color).attr('font-weight', 600).text(cfg.fmt(last(e.s.values)));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '1.25em').text(e.s.label);
+      });
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        thresholdLabel(svg, m.l, y(th.y), narrow() ? (th.short || th.label) : th.label, th.short);
+      });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        var s = cfg.series.filter(function(s){ return s.key === n.series; })[0] || cfg.series[0];
+        if (s.values[i] == null) return;
+        addNote(svg, x(i), y(s.values[i]), n);
+      });
+      var focus = svg.append('g').style('display','none');
+      focus.append('line').attr('class','rule').attr('y1', m.t).attr('y2', H - m.b);
+      var dots = cfg.series.map(function(s){ return focus.append('circle').attr('r', 5).style('fill', s.color).style('stroke','var(--color-surface)').attr('stroke-width', 2); });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.round(x.invert(d3.pointer(ev)[0]))));
+        focus.style('display', null); focus.select('line').attr('x1', x(i)).attr('x2', x(i));
+        cfg.series.forEach(function(s, k){ dots[k].style('display', s.values[i] == null ? 'none' : null).attr('cx', x(i)).attr('cy', s.values[i] == null ? 0 : y(s.values[i])); });
+        readout.textContent = Q[i] + ': ' + cfg.series.map(function(s){ return s.label + ' ' + cfg.fmt(s.values[i]); }).join(', ');
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', H - m.t - m.b)
+        .attr('fill','transparent').on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ focus.style('display','none'); readout.textContent = cfg.readout || ''; });
+    });
+  }
+  function last(a){ var i = lastIndex(a); return i < 0 ? null : a[i]; }
+  function lastIndex(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i] != null) return i; return -1; }
+
+  // ---------- bar chart (net income) ----------
+  function barChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var lo = Math.min(0, d3.min(cfg.values)), hi = Math.max(0, d3.max(cfg.values));
+      var y = d3.scaleLinear().domain([lo * 1.08, hi * 1.08 || 1]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(usd0)) + 12;
+      var x = d3.scaleBand().domain(d3.range(Q.length)).range([m.l, W - m.r]).padding(0.25);
+      var xc = function(i){ return x(i) + x.bandwidth() / 2; };
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(usd0(t));
+      });
+      xAxis(svg, xc, H, m);
+      var bars = svg.append('g').selectAll('rect').data(cfg.values).enter().append('rect')
+        .attr('x', function(d,i){ return x(i); }).attr('width', x.bandwidth())
+        .attr('y', function(d){ return y(Math.max(0, d)); })
+        .attr('height', function(d){ return Math.max(1, Math.abs(y(d) - y(0))); })
+        .style('fill', function(d){ return d < 0 ? 'var(--color-accent)' : 'var(--color-secondary)'; });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        addNote(svg, xc(i), y(cfg.values[i]), n);
+      });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.floor((d3.pointer(ev)[0] - m.l) / x.step())));
+        bars.style('opacity', function(d, k){ return k === i ? 1 : 0.45; });
+        readout.textContent = Q[i] + ': net income ' + usd(cfg.values[i]);
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill','transparent')
+        .on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ bars.style('opacity', 1); readout.textContent = cfg.readout || ''; });
+    });
+  }
+
+  // ---------- wire the fixed chart set to the data ----------
+  var S = R.series, C = R.charts;
+  var ACC = 'var(--color-accent)', SEC = 'var(--color-secondary)', TXT = 'var(--color-text)';
+  function notes(id){ return (R.annotations || []).filter(function(a){ return a.chart === id; }); }
+
+  lineChart('c-texas', { aria: C.texas.aria, readout: C.texas.readout, tickFmt: pct0, fmt: pct1, height: 300, minTop: 110,
+    series: [{ key: 'texas_ratio', label: 'Texas ratio', values: S.texas_ratio, color: ACC, w: 2.5 }],
+    thresholds: [{ y: 100, label: '100%: insolvency warning', short: '100% warning' }], notes: notes('texas') });
+  lineChart('c-credit', { aria: C.credit.aria, readout: C.credit.readout, tickFmt: usd0, fmt: usd,
+    series: [{ key: 'nonaccrual_m', label: 'Nonaccrual', values: S.nonaccrual_m, color: ACC, w: 2.5 },
+             { key: 'allowance_m', label: 'Reserves', values: S.allowance_m, color: SEC }], notes: notes('credit') });
+  lineChart('c-margin', { aria: C.margin.aria, readout: C.margin.readout, tickFmt: pct0, fmt: pct2,
+    series: [{ key: 'deposit_cost', label: 'Deposit cost', values: S.deposit_cost, color: ACC, w: 2.5 },
+             { key: 'nim', label: 'Net int. margin', values: S.nim, color: SEC }], notes: notes('margin') });
+  lineChart('c-funding', { aria: C.funding.aria, readout: C.funding.readout, tickFmt: pct0, fmt: pct1,
+    series: [{ key: 'noninterest_share', label: 'Non-interest', values: S.noninterest_share, color: SEC },
+             { key: 'brokered_share', label: 'Brokered', values: S.brokered_share, color: ACC, w: 2.5 }], notes: notes('funding') });
+  barChart('c-income', { aria: C.income.aria, readout: C.income.readout, values: S.net_income_m, notes: notes('income') });
+  var capSeries = [{ key: 'leverage_ratio', label: 'Tier 1 leverage', values: S.leverage_ratio, color: TXT }];
+  var capThresh = [{ y: 5, label: '5% well capitalized, leverage', short: '5% leverage line' }];
+  // Banks in the community bank leverage ratio framework are well capitalized above 9% leverage.
+  if (S.cblr && S.cblr.some(Boolean)) capThresh.push({ y: 9, label: '9% community bank leverage minimum', short: '9% CBLR line' });
+  if (S.total_rbc_ratio.some(function(v){ return v != null; })) {
+    capSeries.unshift({ key: 'total_rbc_ratio', label: 'Total risk-based', values: S.total_rbc_ratio, color: SEC, w: 2.5 });
+    capThresh.unshift({ y: 10, label: '10% well capitalized, total', short: '10% total line' });
+  }
+  lineChart('c-capital', { aria: C.capital.aria, readout: C.capital.readout, tickFmt: pct0, fmt: pct1,
+    series: capSeries, thresholds: capThresh, notes: notes('capital') });
+})();
+</script>
+</body>
+</html>
