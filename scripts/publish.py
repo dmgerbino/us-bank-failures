@@ -42,6 +42,11 @@ OG_MARK = ("<!-- pub:og -->", "<!-- /pub:og -->")
 METHOD_TEMPLATE = os.path.join(ROOT, "templates", "method-and-sources.html")
 METHOD_MARK = ("<!-- pub:method -->", "<!-- /pub:method -->")
 MAX_BYTES = 50 * 1024 * 1024
+# Dark is the default on every page; light only when the reader picks it with the
+# toggle. The choice is stored per browser under one key for the whole site.
+THEME_KEY = "usbf-theme"
+THEME_HEAD = ('<script>(function(){var t=null;try{t=localStorage.getItem("%s")}catch(e){}'
+              'document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>' % THEME_KEY)
 CDN_D3 = re.compile(r'<script[^>]+src="https://[^"]*d3[^"]*\.js"[^>]*></script>')
 
 
@@ -186,6 +191,8 @@ def build_page(slug, row):
     src = open(os.path.join(d, "report.html"), encoding="utf-8").read()
     depth = "../" * slug.count("/") + "../"
     src = CDN_D3.sub(f'<script src="{depth}assets/d3.min.js"></script>', src)
+    hd = re.search(r"<head[^>]*>", src, re.I)
+    src = src[:hd.end()] + "\n" + THEME_HEAD + src[hd.end():]
     h = re.search(r"</head>", src, re.I)
     src = src[:h.start()] + bank_head(slug, row) + "\n" + src[h.start():]
     nav = PUB_CSS + f'<nav class="pub-nav"><a href="{depth}">← All U.S. bank failures</a></nav>'
@@ -216,9 +223,16 @@ def write_csv(slug):
 
 # ------------------------------------------------------------------ indexes
 INDEX_CSS = """
-:root{--bg:#F7F6F3;--surface:#FFFFFF;--fg:#1A1918;--muted:#5C5750;--rule:#E2DFD8;--accent:#2C4A6E;--loss:#C8412D;--warn:#7A4F00;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A39F99;--rule:#1F1F1F;--accent:#5B9BD5;--loss:#FF6B52;--warn:#F5A623;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A39F99;--rule:#1F1F1F;--accent:#5B9BD5;--loss:#FF6B52;--warn:#F5A623;color-scheme:dark}
+:root{--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A39F99;--rule:#1F1F1F;--accent:#5B9BD5;--loss:#FF6B52;--warn:#F5A623;--knob:#F0EDEA;color-scheme:dark}
+:root[data-theme="light"]{--bg:#F7F6F3;--surface:#FFFFFF;--fg:#1A1918;--muted:#5C5750;--rule:#E2DFD8;--accent:#2C4A6E;--loss:#C8412D;--warn:#7A4F00;--knob:#FFFFFF;color-scheme:light}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:.875rem;color:var(--muted);margin-bottom:16px}
+.toggle{position:relative;display:inline-block;width:52px;height:28px;cursor:pointer}
+.toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.toggle-track{position:absolute;inset:0;border-radius:14px;background:var(--rule);border:1px solid var(--rule)}
+.toggle-track::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--knob);border:1px solid var(--rule);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.toggle input:checked+.toggle-track::after{transform:translateX(24px)}
+.toggle input:focus-visible+.toggle-track{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.toggle-track::after{transition:none}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:46rem;margin:0 auto;padding:2rem max(16px,env(safe-area-inset-right,0px)) 4rem max(16px,env(safe-area-inset-left,0px))}
@@ -278,6 +292,7 @@ def page(title, desc, url, image, body, stamp, kind="website"):
           "author": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL}}
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+{THEME_HEAD}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
@@ -285,9 +300,16 @@ def page(title, desc, url, image, body, stamp, kind="website"):
 {og_tags(title, desc, url, image, "U.S. Bank Failures by @dmgerbino: count of bank closures this year", stamp, stamp, kind)}
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <style>{INDEX_CSS}</style></head><body><main>
+<div class="top"><span id="theme-label" aria-live="polite">Dark mode</span>
+<label class="toggle" for="theme-toggle"><input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked><span class="toggle-track"></span></label></div>
 {body}
 <footer>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Failure list from the FDIC; reports built from call report data. Not investment advice.</footer>
-</main></body></html>
+</main>
+<script>(function(){{var r=document.documentElement,t=document.getElementById("theme-toggle"),l=document.getElementById("theme-label");
+function a(d){{r.setAttribute("data-theme",d?"dark":"light");t.checked=d;t.setAttribute("aria-checked",String(d));l.textContent=d?"Dark mode":"Light mode"}}
+a(r.getAttribute("data-theme")!=="light");
+t.addEventListener("change",function(){{a(t.checked);try{{localStorage.setItem("{THEME_KEY}",t.checked?"dark":"light")}}catch(e){{}}}})}})()</script>
+</body></html>
 """
 
 

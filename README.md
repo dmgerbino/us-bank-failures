@@ -41,6 +41,10 @@ Live site: https://dmgerbino.github.io/us-bank-failures/ (GitHub Pages, branch `
 
 `python3 scripts/publish.py build` rebuilds every page; `python3 scripts/publish.py og` re-renders every share card.
 
+## Theme
+
+Every page opens in dark mode (pure `#000000`), whatever the reader's system setting. Light mode appears only when the reader picks it with the toggle; the choice is saved in the browser under `usbf-theme` and applies across the whole site. `publish.py` puts a small script at the top of each page's `<head>` so there's no light flash before dark loads.
+
 ## Share cards
 
 1200x630, Inter, pure black, matching bank-earnings-reports. The home card shows the current year's failure count, assets and a dot per failure; before the year's first failure it reads "No U.S. banks closed yet in <year>" with the prior year's total. A bank card shows the bank, place, closing date and acquirer, the Texas ratio over the 20 quarters before failure against the 100% line, total assets and the FDIC's estimated cost.

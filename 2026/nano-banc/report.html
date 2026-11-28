@@ -272,11 +272,11 @@ footer li + li { margin-top: var(--space-xs); }
 (function(){
   // ---------- theme ----------
   var root = document.documentElement, toggle = document.getElementById('theme-toggle'), label = document.getElementById('theme-label');
-  var saved = null; try { saved = localStorage.getItem('nb-theme'); } catch(e) {}
-  var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var saved = null; try { saved = localStorage.getItem('usbf-theme'); } catch(e) {}
+  var dark = saved !== 'light';   // dark by default; light only when the reader chose it
   function apply(d){ root.setAttribute('data-theme', d ? 'dark' : 'light'); toggle.checked = d; toggle.setAttribute('aria-checked', String(d)); label.textContent = d ? 'Dark mode' : 'Light mode'; }
   apply(dark);
-  toggle.addEventListener('change', function(){ apply(toggle.checked); try { localStorage.setItem('nb-theme', toggle.checked ? 'dark' : 'light'); } catch(e) {} });
+  toggle.addEventListener('change', function(){ apply(toggle.checked); try { localStorage.setItem('usbf-theme', toggle.checked ? 'dark' : 'light'); } catch(e) {} });
 
   // ---------- data ----------
   var Q = ['Q3 2021','Q4 2021','Q1 2022','Q2 2022','Q3 2022','Q4 2022','Q1 2023','Q2 2023','Q3 2023','Q4 2023',
