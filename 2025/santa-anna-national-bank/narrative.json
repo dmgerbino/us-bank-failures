@@ -1,0 +1,52 @@
+{
+  "headline": "The Santa Anna National Bank reported a profit every quarter for five years; a breakdown in its controls had let fraudulent activity spread through its loans",
+  "title": "How The Santa Anna National Bank failed",
+  "dek": "The OCC closed the bank in Santa Anna, Texas, on {closed:date}, finding its assets were worth less than it owed. Its call reports showed steady profits and almost no problem loans. Treasury's inspector general later pointed to a breakdown in internal controls that allowed fraudulent activity across much of the loan book. Coleman County State Bank took the insured deposits.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Santa Anna's never rose above {texas_peak:pct1} and was {texas_last:pct1} at its last report, for {last_quarter}. By the inspector general's account, the books didn't show the bank's real condition."
+    },
+    "credit": {
+      "h2": "Reported problem loans stayed near zero",
+      "p": "Nonaccrual loans peaked at {nonaccrual_peak_m:usd} and were {npl_ratio_last:pct1} of loans at the end, and reserves covered them {coverage_last:pct0} over. The bank lent mostly to businesses and consumers: commercial and industrial loans were {ci_share_last:pct1} of the book and consumer loans {consumer_share_last:pct1}. Treasury's inspector general found that weak board oversight and internal controls masked weaknesses in that portfolio."
+    },
+    "margin": {
+      "h2": "Its margin held up",
+      "p": "Deposit costs rose from {deposit_cost_first:pct2} to {deposit_cost_last:pct2}, but earning assets yielded {asset_yield_last:pct2} at the end, so net interest margin stayed near {nim_last:pct2}. Nothing in the margin signaled trouble."
+    },
+    "funding": {
+      "h2": "Local deposits, and a late jump in size",
+      "p": "The bank used no brokered funding; non-interest-bearing accounts were {noninterest_last:pct1} of deposits at the end. Its assets were roughly flat for four years, then rose to {assets_last_m:usd} in its last two reports. Uninsured deposits were {uninsured_last:pct1} of the total."
+    },
+    "income": {
+      "h2": "A profit every quarter",
+      "p": "Santa Anna reported net income of {net_income_2023_m:usd} in 2023 and {net_income_2024_m:usd} in 2024, and earned {cum_net_income_m:usd} over the {n_quarters:int} quarters charted. Its weakest quarter still showed a {worst_net_income_m:usd} profit."
+    },
+    "capital": {
+      "h2": "Reported capital slipped below its framework's line",
+      "p": "Santa Anna used the community bank leverage ratio framework, under which a bank counts as well capitalized only with a leverage ratio above 9%. Its ratio was {leverage_prev:pct2} in {prev_quarter} and {leverage_last:pct2} in {last_quarter}, as assets grew faster than equity. When losses hidden in the loan book were recognized, they exceeded the bank's capital."
+    },
+    "resolution": {
+      "h2": "Only insured deposits moved",
+      "p": "Coleman County State Bank assumed the insured deposits and some assets, so depositors above the insurance limit had to wait on the FDIC's recoveries. The FDIC's latest estimate of the cost to the Deposit Insurance Fund is {est_cost_m:usd}, {cost_pct_assets:pct1} of the bank's assets."
+    }
+  },
+  "annotations": [],
+  "timeline_h2": "What regulators and the inspector general found",
+  "timeline": [
+    {
+      "date": "2025-06-27",
+      "text": "The OCC closes the bank, citing substantial dissipation of assets and earnings from unsafe or unsound practices, an unsafe or unsound condition, and assets worth less than its obligations.",
+      "url": "https://occ.gov/news-issuances/news-releases/2025/nr-occ-2025-62.html"
+    },
+    {
+      "date": "2026-03-11",
+      "text": "Treasury's inspector general reports a critical breakdown in the bank's internal controls that allowed fraudulent activity affecting a substantial portion of the loan portfolio, and inaccurate representations of the bank's financial condition. It does not name those responsible.",
+      "url": "https://oig.treasury.gov/system/files/2026-03/Failed-Bank-Limited-Review-Memo---Santa-Anna-National-Bank-TX-508-(locked).pdf"
+    }
+  ],
+  "notes": [
+    "The call reports a failed bank filed may not reflect its true condition. Treasury's inspector general found the bank's records misrepresented its financial condition."
+  ],
+  "external": {}
+}
