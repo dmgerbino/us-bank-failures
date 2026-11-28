@@ -1,0 +1,88 @@
+{
+  "headline": "Pulaski Savings Bank's call reports looked healthy to the end; deposits missing from its books left the FDIC expecting to lose {cost_pct_assets:pct0} of its assets",
+  "title": "How Pulaski Savings Bank failed",
+  "dek": "Illinois regulators closed the Chicago savings bank on {closed:date}. Its last call report, for {last_quarter}, showed almost no problem loans and a {leverage_last:pct1} leverage ratio. The FDIC's inspector general later found at least {ext.unrecorded_deposits} of deposits that were never recorded in the bank's system, and the FDIC now estimates the failure will cost the insurance fund {est_cost_m:usd}, {cost_pct_assets:pct0} of the bank's assets.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Pulaski's never came close: it peaked at {texas_peak:pct1} in {texas_peak_quarter} and was {texas_last:pct1} at the last report. Nothing in these numbers warned of failure, because the problem wasn't in them."
+    },
+    "credit": {
+      "h2": "Bad loans weren't the problem",
+      "p": "Pulaski was a mortgage lender: home loans were {residential_share_last:pct1} of its book. Nonaccrual loans never exceeded {nonaccrual_peak_m:usd}, and the bank charged off nothing in its last five years of reports. The losses came from the other side of the balance sheet."
+    },
+    "margin": {
+      "h2": "Its reported deposit costs stayed low",
+      "p": "Pulaski reported paying {deposit_cost_first:pct2} on interest-bearing deposits in {first_quarter} and only {deposit_cost_last:pct2} in {last_quarter}, while its earning assets yielded {asset_yield_last:pct2}. Read with hindsight, that low reported cost is consistent with the inspector general's finding that certificates of deposit, and the interest owed on them, were missing from the bank's records."
+    },
+    "funding": {
+      "h2": "Almost all of its deposits paid interest",
+      "p": "Non-interest-bearing deposits were only {noninterest_last:pct1} of deposits at the last report, and the bank used no brokered funding. It relied on savings and time deposits, the accounts examiners later found had been kept off its core system."
+    },
+    "income": {
+      "h2": "It reported small profits and losses, never a crisis",
+      "p": "Pulaski reported net income of {net_income_2022_m:usd} in 2022 and {net_income_2023_m:usd} in 2023, and its largest quarterly loss was {worst_net_income_m:usdabs}. Across the {n_quarters:int} quarters it earned {cum_net_income_m:usd} in all."
+    },
+    "capital": {
+      "h2": "Reported capital was well above the line",
+      "p": "Regulators call a bank well capitalized when its leverage ratio is at least 5% and its total risk-based capital ratio at least 10%. Pulaski reported {leverage_last:pct2} and {trbc_last:pct2} in {last_quarter}. Once the missing deposits were recorded, they exceeded the bank's equity, and in December 2024 the FDIC told the bank it was critically undercapitalized."
+    },
+    "resolution": {
+      "h2": "The FDIC expects to lose {cost_pct_assets:pct0} of the bank's assets",
+      "p": "Millennium Bank of Des Plaines assumed all deposits and agreed to buy about {assets_purchased_m:usd} of assets. The inspector general compared the expected loss rate with an average of {ext.avg_loss_rate} for failures over the previous five years."
+    }
+  },
+  "annotations": [],
+  "timeline_h2": "What examiners found",
+  "timeline": [
+    {
+      "date": "2017-10",
+      "text": "After downgrading the bank's rating, the FDIC and the Illinois regulator enter a memorandum of understanding with it; it is revised in 2020 and 2023.",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2025-06/Failed%20Bank%20Review%20-%20Pulaski%20Savings%20Bank%20REV-25-02_1.pdf"
+    },
+    {
+      "date": "2023",
+      "text": "Examiners downgrade management to deficient. The chief executive, who was also chief financial and chief credit officer and prepared the call reports, is absent during the exam, and the bank can't produce call report workpapers.",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-03/EVAL-26-01-In-Depth-Review-of-Pulaski-Savings-Bank.pdf"
+    },
+    {
+      "date": "2024-12-23",
+      "text": "The FDIC learns the bank has at least {ext.unresolved} in unresolved transactions.",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-03/EVAL-26-01-In-Depth-Review-of-Pulaski-Savings-Bank.pdf"
+    },
+    {
+      "date": "2024-12-27",
+      "text": "The FDIC notifies the bank it is critically undercapitalized: at least {ext.unrecorded_deposits} of certificate of deposit liabilities were not recorded in its core system.",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2025-06/Failed%20Bank%20Review%20-%20Pulaski%20Savings%20Bank%20REV-25-02_1.pdf"
+    },
+    {
+      "date": "2025-01-17",
+      "text": "The Illinois Department of Financial and Professional Regulation closes the bank, citing an unsafe and unsound condition and impaired capital, and names the FDIC receiver.",
+      "url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/news/2025/2025-1-17-idfpr-banking-release.pdf"
+    },
+    {
+      "date": "2026-03",
+      "text": "The FDIC's inspector general publishes an in-depth review. It does not say who was responsible for the unrecorded deposits.",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-03/EVAL-26-01-In-Depth-Review-of-Pulaski-Savings-Bank.pdf"
+    }
+  ],
+  "notes": [
+    "The call reports a failed bank filed may not reflect its true condition. Pulaski's last report, for {last_quarter}, was filed before examiners found the unrecorded deposits."
+  ],
+  "external": {
+    "unrecorded_deposits": {
+      "value": "$20.7 million",
+      "label": "Unrecorded deposit liabilities (FDIC OIG Failed Bank Review, June 2025)",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2025-06/Failed%20Bank%20Review%20-%20Pulaski%20Savings%20Bank%20REV-25-02_1.pdf"
+    },
+    "unresolved": {
+      "value": "$6.9 million",
+      "label": "Unresolved transactions found Dec. 23, 2024 (FDIC OIG in-depth review, March 2026)",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-03/EVAL-26-01-In-Depth-Review-of-Pulaski-Savings-Bank.pdf"
+    },
+    "avg_loss_rate": {
+      "value": "17%",
+      "label": "Average loss rate for failures over the prior five years (FDIC OIG)",
+      "url": "https://www.oversight.gov/sites/default/files/documents/reports/2025-06/Failed%20Bank%20Review%20-%20Pulaski%20Savings%20Bank%20REV-25-02_1.pdf"
+    }
+  }
+}
