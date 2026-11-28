@@ -35,6 +35,9 @@ FAILURES = os.path.join(ROOT, "data", "failures.json")
 SITE_TITLE = "U.S. Bank Failures"
 SITE_URL = "https://dmgerbino.github.io/us-bank-failures/"
 SITE_DESC = "Every U.S. bank failure, with a report charting the call report data that led to it."
+AUTHOR = "David Gerbino"
+AUTHOR_URL = "https://dmgerbino.com"
+CARDS = os.path.join(ROOT, "data", "cards.json")
 OG_MARK = ("<!-- pub:og -->", "<!-- /pub:og -->")
 METHOD_TEMPLATE = os.path.join(ROOT, "templates", "method-and-sources.html")
 METHOD_MARK = ("<!-- pub:method -->", "<!-- /pub:method -->")
@@ -106,9 +109,29 @@ def card_version():
     return m.group(1) if m else "1"
 
 
-def og_tags(title, desc, url, image, alt, kind="article"):
+def card_time(rel):
+    """When scripts/og.py last rendered this card (ISO 8601 with offset)."""
+    times = json.load(open(CARDS)) if os.path.exists(CARDS) else {}
+    if rel not in times:
+        sys.exit(f"No render time for {rel} in data/cards.json; run python3 scripts/publish.py og")
+    return times[rel]
+
+
+def version(ts):
+    """Compact cache-buster from a render time: 20261128T004512-1."""
+    return re.sub(r"[-:]", "", ts[:19]) + "-" + card_version()
+
+
+def og_tags(title, desc, url, image, alt, published, modified, kind="article"):
+    """Open Graph, Twitter, author and date tags. published/modified are ISO 8601 times."""
     e = lambda x: html.escape(x, quote=True)
     tags = [
+        ("name", "author", AUTHOR), ("property", "article:author", AUTHOR),
+        ("property", "article:published_time", published),
+        ("property", "article:modified_time", modified),
+        ("property", "og:updated_time", modified),
+        ("name", "publish_date", published),
+        ("property", "og:publish_date", published),
         ("property", "og:type", kind), ("property", "og:site_name", SITE_TITLE),
         ("property", "og:title", title), ("property", "og:description", desc),
         ("property", "og:url", url), ("property", "og:image", image),
@@ -123,22 +146,23 @@ def og_tags(title, desc, url, image, alt, kind="article"):
 
 
 def bank_head(slug, row):
-    v = f'{row.get("updated") or row["added"]}-{card_version()}'
+    rendered = card_time(f"{slug}/og.png")
+    published = row.get("published_at") or rendered
     title = f'{row["bank"]} failure, {fmt_date(row["closed"])}'
     url = f"{SITE_URL}{slug}/"
-    out = [og_tags(title, row["headline"], url, f"{url}og.png?v={v}",
-                   f'{row["bank"]} failure card: Texas ratio, total assets and estimated cost to the FDIC fund')]
+    out = [og_tags(title, row["headline"], url, f"{url}og.png?v={version(rendered)}",
+                   f'{row["bank"]} failure card: Texas ratio, total assets and estimated cost to the FDIC fund',
+                   published, rendered)]
     out.append(f'<link rel="canonical" href="{url}">')
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
-          "description": row["headline"], "datePublished": row["added"],
-          "dateModified": row.get("updated") or row["added"], "url": url,
-          "image": f"{url}og.png", "author": {"@type": "Person", "name": "David Gerbino",
-                                                "url": "https://dmgerbino.com"},
+          "description": row["headline"], "datePublished": published,
+          "dateModified": rendered, "url": url,
+          "image": f"{url}og.png", "author": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL},
           "about": {"@type": "BankOrCreditUnion", "name": row["bank"],
                     "address": f'{row["city"]}, {row["state"]}'}}
     ds = {"@context": "https://schema.org", "@type": "Dataset", "name": f'{row["bank"]} call report series',
           "description": f'Quarterly call report figures for {row["bank"]} before its failure.',
-          "url": url, "creator": {"@type": "Person", "name": "David Gerbino"},
+          "url": url, "creator": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL},
           "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{url}data.json"},
                            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{url}data.csv"}]}
     for obj in (ld, ds):
@@ -247,14 +271,19 @@ def year_section(year, fails, reports, prefix, heading_link=True):
             f'<ul>{"".join(items)}</ul></section>')
 
 
-def page(title, desc, url, image, body, kind="website"):
+def page(title, desc, url, image, body, stamp, kind="website"):
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+          "description": desc, "url": url, "image": image.split("?")[0],
+          "datePublished": stamp, "dateModified": stamp,
+          "author": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL}}
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
 <link rel="canonical" href="{url}">
-{og_tags(title, desc, url, image, "U.S. Bank Failures by @dmgerbino: count of bank closures this year", kind)}
+{og_tags(title, desc, url, image, "U.S. Bank Failures by @dmgerbino: count of bank closures this year", stamp, stamp, kind)}
+<script type="application/ld+json">{json.dumps(ld)}</script>
 <style>{INDEX_CSS}</style></head><body><main>
 {body}
 <footer>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Failure list from the FDIC; reports built from call report data. Not investment advice.</footer>
@@ -265,12 +294,15 @@ def page(title, desc, url, image, body, kind="website"):
 def build_index(rows):
     fails = load(FAILURES)
     years = sorted({f["closed"][:4] for f in fails}, reverse=True)
-    image = f"{SITE_URL}og.png?v={date.today().isoformat()}-{card_version()}"
+    # The home card is re-rendered on every publish; its render time is the
+    # publish date of the home and year pages and the image's cache-buster.
+    stamp = card_time("og.png")
+    image = f"{SITE_URL}og.png?v={version(stamp)}"
     sections = [year_section(y, [f for f in fails if f["closed"].startswith(y)], rows, "") for y in years]
     body = (f"<h1>{SITE_TITLE}</h1><p class=\"sub\">Every U.S. bank closed by regulators, by year. "
             f"Each report charts the bank's last five years of call report data. Newest first.</p>"
             + "".join(sections))
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page(SITE_TITLE, SITE_DESC, SITE_URL, image, body))
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page(SITE_TITLE, SITE_DESC, SITE_URL, image, body, stamp))
     for y in years:
         os.makedirs(os.path.join(ROOT, y), exist_ok=True)
         yf = [f for f in fails if f["closed"].startswith(y)]
@@ -278,7 +310,7 @@ def build_index(rows):
         d = f"All {len(yf)} U.S. bank failures in {y}, with reports charting the data behind each."
         body = (f'<nav class="yr"><a href="../">← All years</a></nav><h1>{t}</h1>'
                 + year_section(y, yf, rows, "../", heading_link=False))
-        open(os.path.join(ROOT, y, "index.html"), "w", encoding="utf-8").write(page(t, d, f"{SITE_URL}{y}/", image, body))
+        open(os.path.join(ROOT, y, "index.html"), "w", encoding="utf-8").write(page(t, d, f"{SITE_URL}{y}/", image, body, stamp))
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
 
 
@@ -325,8 +357,12 @@ def cmd_add(a):
     if a.preliminary:
         row["preliminary"] = True
     old = next((r for r in rows if r["slug"] == slug), None)
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import og
+    row["published_at"] = og.now_iso()
     if old:
         row["added"] = old["added"]
+        row["published_at"] = old.get("published_at") or row["published_at"]
         if row["added"] != today:
             row["updated"] = today
     rows = [r for r in rows if r["slug"] != slug] + [row]

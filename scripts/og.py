@@ -73,12 +73,35 @@ def money(m):
     return f"${m/1000:.1f}B" if m >= 1000 else f"${m:.0f}M"
 
 
+CARDS = os.path.join(ROOT, "data", "cards.json")
+TZ = "America/New_York"
+
+
+def now_iso():
+    """Current time in Eastern, with its UTC offset, e.g. 2026-11-28T00:45:12-05:00."""
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo(TZ)).replace(microsecond=0).isoformat()
+
+
+def stamp(png_path):
+    """Record when a card was rendered. Pages use it as their publish/modified time
+    and in the og:image ?v= so social sites refetch the new card."""
+    rel = os.path.relpath(png_path, ROOT)
+    times = json.load(open(CARDS)) if os.path.exists(CARDS) else {}
+    times[rel] = now_iso()
+    with open(CARDS, "w") as f:
+        json.dump(dict(sorted(times.items())), f, indent=2)
+        f.write("\n")
+    return times[rel]
+
+
 def render(svg, png_path):
     try:
         import cairosvg
     except ImportError:
         sys.exit("Rendering share cards needs cairosvg: python3 -m pip install cairosvg")
     cairosvg.svg2png(bytestring=svg.encode(), write_to=png_path, output_width=W, output_height=H)
+    stamp(png_path)
     return png_path
 
 
