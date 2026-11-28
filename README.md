@@ -36,7 +36,8 @@ Live site: https://dmgerbino.github.io/us-bank-failures/ (GitHub Pages, branch `
    ```
 
    `--preliminary` adds noindex and a visible notice until the figures are verified against primary sources.
-3. Commit and push to `main`. Pages updates within a minute or two.
+3. Run `python3 scripts/check_layout.py <year>/<slug>`. It loads the page at 380, 768, 1024 and 1366px in light and dark and fails on overlapping labels, chart text outside its chart, or sideways scroll. Don't push until every line reads PASS.
+4. Commit and push to `main`. Pages updates within a minute or two.
 
 `python3 scripts/publish.py build` rebuilds every page; `python3 scripts/publish.py og` re-renders every share card.
 
