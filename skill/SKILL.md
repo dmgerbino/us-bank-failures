@@ -39,6 +39,7 @@ Work in `<year>/<slug>/` inside the repo. Slugs come from `data/failures.json`.
    - The FDIC press release and failure page (already in `data.json` sources).
    - The closing regulator's release or order (state banking department, or OCC for national banks and federal savings associations).
    - Enforcement history: Federal Reserve enforcement actions and H.2 releases, OCC enforcement search, FDIC enforcement decisions, the state regulator's enforcement page.
+   - Inspector general reviews, the best primary source on cause: the FDIC OIG (fdicoig.gov, reports on oversight.gov) for state nonmember banks, Treasury OIG for OCC-chartered banks, the Fed OIG for state member banks. Failed bank reviews appear within a few months, in-depth and material loss reviews later; a scheduled run should check for new ones and refresh reports that lack them.
    - Reputable reporting (American Banker, the regional business press) only for context the regulators confirm.
    Search each source separately. Use primary documents for every dated event.
 4. **Write `narrative.json`** (format below).
@@ -52,13 +53,13 @@ Work in `<year>/<slug>/` inside the repo. Slugs come from `data/failures.json`.
 
 All text is plain language, sentence case, active voice. Numbers carry the argument. Every figure on the page must come from `data.json`.
 
-- **No typed numbers.** Write figures as placeholders: `{texas_last:pct1}`, `{nonaccrual_last_m:usd}`, `{net_income_2025_m:usdabs}`, `{closed:date}`, `{nonaccrual_multiple:x}`. Formats: pct0 pct1 pct2 usd usd0 usd1 usdabs x date int raw. The fact keys are in `data.json` under `facts`. Allowed literals: years, quarter names (Q3 2025), and the thresholds 100%, 10%, 5% and 3%. `verify.py` rejects anything else.
+- **No typed numbers.** Write figures as placeholders: `{texas_last:pct1}`, `{nonaccrual_last_m:usd}`, `{net_income_2025_m:usdabs}`, `{closed:date}`, `{nonaccrual_multiple:x}`. Formats: pct0 pct1 pct2 usd usd0 usd1 usdabs usdk x date int raw (usdk shows very small banks in thousands: $67,000). The fact keys are in `data.json` under `facts`. Allowed literals: years, quarter names (Q3 2025), and the thresholds 100%, 10%, 9%, 8%, 5%, 4% and 3%. `verify.py` rejects anything else.
 - **Outside facts** (a penalty amount, a capital requirement in an order) go in `external` as `{"value", "label", "url"}` and are cited as `{ext.key}`. The URL must be the primary source.
 - **headline**: one sentence, the finding. It becomes the home-list line and the share description.
 - **dek**: two or three sentences: who closed it and when, the two or three numbers that explain why, who took the deposits and the estimated fund cost.
 - **sections**: `texas` (p only), then `credit`, `margin`, `funding`, `income`, `capital`, `resolution`, each with `h2` and `p`. Every h2 states that chart's finding, not its topic. Each p explains the chart in two to four sentences. Explain each supervisory threshold the first time it appears. Leave out a section only if its data is empty for this bank.
 - **annotations**: at most one per chart, on the quarter where the story turns (`{"chart", "series", "quarter", "text", "dx", "dy", "anchor", "wide_only"}`). Notes that collide are dropped automatically; don't rely on any one to carry the story.
-- **timeline**: dated regulatory and enforcement events, each with a primary-source `url`. Use `YYYY-MM-DD`, or `YYYY-MM` when only the month is known. Name an individual only as an order or release names them, in its framing ("the Federal Reserve barred…", "found liable in arbitration"), never "committed fraud" in your own voice. If no enforcement history exists, omit the timeline.
+- **timeline**: dated regulatory and enforcement events, each with a primary-source `url`. Use `YYYY-MM-DD`, `YYYY-MM` when only the month is known, or `YYYY` when only the year is. Name an individual only as an order or release names them, in its framing ("the Federal Reserve barred…", "found liable in arbitration"), never "committed fraud" in your own voice. If no enforcement history exists, omit the timeline.
 - **notes**: extra data notes only when needed; formula definitions are already in the template.
 
 Interpretation is allowed when it's labeled as such ("which usually means a write-off of deferred tax assets"). Never invent a cause the data and the regulators don't support.
@@ -75,6 +76,9 @@ Interpretation is allowed when it's labeled as such ("which usually means a writ
 - The secondary analysis that started this project had a wrong worst quarter, wrong capital path and wrong brokered peak. Never use a third-party analysis for figures; use it only as a lead.
 - Income items in call reports are year to date. `fetch_bank.py` converts them; never chart a YTD figure as a quarter.
 - A shrinking balance sheet can hold capital ratios up while equity falls. Say so when it happens.
+- Call reports can look healthy right up to a failure caused by fraud or bad records (Pulaski Savings Bank, Santa Anna National Bank: near-zero Texas ratios, large losses). When the data shows no stress but the loss rate is high, say so plainly, explain what the regulators found instead, and add a note that the call reports may not reflect the bank's true condition.
+- FDIC cost estimates change as assets are sold. `fetch_failures.py` keeps the closing-day estimate and the latest; the report adds a note automatically when they differ by more than 10%. Cite the latest.
+- Leave out claims a primary source doesn't support: market comparisons ("banks were paying several times that"), superlatives ("cheapest this year"), and causes inferred from the data (call a jump in equity "rebuilt equity", not "new capital", unless a filing says so).
 - Banks in the community bank leverage ratio framework are well capitalized above 9% leverage and report no risk-based ratios; the capital chart adds the 9% line automatically. Explain it in the capital paragraph.
 - Share cards keep the bottom 96 px empty because X lays the domain over it; `og.py` enforces this.
 - Every page carries author (David Gerbino) and article published and modified times for LinkedIn. The home page's publish time is the home card's render time.
