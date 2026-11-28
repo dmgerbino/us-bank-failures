@@ -109,8 +109,8 @@ footer li + li { margin-top: var(--space-xs); }
 <meta name="author" content="David Gerbino">
 <meta property="article:author" content="David Gerbino">
 <meta property="article:published_time" content="2026-11-28T02:06:53-05:00">
-<meta property="article:modified_time" content="2026-11-28T02:11:09-05:00">
-<meta property="og:updated_time" content="2026-11-28T02:11:09-05:00">
+<meta property="article:modified_time" content="2026-11-28T02:19:50-05:00">
+<meta property="og:updated_time" content="2026-11-28T02:19:50-05:00">
 <meta name="publish_date" content="2026-11-28T02:06:53-05:00">
 <meta property="og:publish_date" content="2026-11-28T02:06:53-05:00">
 <meta property="og:type" content="article">
@@ -118,18 +118,18 @@ footer li + li { margin-top: var(--space-xs); }
 <meta property="og:title" content="United Fidelity Bank, fsb failure, Nov 27, 2026">
 <meta property="og:description" content="United Fidelity&#x27;s problem loans went from $16.2 million to $2.16 billion in one quarter, after three years of paying more for deposits than it earned">
 <meta property="og:url" content="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/">
-<meta property="og:image" content="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/og.png?v=20261128T021109-1">
+<meta property="og:image" content="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/og.png?v=20261128T021950-1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="United Fidelity Bank, fsb failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="United Fidelity Bank, fsb failure, Nov 27, 2026">
 <meta name="twitter:description" content="United Fidelity&#x27;s problem loans went from $16.2 million to $2.16 billion in one quarter, after three years of paying more for deposits than it earned">
-<meta name="twitter:image" content="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/og.png?v=20261128T021109-1">
+<meta name="twitter:image" content="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/og.png?v=20261128T021950-1">
 <meta name="twitter:image:alt" content="United Fidelity Bank, fsb failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
 <!-- /pub:og -->
 <link rel="canonical" href="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "United Fidelity Bank, fsb failure, Nov 27, 2026", "description": "United Fidelity's problem loans went from $16.2 million to $2.16 billion in one quarter, after three years of paying more for deposits than it earned", "datePublished": "2026-11-28T02:06:53-05:00", "dateModified": "2026-11-28T02:11:09-05:00", "url": "https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/", "image": "https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/og.png", "author": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "about": {"@type": "BankOrCreditUnion", "name": "United Fidelity Bank, fsb", "address": "Evansville, IN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "United Fidelity Bank, fsb failure, Nov 27, 2026", "description": "United Fidelity's problem loans went from $16.2 million to $2.16 billion in one quarter, after three years of paying more for deposits than it earned", "datePublished": "2026-11-28T02:06:53-05:00", "dateModified": "2026-11-28T02:19:50-05:00", "url": "https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/", "image": "https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/og.png", "author": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "about": {"@type": "BankOrCreditUnion", "name": "United Fidelity Bank, fsb", "address": "Evansville, IN"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "United Fidelity Bank, fsb call report series", "description": "Quarterly call report figures for United Fidelity Bank, fsb before its failure.", "url": "https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/", "creator": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/data.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/data.csv"}]}</script>
 </head>
 <body>
@@ -312,7 +312,8 @@ footer li + li { margin-top: var(--space-xs); }
       // End labels: spread apart vertically so two lines ending close never collide.
       ends.sort(function(a, b){ return a.y - b.y; });
       for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 36) ends[i].y = ends[i-1].y + 36;
-      var over = ends.length ? ends[ends.length - 1].y - (H - m.b + 8) : 0;
+      // Keep the lowest two-line label clear of the year labels under the axis.
+      var over = ends.length ? ends[ends.length - 1].y - (H - m.b - 12) : 0;
       if (over > 0) ends.forEach(function(e){ e.y -= over; });
       ends.forEach(function(e){
         var t = svg.append('text').attr('x', e.x + 10).attr('y', Math.max(m.t, e.y));

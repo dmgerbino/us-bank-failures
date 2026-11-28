@@ -22,5 +22,90 @@
     "headline": "United Fidelity's problem loans went from $16.2 million to $2.16 billion in one quarter, after three years of paying more for deposits than it earned",
     "added": "2026-11-28",
     "published_at": "2026-11-28T02:06:53-05:00"
+  },
+  {
+    "slug": "2025/pulaski-savings-bank",
+    "year": 2025,
+    "bank": "Pulaski Savings Bank",
+    "city": "Chicago",
+    "state": "IL",
+    "closed": "2025-01-17",
+    "acquirer": "Millennium Bank",
+    "headline": "Pulaski Savings Bank's call reports looked healthy to the end; deposits missing from its books left the FDIC expecting to lose 64% of its assets",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:10-05:00"
+  },
+  {
+    "slug": "2025/santa-anna-national-bank",
+    "year": 2025,
+    "bank": "The Santa Anna National Bank",
+    "city": "Santa Anna",
+    "state": "TX",
+    "closed": "2025-06-27",
+    "acquirer": "Coleman County State Bank",
+    "headline": "The Santa Anna National Bank reported a profit every quarter for five years; a breakdown in its controls had let fraudulent activity spread through its loans",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:10-05:00"
+  },
+  {
+    "slug": "2026/metropolitan-capital-bank-and-trust",
+    "year": 2026,
+    "bank": "Metropolitan Capital Bank & Trust",
+    "city": "Chicago",
+    "state": "IL",
+    "closed": "2026-01-30",
+    "acquirer": "First Independence Bank",
+    "headline": "Metropolitan Capital Bank & Trust lost $12.4 million in 2024 and $17.3 million in 2025 on bad business loans, and its equity was below zero at its last report",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:11-05:00"
+  },
+  {
+    "slug": "2026/community-bank-and-trust-west-georgia",
+    "year": 2026,
+    "bank": "Community Bank and Trust - West Georgia",
+    "city": "LaGrange",
+    "state": "GA",
+    "closed": "2026-05-01",
+    "acquirer": "Anchor Bank",
+    "headline": "Community Bank and Trust - West Georgia tripled in size in four years, and the loans it added went bad; the FDIC expects to lose 32% of its assets",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:11-05:00"
+  },
+  {
+    "slug": "2026/kentland-federal-savings-and-loan-association",
+    "year": 2026,
+    "bank": "Kentland Federal Savings and Loan Association",
+    "city": "Kentland",
+    "state": "IN",
+    "closed": "2026-07-10",
+    "acquirer": "Kentland Bank",
+    "headline": "The smallest standalone bank in the U.S. lost money almost every quarter for five years until its capital was gone",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:12-05:00"
+  },
+  {
+    "slug": "2026/small-business-bank",
+    "year": 2026,
+    "bank": "Small Business Bank",
+    "city": "Lenexa",
+    "state": "KS",
+    "closed": "2026-07-17",
+    "acquirer": "The Farmers State Bank of Oakley, Kansas",
+    "headline": "Small Business Bank never had a bad-loan crisis; four straight years of operating losses used up its capital",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:12-05:00"
+  },
+  {
+    "slug": "2026/tioga-franklin-savings-bank",
+    "year": 2026,
+    "bank": "Tioga-Franklin Savings Bank",
+    "city": "Philadelphia",
+    "state": "PA",
+    "closed": "2026-08-21",
+    "acquirer": "Second Federal Savings and Loan Association of Philadelphia",
+    "headline": "Tioga-Franklin Savings Bank's costly push into mortgages turned a profitable thrift into four years of losses, and no investor stepped in",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:13-05:00",
+    "preliminary": true
   }
 ]
