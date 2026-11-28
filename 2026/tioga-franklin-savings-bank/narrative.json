@@ -1,7 +1,7 @@
 {
-  "headline": "Tioga-Franklin Savings Bank's costly push into mortgages turned a profitable thrift into four years of losses, and no investor stepped in",
+  "headline": "Tioga-Franklin Savings Bank's mortgage expansion added costs its earnings couldn't cover; after three years of losses, no investor stepped in",
   "title": "How Tioga-Franklin Savings Bank failed",
-  "dek": "Pennsylvania regulators closed the Philadelphia savings bank on {closed:date}, finding it in an unsafe and unsound condition. The FDIC's inspector general traced the failure to the cost of expanding its mortgage business: losses from 2023 on took its leverage ratio from {leverage_first:pct1} to {leverage_last:pct1}, and the bank couldn't find new investors. Second Federal Savings and Loan Association of Philadelphia took the deposits.",
+  "dek": "Pennsylvania regulators closed the Philadelphia mutual savings bank on {closed:date}, finding it in an unsafe and unsound condition. The FDIC's inspector general traced the failure to the overhead of an expanded mortgage business, which exceeded the bank's net interest income: losses from 2023 on took its leverage ratio from {leverage_first:pct1} to {leverage_last:pct1}, and the bank couldn't find new investors. Second Federal Savings and Loan Association of Philadelphia took the deposits.",
   "sections": {
     "texas": {
       "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Tioga-Franklin's rose steadily as problem loans appeared and capital shrank, crossed 100% in {texas_cross_100}, and was {texas_last:pct1} at its last report, for {last_quarter}."
@@ -20,7 +20,7 @@
     },
     "income": {
       "h2": "Operating costs doubled and losses followed",
-      "p": "Noninterest expense rose from {nonint_exp_2022_m:usd} in 2022 to {nonint_exp_2024_m:usd} in 2024, the period of the mortgage expansion the inspector general described. The bank lost {net_income_2023_m:usdabs} in 2023, {net_income_2024_m:usdabs} in 2024 and {net_income_2025_m:usdabs} in 2025. In {worst_quarter}, a {worst_tax_m:usd} tax expense on a pre-tax loss, which usually means a write-off of deferred tax assets, deepened the loss to {worst_net_income_m:usdabs}."
+      "p": "The inspector general found that Paycheck Protection Program fees had propped up earnings from 2020 to 2022. Then the mortgage expansion pushed noninterest expense from {nonint_exp_2022_m:usd} in 2022 to {nonint_exp_2024_m:usd} in 2024, more than the bank earned on its loans. It lost {net_income_2023_m:usdabs} in 2023, {net_income_2024_m:usdabs} in 2024 and {net_income_2025_m:usdabs} in 2025. In {worst_quarter}, a {worst_tax_m:usd} tax expense on a pre-tax loss deepened the loss to {worst_net_income_m:usdabs}; the inspector general confirms that deducting deferred tax assets from capital is what made the bank undercapitalized in early 2026."
     },
     "capital": {
       "h2": "Capital ran down for three years",
@@ -35,19 +35,34 @@
   "timeline_h2": "What regulators found",
   "timeline": [
     {
+      "date": "2022",
+      "text": "An expanded management team and board begin growing the bank's mortgage division; the added overhead cuts into profitability.",
+      "url": "https://fdicoig.gov/sites/default/files/reports/2026-10/REV-27-01.pdf"
+    },
+    {
       "date": "2023-07",
-      "text": "After turnover in key board and executive positions that spring, examiners downgrade the bank's rating, citing asset quality, insufficient earnings and management oversight.",
-      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+      "text": "After turnover in key board and executive positions that spring, the FDIC downgrades the bank's rating for the first time to the second-lowest level, citing asset quality, earnings and management oversight, and names the president a dominant official.",
+      "url": "https://fdicoig.gov/sites/default/files/reports/2026-10/REV-27-01.pdf"
     },
     {
       "date": "2024-04",
-      "text": "The FDIC and the Pennsylvania Department of Banking and Securities issue parallel consent orders.",
-      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+      "text": "The FDIC and the Pennsylvania Department of Banking and Securities issue parallel consent orders covering anti-money-laundering compliance, strategic planning, funds management, interest rate risk and credit administration.",
+      "url": "https://fdicoig.gov/sites/default/files/reports/2026-10/REV-27-01.pdf"
+    },
+    {
+      "date": "2025-12",
+      "text": "The FDIC issues a problem bank memorandum citing poor management oversight and continued operating losses.",
+      "url": "https://fdicoig.gov/sites/default/files/reports/2026-10/REV-27-01.pdf"
     },
     {
       "date": "2026-02",
-      "text": "The bank is rated in the lowest category and undercapitalized; by May it is significantly undercapitalized.",
-      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+      "text": "With deferred tax assets deducted from capital, the bank falls to undercapitalized under prompt corrective action; by May it is significantly undercapitalized.",
+      "url": "https://fdicoig.gov/sites/default/files/reports/2026-10/REV-27-01.pdf"
+    },
+    {
+      "date": "2026-08",
+      "text": "Capital adjustments found in a visitation leave the bank critically undercapitalized.",
+      "url": "https://fdicoig.gov/sites/default/files/reports/2026-10/REV-27-01.pdf"
     },
     {
       "date": "2026-08-21",
@@ -55,13 +70,11 @@
       "url": "https://www.pa.gov/agencies/dobs/newsroom/pa-dobs-takes-possession-of-tioga-franklin-savings-bank"
     },
     {
-      "date": "2026-10",
-      "text": "The FDIC's inspector general, as reported by Banking Dive, finds the failure began with the cost of expanding the mortgage business; weak earnings led to liquidity and capital problems, and the bank failed when it couldn't find new investors.",
-      "url": "https://www.bankingdive.com/news/mortgage-business-expansion-killed-tioga-franklin-fdic-oig/873470/"
+      "date": "2026-10-29",
+      "text": "The FDIC's inspector general publishes its failed bank review: structural unprofitability from the mortgage expansion's overhead, then liquidity and capital problems, and failure when the bank couldn't find new investors. It finds the FDIC's supervision timely and an in-depth review unwarranted.",
+      "url": "https://fdicoig.gov/sites/default/files/reports/2026-10/REV-27-01.pdf"
     }
   ],
-  "notes": [
-    "The timeline's supervisory dates come from Banking Dive's account of the FDIC inspector general's failed bank review; the review itself wasn't available to read."
-  ],
+  "notes": [],
   "external": {}
 }
