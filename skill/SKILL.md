@@ -27,7 +27,7 @@ When nobody is watching (a scheduled run), never stop to ask. Take the defaults 
    - `python3 -c "import cairosvg"` else `python3 -m pip install cairosvg` (add `--break-system-packages` if pip asks).
    - `python3 -c "import playwright"` and a Chromium for it, else `python3 -m pip install playwright && python3 -m playwright install chromium`.
    - `fc-list | grep -i "Inter"`; if missing, download Inter from the rsms/inter GitHub releases, unzip the .otf/.ttf files into `~/.fonts`, and run `fc-cache -f`. Share cards must render in Inter.
-3. The run needs these hosts: `api.fdic.gov`, `www.fdic.gov`, `cdr.ffiec.gov`, `www.fdicoig.gov`, `dmgerbino.github.io`, `fonts.googleapis.com`, `fonts.gstatic.com`, and GitHub. Use `www.fdicoig.gov` for inspector general reports, including PDF links found elsewhere as `fdicoig.gov/...` or on `oversight.gov`; the same files are served from the www host. If an FDIC request is refused, stop and say which host was blocked; don't fall back to secondary sites for data.
+3. The run needs these hosts: `api.fdic.gov`, `www.fdic.gov`, `cdr.ffiec.gov`, `www.fdicoig.gov`, `oig.treasury.gov`, `dmgerbino.github.io`, `fonts.googleapis.com`, `fonts.gstatic.com`, and GitHub. Use `www.fdicoig.gov` for inspector general reports, including PDF links found elsewhere as `fdicoig.gov/...` or on `oversight.gov`; the same files are served from the www host. If an FDIC request is refused, stop and say which host was blocked; don't fall back to secondary sites for data.
 
 ## Steps for one bank
 
@@ -39,7 +39,7 @@ Work in `<year>/<slug>/` inside the repo. Slugs come from `data/failures.json`.
    - The FDIC press release and failure page (already in `data.json` sources).
    - The closing regulator's release or order (state banking department, or OCC for national banks and federal savings associations).
    - Enforcement history: Federal Reserve enforcement actions and H.2 releases, OCC enforcement search, FDIC enforcement decisions, the state regulator's enforcement page.
-   - Inspector general reviews, the best primary source on cause: the FDIC OIG for state nonmember banks (`fetch_oig.py` finds these and records them in `data/failures.json` under `oig_reviews`; read the PDF), Treasury OIG for OCC-chartered banks, the Fed OIG for state member banks. Failed bank reviews appear within a few months, in-depth and material loss reviews later; a scheduled run should check for new ones and refresh reports that lack them.
+   - Inspector general reviews, the best primary source on cause: the FDIC OIG for state nonmember banks and the Treasury OIG for OCC-chartered banks (`fetch_oig.py` finds both and records them in `data/failures.json` under `oig_reviews`; read the PDF), and the Fed OIG for state member banks (find by search). Failed bank reviews appear within a few months, in-depth and material loss reviews later; a scheduled run should check for new ones and refresh reports that lack them.
    - Reputable reporting (American Banker, the regional business press) only for context the regulators confirm.
    Search each source separately. Use primary documents for every dated event.
 4. **Write `narrative.json`** (format below).

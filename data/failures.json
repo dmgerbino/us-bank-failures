@@ -198,7 +198,17 @@
     "est_cost_initial_m": 23.7,
     "cost_source": "FDIC BankFind failures data (latest estimate)",
     "resolution": "PI",
-    "fdic_confirmed": true
+    "fdic_confirmed": true,
+    "oig_reviews": [
+      {
+        "kind": "failed-bank-review",
+        "office": "Treasury OIG",
+        "title": "OIG-26-023 FINANCIAL REGULATION & OVERSIGHT AND FISCAL SERVICE: Safety and Soundness: Failed Bank Limited Review – Santa Anna National Bank",
+        "date": "2026-03-11",
+        "page": "https://oig.treasury.gov/reports/audit-and-evaluation",
+        "pdf": "https://oig.treasury.gov/system/files/2026-03/Failed-Bank-Limited-Review-Memo---Santa-Anna-National-Bank-TX-508-%28locked%29.pdf"
+      }
+    ]
   },
   {
     "bank": "Pulaski Savings Bank",

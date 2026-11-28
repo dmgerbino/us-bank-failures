@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Match FDIC Office of Inspector General failure reviews to data/failures.json.
+"""Match inspector general failure reviews to data/failures.json.
+
+Covers the FDIC OIG (banks the FDIC supervised) and the Treasury OIG (banks the
+OCC chartered: national banks and federal savings associations).
 
     python3 scripts/fetch_oig.py
 
@@ -10,8 +13,7 @@ name, and records it under "oig_reviews" with its title, date, page and PDF.
 
 Prints one JSON line per review not seen before, so a scheduled run can
 refresh that bank's report with the review's findings (cite the PDF).
-The FDIC OIG covers banks the FDIC supervised directly; for OCC-chartered banks
-look for Treasury OIG reviews, and for Fed member banks the Fed OIG, by search.
+For Fed member banks, look for Federal Reserve OIG reviews by search.
 """
 import html
 import json
@@ -77,10 +79,46 @@ def main():
         f.setdefault("oig_reviews", []).append(rec)
         new += 1
         print(json.dumps({"new_review": f["bank"], "slug": f.get("slug"), **rec}))
+    new += treasury(fails)
     with open(PATH, "w") as fh:
         json.dump(fails, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
     print(f"{new} new OIG review(s) matched.", file=sys.stderr)
+
+
+TREASURY = "https://oig.treasury.gov"
+TREASURY_LIST = f"{TREASURY}/reports/audit-and-evaluation"
+
+
+def treasury(fails):
+    """Treasury OIG reviews of OCC-chartered failures, from its full report table."""
+    s = fdic.get(TREASURY_LIST).decode("utf-8", "replace")
+    rows = re.findall(r'<tr[^>]*data-agency=OCC[^>]*data-sort-name="([^"]+)".*?datetime=(\d{4}-\d{2}-\d{2}).*?<a href=([^\s>]+)>',
+                      s, re.S)
+    new = 0
+    for title, when, href in rows:
+        title = html.unescape(title)
+        if not re.search(r"failed bank|material loss|in-depth review", title, re.I):
+            continue
+        name = re.split(r"[–-]\s*(?=[A-Z])", title)[-1]
+        parts = words(name)
+        def score(f):
+            w = words(f["bank"])
+            hit = len(w & parts)
+            return hit if hit >= min(2, len(w)) else 0
+        f = max(fails, key=score, default=None)
+        if not f or not score(f) or when < f["closed"]:
+            continue
+        url = href.strip('"') if href.startswith("http") else TREASURY + href.strip('"')
+        if url in {r.get("pdf") for r in f.get("oig_reviews", [])}:
+            continue
+        kind = ("material-loss-review" if re.search("material loss", title, re.I)
+                else "depth-review" if re.search("in-depth", title, re.I) else "failed-bank-review")
+        rec = {"kind": kind, "office": "Treasury OIG", "title": title, "date": when, "page": TREASURY_LIST, "pdf": url}
+        f.setdefault("oig_reviews", []).append(rec)
+        new += 1
+        print(json.dumps({"new_review": f["bank"], "slug": f.get("slug"), **rec}))
+    return new
 
 
 if __name__ == "__main__":
