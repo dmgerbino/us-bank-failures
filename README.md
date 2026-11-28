@@ -24,6 +24,7 @@ Live site: https://dmgerbino.github.io/us-bank-failures/ (GitHub Pages, branch `
 The `bank-failures` skill runs these steps. Data comes from the FDIC: the failed bank list and press releases for the failure facts, and BankFind call report data for every chart.
 
 1. `python3 scripts/fetch_failures.py` — sync `data/failures.json` with the FDIC failed bank list (since 2025). Prints any new closings as JSON lines.
+   Then `python3 scripts/fetch_oig.py` — match FDIC inspector general reviews (failed bank, in-depth, material loss) to failures, recorded under `oig_reviews`. Prints any new ones; refresh those banks' reports to cite them.
 2. `python3 scripts/fetch_bank.py --slug <slug>` — 20 quarters of call reports into `<year>/<slug>/data.json`: raw fields, quarterly flows, metrics, facts and data checks.
 3. Write `<year>/<slug>/narrative.json` — headline, dek, one paragraph per chart, annotations, regulatory timeline. Every figure is a `{placeholder}` from the facts; outside facts go in `external` with a source URL. See `scripts/render_report.py` for the format.
 4. `python3 scripts/render_report.py --dir <year>/<slug>` — fills `templates/report.html`.

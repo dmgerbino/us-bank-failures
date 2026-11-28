@@ -13,7 +13,7 @@ Do not offer or make video. David runs `/infographic-to-video-v2` himself; it ca
 
 ## Modes
 
-- **Scheduled check** (Duet agent, or "check for new bank failures"): run setup, then `fetch_failures.py`. If it prints no new closings and every failure in `data/failures.json` already has a report, push nothing and finish with one line: "No new U.S. bank failures since <date of latest>." Otherwise build a report for each failure without one, oldest first.
+- **Scheduled check** (Duet agent, or "check for new bank failures"): run setup, then `fetch_failures.py` and `fetch_oig.py`. Build a report for each failure without one, oldest first. For each new inspector general review that `fetch_oig.py` prints, refresh that bank's report: read the review's PDF, update the narrative and timeline to cite it, and clear `--preliminary` if the review closes the gap. If there is nothing new from either script, push nothing and finish with one line: "No new U.S. bank failures or reviews since <date of latest>."
 - **Named bank or FDIC link**: build that bank's report (run `fetch_failures.py` first so it's in the list).
 - **Backfill** ("backfill 2025"): build every failure in the range that has no report, oldest first, one commit per bank.
 - **Refresh** ("update the Nano Banc report"): rerun the steps for that slug; `publish.py` keeps the first-published date and sets the updated date.
@@ -27,7 +27,7 @@ When nobody is watching (a scheduled run), never stop to ask. Take the defaults 
    - `python3 -c "import cairosvg"` else `python3 -m pip install cairosvg` (add `--break-system-packages` if pip asks).
    - `python3 -c "import playwright"` and a Chromium for it, else `python3 -m pip install playwright && python3 -m playwright install chromium`.
    - `fc-list | grep -i "Inter"`; if missing, download Inter from the rsms/inter GitHub releases, unzip the .otf/.ttf files into `~/.fonts`, and run `fc-cache -f`. Share cards must render in Inter.
-3. The run needs these hosts: `api.fdic.gov`, `www.fdic.gov`, `cdr.ffiec.gov`, `dmgerbino.github.io`, `fonts.googleapis.com`, `fonts.gstatic.com`, and GitHub. If an FDIC request is refused, stop and say which host was blocked; don't fall back to secondary sites for data.
+3. The run needs these hosts: `api.fdic.gov`, `www.fdic.gov`, `cdr.ffiec.gov`, `www.fdicoig.gov`, `dmgerbino.github.io`, `fonts.googleapis.com`, `fonts.gstatic.com`, and GitHub. Use `www.fdicoig.gov` for inspector general reports, including PDF links found elsewhere as `fdicoig.gov/...` or on `oversight.gov`; the same files are served from the www host. If an FDIC request is refused, stop and say which host was blocked; don't fall back to secondary sites for data.
 
 ## Steps for one bank
 
@@ -39,7 +39,7 @@ Work in `<year>/<slug>/` inside the repo. Slugs come from `data/failures.json`.
    - The FDIC press release and failure page (already in `data.json` sources).
    - The closing regulator's release or order (state banking department, or OCC for national banks and federal savings associations).
    - Enforcement history: Federal Reserve enforcement actions and H.2 releases, OCC enforcement search, FDIC enforcement decisions, the state regulator's enforcement page.
-   - Inspector general reviews, the best primary source on cause: the FDIC OIG (fdicoig.gov, reports on oversight.gov) for state nonmember banks, Treasury OIG for OCC-chartered banks, the Fed OIG for state member banks. Failed bank reviews appear within a few months, in-depth and material loss reviews later; a scheduled run should check for new ones and refresh reports that lack them.
+   - Inspector general reviews, the best primary source on cause: the FDIC OIG for state nonmember banks (`fetch_oig.py` finds these and records them in `data/failures.json` under `oig_reviews`; read the PDF), Treasury OIG for OCC-chartered banks, the Fed OIG for state member banks. Failed bank reviews appear within a few months, in-depth and material loss reviews later; a scheduled run should check for new ones and refresh reports that lack them.
    - Reputable reporting (American Banker, the regional business press) only for context the regulators confirm.
    Search each source separately. Use primary documents for every dated event.
 4. **Write `narrative.json`** (format below).

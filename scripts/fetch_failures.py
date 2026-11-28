@@ -51,8 +51,9 @@ def main():
             prev = dict(prev, slug=prev.get("slug"))
         row = dict(r)
         row["slug"] = prev.get("slug") or slugify(r["bank"])
-        if prev.get("short"):
-            row["short"] = prev["short"]
+        for keep in ("short", "oig_reviews"):   # set by hand or by fetch_oig.py; keep across syncs
+            if prev.get(keep):
+                row[keep] = prev[keep]
         page = pages.get(r["bank"])
         det = fdic.failure_details(page) if page else {}
         row["regulator"] = det.get("regulator")
