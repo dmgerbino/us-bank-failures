@@ -1,13 +1,13 @@
 ---
 name: bank-failures
-description: Publish a data-backed report on a U.S. bank failure to dmgerbino.github.io/us-bank-failures, from FDIC call report data. Use for "analyze the failure of <bank>", an FDIC failed-bank link, "check for new bank failures", backfills, or a scheduled run.
+description: Publish a data-backed report on a U.S. bank failure to dmgerbino.github.io/us-bank-failures from FDIC call report data; for named banks, FDIC links, backfills and scheduled checks.
 ---
 
 # U.S. bank failure reports
 
 David's workflow for turning each U.S. bank failure into a published report: twenty quarters of call report data charted in his design system, a regulatory timeline, and share cards, on GitHub Pages at https://dmgerbino.github.io/us-bank-failures/ (repo `dmgerbino/us-bank-failures`, branch `main`). U.S. FDIC-insured banks only; credit unions are out of scope.
 
-The repo holds all the code. This skill says how to run it and how to write the one part that isn't code: each bank's `narrative.json`. Read the repo's `README.md` for file layout; don't duplicate its scripts.
+The repo holds all the code. This skill says how to run it and how to write the one part that isn't code: each bank's `narrative.json`. Read the repo's `README.md` for file layout; don't duplicate its scripts. The copy of this skill in the repo (`skill/SKILL.md`) is the versioned source.
 
 Do not offer or make video. David runs `/infographic-to-video-v2` himself; it can read `data.json`.
 
@@ -34,7 +34,7 @@ When nobody is watching (a scheduled run), never stop to ask. Take the defaults 
 Work in `<year>/<slug>/` inside the repo. Slugs come from `data/failures.json`.
 
 1. **Failure list.** `python3 scripts/fetch_failures.py`. It uses the FDIC failed bank list (authoritative; the BankFind failures API lags by weeks) and each bank's FDIC failure page and press release for regulator, assets, deposits, assets purchased and estimated fund cost. Any `gaps` it records go into the report's data notes.
-2. **Call report data.** `python3 scripts/fetch_bank.py --slug <slug>`. Read its check lines. `fail` means the data contradicts itself: investigate, and publish only as preliminary (see Defaults). `warn` lines become data notes automatically.
+2. **Call report data.** `python3 scripts/fetch_bank.py --slug <slug>`. Read its check lines. `fail` means the data contradicts itself: investigate, and publish only as preliminary (see Defaults). `warn` lines become data notes automatically; `info` lines don't.
 3. **Research the story.** Read `data.json` facts and the quarterly metrics first; the narrative explains what the numbers show, not the other way round. Then look for, in this order:
    - The FDIC press release and failure page (already in `data.json` sources).
    - The closing regulator's release or order (state banking department, or OCC for national banks and federal savings associations).
@@ -75,6 +75,7 @@ Interpretation is allowed when it's labeled as such ("which usually means a writ
 - The secondary analysis that started this project had a wrong worst quarter, wrong capital path and wrong brokered peak. Never use a third-party analysis for figures; use it only as a lead.
 - Income items in call reports are year to date. `fetch_bank.py` converts them; never chart a YTD figure as a quarter.
 - A shrinking balance sheet can hold capital ratios up while equity falls. Say so when it happens.
+- Banks in the community bank leverage ratio framework are well capitalized above 9% leverage and report no risk-based ratios; the capital chart adds the 9% line automatically. Explain it in the capital paragraph.
 - Share cards keep the bottom 96 px empty because X lays the domain over it; `og.py` enforces this.
 - Every page carries author (David Gerbino) and article published and modified times for LinkedIn. The home page's publish time is the home card's render time.
 - Chart margins are measured, labels avoid each other, year labels thin out, and labels carry a halo. Keep those when editing `templates/report.html`, and keep the four-width layout gate.
