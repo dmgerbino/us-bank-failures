@@ -21,25 +21,16 @@ Live site: https://dmgerbino.github.io/us-bank-failures/ (GitHub Pages, branch `
 
 ## Adding a failed bank
 
-1. Add the closing to `data/failures.json` with a `slug`.
-2. Run:
+The `bank-failures` skill runs these steps. Data comes from the FDIC: the failed bank list and press releases for the failure facts, and BankFind call report data for every chart.
 
-   ```
-   python3 scripts/publish.py add --slug nano-banc --closed 2026-09-25 \
-     --report path/to/report.html --data path/to/data.json \
-     --bank "Nano Banc" --city Irvine --state CA --acquirer "Sunwest Bank" \
-     --headline "One-line finding" \
-     --method "One paragraph. Data was read on <date>." \
-     --source "Label|URL" --source "Label|URL" \
-     --assets '$736.2M' --assets-note "Q2 2026 call report" \
-     --cost '$114M' --cost-note "FDIC estimate" [--preliminary]
-   ```
-
-   `--preliminary` adds noindex and a visible notice until the figures are verified against primary sources.
-3. Run `python3 scripts/check_layout.py <year>/<slug>`. It loads the page at 380, 768, 1024 and 1366px in light and dark and fails on overlapping labels, chart text outside its chart, or sideways scroll. Don't push until every line reads PASS.
-4. Commit and push to `main`. Pages updates within a minute or two.
-
-`python3 scripts/publish.py build` rebuilds every page; `python3 scripts/publish.py og` re-renders every share card.
+1. `python3 scripts/fetch_failures.py` — sync `data/failures.json` with the FDIC failed bank list (since 2025). Prints any new closings as JSON lines.
+2. `python3 scripts/fetch_bank.py --slug <slug>` — 20 quarters of call reports into `<year>/<slug>/data.json`: raw fields, quarterly flows, metrics, facts and data checks.
+3. Write `<year>/<slug>/narrative.json` — headline, dek, one paragraph per chart, annotations, regulatory timeline. Every figure is a `{placeholder}` from the facts; outside facts go in `external` with a source URL. See `scripts/render_report.py` for the format.
+4. `python3 scripts/render_report.py --dir <year>/<slug>` — fills `templates/report.html`.
+5. `python3 scripts/verify.py --dir <year>/<slug>` — recomputes every metric independently, rejects typed numbers in the narrative, and checks the page carries exactly the data. Must print PASS.
+6. `python3 scripts/publish.py add --slug <slug> --dir <year>/<slug> [--preliminary]` — method section, CSV, share card, home and year pages.
+7. `python3 scripts/check_layout.py <year>/<slug>` — every line must read PASS.
+8. Commit and push to `main`.
 
 ## Theme
 

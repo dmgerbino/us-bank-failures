@@ -2,19 +2,15 @@
 """Publish U.S. bank failure reports to this GitHub Pages site. Standard library only
 (rendering share cards needs cairosvg; see scripts/og.py).
 
-Add (or refresh) one failed bank. The folder is <year of closing>/<slug>/:
-  python3 scripts/publish.py add --slug nano-banc --report path/to/report.html \
-      --data path/to/data.json --bank "Nano Banc" --city Irvine --state CA \
-      --closed 2026-09-25 --acquirer "Sunwest Bank" \
-      --headline "One-line finding" \
-      --method "One paragraph ... Data was read on Nov 28, 2026." \
-      --source "FDIC failed bank page for Nano Banc|https://..." \
-      --assets '$736.2M' --assets-note "Q2 2026 call report" \
-      --cost '$114M' --cost-note "FDIC estimate, 15.5% of assets" \
-      [--preliminary]
+Add (or refresh) one failed bank. A report folder is <year>/<slug>/ holding
+data.json (scripts/fetch_bank.py), narrative.json (written per bank) and
+report.html (scripts/render_report.py), already passed by scripts/verify.py:
+  python3 scripts/publish.py add --slug nano-banc --dir 2026/nano-banc [--preliminary]
 
-  --preliminary marks a report whose figures are not yet verified against primary
-  sources: the page gets noindex and a visible notice, and the home list labels it.
+  It writes data.csv, the Method and sources section, the share card figures
+  (og.json) and the card, adds the bank to reports.json and rebuilds the site.
+  --preliminary marks a report whose figures could not all be verified: the page
+  gets noindex and a visible notice, and the home list labels it.
 
 Rebuild every page and the home and year indexes from what is in the repo:
   python3 scripts/publish.py build
@@ -197,8 +193,8 @@ def build_page(slug, row):
     src = src[:h.start()] + bank_head(slug, row) + "\n" + src[h.start():]
     nav = PUB_CSS + f'<nav class="pub-nav"><a href="{depth}">← All U.S. bank failures</a></nav>'
     if row.get("preliminary"):
-        nav += ('<p class="pub-pre" role="note"><span>Preliminary: these figures come from a secondary '
-                'analysis and are being checked against the bank\'s call reports. '
+        nav += ('<p class="pub-pre" role="note"><span>Preliminary: published for review. The figures come from '
+                'the bank\'s call reports and passed automated checks, but the report has not had its final read. '
                 'See the data notes at the end.</span></p>')
     m = re.search(r"<body[^>]*>", src, re.I)
     src = src[:m.end()] + "\n" + nav + "\n" + src[m.end():]
@@ -354,34 +350,70 @@ def render_cards(rows, slugs=(), force=False):
             og.bank_png(r)
 
 
+def money_card(m):
+    return f"${m/1000:.2f}B" if m >= 1000 else f"${m:.0f}M" if m >= 100 else f"${m:.1f}M"
+
+
+def method_text(d, read_on):
+    F, fail = d["facts"], d["failure"]
+    cost = (f"The estimated cost to the Deposit Insurance Fund is from the {fail['cost_source']}"
+            if fail.get("cost_source") else "The FDIC had not published a cost estimate")
+    return (f"Quarterly figures cover {F['first_quarter']} to {F['last_quarter']} and come from "
+            f"{d['bank']['name']}'s call reports as published by the FDIC (BankFind), in thousands of dollars as filed. "
+            f"Income items are filed year to date and converted to single quarters; margins and deposit costs use "
+            f"average balances. The Texas ratio and other ratios are computed from the call report lines (definitions "
+            f"in Data notes), and every figure was recomputed independently before publishing. {cost}; assets and "
+            f"deposits at failure are from the FDIC's failure announcement. Regulatory events link to the regulators' "
+            f"releases. Data was read on {read_on}.")
+
+
 def cmd_add(a):
-    year = a.closed[:4]
+    """Publish a report folder made by fetch_bank.py + render_report.py (and passed by verify.py)."""
+    src = os.path.abspath(a.dir)
+    d = json.load(open(os.path.join(src, "data.json")))
+    n = json.load(open(os.path.join(src, "narrative.json")))
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    from render_report import fill
+    F, fail, bank = d["facts"], d["failure"], d["bank"]
+    year = fail["closed"][:4]
     slug = f"{year}/{a.slug}"
-    fails = load(FAILURES)
-    if not any(f.get("slug") == a.slug and f["closed"] == a.closed for f in fails):
-        sys.exit(f"Add {a.bank} (closed {a.closed}) to data/failures.json with \"slug\": \"{a.slug}\" first.")
-    d = os.path.join(ROOT, slug)
-    os.makedirs(d, exist_ok=True)
-    shutil.copyfile(a.report, os.path.join(d, "report.html"))
-    shutil.copyfile(a.data, os.path.join(d, "data.json"))
-    data = json.load(open(os.path.join(d, "data.json")))
-    if not data.get("series", {}).get("texas_ratio"):
-        sys.exit("data.json needs series.texas_ratio for the share card.")
+    if not any(f.get("slug") == a.slug and f["closed"] == fail["closed"] for f in load(FAILURES)):
+        sys.exit(f"{a.slug} (closed {fail['closed']}) is not in data/failures.json; run scripts/fetch_failures.py.")
+    dest = os.path.join(ROOT, slug)
+    os.makedirs(dest, exist_ok=True)
+    for name in ("data.json", "narrative.json", "report.html"):
+        if os.path.abspath(os.path.join(src, name)) != os.path.abspath(os.path.join(dest, name)):
+            shutil.copyfile(os.path.join(src, name), os.path.join(dest, name))
     write_csv(slug)
-    set_method(slug, a.method, a.source)
-    spec = {"place": f"{a.city}, {a.state}", "acquirer": a.acquirer,
-            "assets": a.assets, "assets_note": a.assets_note, "cost": a.cost, "cost_note": a.cost_note}
-    json.dump(spec, open(os.path.join(d, "og.json"), "w"), indent=2, ensure_ascii=False)
+
+    import og
+    read_on = date.today().strftime("%b %-d, %Y")
+    sources = [f'{s["label"]}|{s["url"]}' for s in d["sources"]]
+    for e in n.get("external", {}).values():
+        sources.append(f'{e["label"]}|{e["url"]}')
+    seen, uniq = set(), []
+    for s in sources:
+        if s.rsplit("|", 1)[1] not in seen:
+            seen.add(s.rsplit("|", 1)[1]); uniq.append(s)
+    set_method(slug, method_text(d, read_on), uniq)
+
+    cost = F.get("est_cost_m")
+    spec = {"place": f'{bank["city"]}, {bank["state"]}', "acquirer": fail["acquirer"],
+            "assets": money_card(F["assets_last_m"]), "assets_note": f'{F["last_quarter"]} call report',
+            "cost": money_card(cost) if cost else "Pending",
+            "cost_note": ("FDIC latest estimate" if "latest" in (fail.get("cost_source") or "") else "FDIC estimate")
+                         if cost else "FDIC has not estimated it yet"}
+    json.dump(spec, open(os.path.join(dest, "og.json"), "w"), indent=2, ensure_ascii=False)
+
     rows = load()
     today = date.today().isoformat()
-    row = {"slug": slug, "year": int(year), "bank": a.bank, "city": a.city, "state": a.state,
-           "closed": a.closed, "acquirer": a.acquirer, "headline": a.headline, "added": today}
+    row = {"slug": slug, "year": int(year), "bank": bank["name"], "city": bank["city"], "state": bank["state"],
+           "closed": fail["closed"], "acquirer": fail["acquirer"],
+           "headline": fill(n["headline"], F, n.get("external", {})), "added": today,
+           "published_at": og.now_iso()}
     if a.preliminary:
         row["preliminary"] = True
     old = next((r for r in rows if r["slug"] == slug), None)
-    sys.path.insert(0, os.path.join(ROOT, "scripts"))
-    import og
-    row["published_at"] = og.now_iso()
     if old:
         row["added"] = old["added"]
         row["published_at"] = old.get("published_at") or row["published_at"]
@@ -411,11 +443,9 @@ def cmd_build(_):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
-    p = sp.add_parser("add")
-    for k in ("slug", "report", "data", "bank", "city", "state", "closed", "acquirer", "headline",
-              "method", "assets", "assets-note", "cost", "cost-note"):
-        p.add_argument("--" + k, dest=k.replace("-", "_"), required=True)
-    p.add_argument("--source", action="append", required=True, help='"Label|URL", repeat for each')
+    p = sp.add_parser("add", help="Publish a verified report folder (data.json, narrative.json, report.html)")
+    p.add_argument("--slug", required=True)
+    p.add_argument("--dir", required=True)
     p.add_argument("--preliminary", action="store_true")
     p.set_defaults(fn=cmd_add)
     sp.add_parser("build").set_defaults(fn=cmd_build)

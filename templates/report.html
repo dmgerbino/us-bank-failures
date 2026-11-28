@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Dark is the default; light applies only when the reader picks it. */
+:root {
+  font-size: 16px;
+  --color-base:#000000; --color-surface:#0D0D0D; --color-border:#1F1F1F;
+  --color-secondary:#5B9BD5; --color-secondary-lt:#0A1520;
+  --color-accent:#FF6B52; --color-accent-lt:#1A0A08;
+  --color-text:#F0EDEA; --color-text-muted:#888580;
+  --color-warning:#F5A623; --color-warning-lt:#120A00;
+  --grid:#161616; --toggle-track:#1F1F1F; --toggle-knob:#F0EDEA;
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:32px; --space-xl:48px; --space-2xl:64px;
+  --sans:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --color-base:#F7F6F3; --color-surface:#FFFFFF; --color-border:#E2DFD8;
+  --color-secondary:#2C4A6E; --color-secondary-lt:#EDF2F9;
+  --color-accent:#C8412D; --color-accent-lt:#FDECEA;
+  --color-text:#1A1918; --color-text-muted:#5C5750;
+  --color-warning:#7A4F00; --color-warning-lt:#FFF4DC;
+  --grid:#ECE9E3; --toggle-track:#E2DFD8; --toggle-knob:#FFFFFF;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+html { background: var(--color-base); }
+body {
+  margin: 0; background: var(--color-base); color: var(--color-text);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.page { max-width: 760px; margin: 0 auto; padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-md); }
+.byline { font-size: .875rem; color: var(--color-text-muted); }
+.theme { display: flex; align-items: center; gap: var(--space-xs); font-size: .875rem; color: var(--color-text-muted); }
+.toggle { position: relative; display: inline-block; width: 52px; height: 28px; cursor: pointer; flex: none; }
+.toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.toggle-track { position: absolute; inset: 0; border-radius: 14px; background: var(--toggle-track); border: 1px solid var(--color-border); }
+.toggle-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--toggle-knob); border: 1px solid var(--color-border); transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.toggle input:checked + .toggle-track::after { transform: translateX(24px); }
+.toggle input:focus-visible + .toggle-track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.953rem, 6vw, 3.052rem); }
+h2 { font-size: 1.563rem; }
+.dek { font-size: 1.25rem; line-height: 1.45; color: var(--color-text-muted); margin: var(--space-sm) 0 0; max-width: 62ch; }
+section { padding-top: var(--space-xl); }
+section p { max-width: 64ch; margin: var(--space-sm) 0 0; }
+figure { margin: var(--space-md) 0 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: var(--space-sm) var(--space-sm) var(--space-xs); }
+figcaption { font-size: .875rem; color: var(--color-text-muted); padding-bottom: var(--space-xs); }
+.chart { width: 100%; min-height: 240px; touch-action: pan-y; }
+.chart svg { display: block; }
+.readout { font-size: .875rem; color: var(--color-text-muted); min-height: 1.5em; margin: 0; padding-top: var(--space-xs); border-top: 1px solid var(--color-border); }
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--color-text-muted); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .zero { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .threshold { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .note-line { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .note { fill: var(--color-text); }
+/* A halo in the chart's background colour keeps labels readable where a line passes behind them. */
+svg .note, svg .th-label { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
+svg .rule { stroke: var(--color-text-muted); stroke-width: 1; }
+.hero figure { margin-top: var(--space-lg); }
+.split { margin-top: var(--space-sm); }
+.split-row + .split-row { margin-top: var(--space-md); }
+.split-title { font-size: .875rem; color: var(--color-text-muted); margin: 0 0 var(--space-xs); }
+.bar { display: flex; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border); }
+.seg.keep { background: var(--color-secondary); }
+.seg.lose { background: var(--color-accent); }
+.seg.hatch { background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 8px); }
+.seg.dim { background: var(--color-accent); opacity: .35; }
+.legend { display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs); font-size: .875rem; }
+.legend div { color: var(--color-text-muted); }
+.legend strong { display: block; font-size: 1rem; color: var(--color-text); font-weight: 600; }
+.legend .right { text-align: right; }
+ol.timeline { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-left: 2px solid var(--color-border); }
+ol.timeline li { position: relative; padding: 0 0 var(--space-sm) var(--space-md); max-width: 64ch; }
+ol.timeline li::before { content: ''; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+ol.timeline time { display: block; font-size: .875rem; color: var(--color-text-muted); }
+table.data { width: 100%; border-collapse: collapse; font-size: .875rem; margin-top: var(--space-sm); }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+details.tbl { margin-top: var(--space-xs); font-size: .875rem; }
+details.tbl summary { cursor: pointer; color: var(--color-secondary); }
+.tbl-wrap { overflow-x: auto; }
+footer { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-text-muted); }
+footer h2 { font-family: var(--sans); font-size: 1rem; color: var(--color-text); font-weight: 600; }
+footer p, footer ul { max-width: 68ch; margin: var(--space-xs) 0 var(--space-md); }
+footer ul { padding-left: var(--space-sm); }
+footer li + li { margin-top: var(--space-xs); }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <span class="byline">U.S. bank failure report by <a href="https://dmgerbino.com">David Gerbino</a></span>
+  <div class="theme">
+    <span id="theme-label" aria-live="polite">Dark mode</span>
+    <label class="toggle" for="theme-toggle">
+      <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked>
+      <span class="toggle-track"></span>
+    </label>
+  </div>
+</header>
+<main>
+__BODY__
+</main>
+<footer>
+__NOTES__
+</footer>
+</div>
+<script type="application/json" id="report-data">__DATA__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(function(){
+  // ---------- theme: dark unless the reader chose light ----------
+  var KEY = 'usbf-theme', root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle'), label = document.getElementById('theme-label');
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e) {}
+  function apply(d){ root.setAttribute('data-theme', d ? 'dark' : 'light'); toggle.checked = d; toggle.setAttribute('aria-checked', String(d)); label.textContent = d ? 'Dark mode' : 'Light mode'; }
+  apply(saved !== 'light');
+  toggle.addEventListener('change', function(){ apply(toggle.checked); try { localStorage.setItem(KEY, toggle.checked ? 'dark' : 'light'); } catch(e) {} });
+
+  var R = JSON.parse(document.getElementById('report-data').textContent);
+  var Q = R.quarters;
+  // Year ticks: the first quarter of each year shown (Q1), labelled with the year.
+  var YEARS = []; Q.forEach(function(q, i){ if (q.slice(0,2) === 'Q1') YEARS.push([i, q.slice(3)]); });
+
+  var fmtPct = function(d){ return function(v){ return v == null ? 'n/a' : v.toFixed(d) + '%'; }; };
+  var pct0 = fmtPct(0), pct1 = fmtPct(1), pct2 = fmtPct(2);
+  function usd(v){ if (v == null) return 'n/a'; var a = Math.abs(v), s = v < 0 ? '−$' : '$';
+    return a >= 1000 ? s + (a/1000).toFixed(2) + 'B' : a >= 100 ? s + a.toFixed(0) + 'M' : s + a.toFixed(1) + 'M'; }
+  function usd0(v){ var a = Math.abs(v), s = v < 0 ? '−$' : '$'; return a >= 1000 ? s + (a/1000).toFixed(1) + 'B' : s + a.toFixed(0) + 'M'; }
+  var FMT = { pct0: pct0, pct1: pct1, pct2: pct2, usd: usd, usd0: usd0 };
+  function narrow(){ return window.innerWidth < 520; }
+
+  function mount(id, draw){
+    var host = document.getElementById(id); if (!host) return;
+    var lastW = 0;
+    function redraw(){ var w = host.clientWidth; if (w) { lastW = w; host.innerHTML = ''; draw(host, w); } }
+    new ResizeObserver(function(){ if (Math.abs(host.clientWidth - lastW) > 1) redraw(); }).observe(host);
+    // Label widths are measured, so draw again once the web fonts arrive.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  }
+  function frame(host, W, H, aria){
+    return d3.select(host).append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('role', 'img').attr('aria-label', aria);
+  }
+  function measure(svg, strings, weight){
+    var t = svg.append('text').attr('font-weight', weight || 400), w = 0;
+    strings.forEach(function(s){ t.text(s); w = Math.max(w, t.node().getComputedTextLength()); });
+    t.remove(); return Math.ceil(w);
+  }
+  // Year labels thin out instead of overlapping.
+  function xAxis(svg, x, H, m){
+    var g = svg.append('g'), lastRight = -Infinity;
+    YEARS.forEach(function(y){
+      var t = g.append('text').attr('x', x(y[0])).attr('y', H - 6).attr('text-anchor','middle').text(y[1]);
+      var bb = t.node().getBBox();
+      if (bb.x < lastRight + 12 || bb.x < 0 || bb.x + bb.width > +svg.attr('width')) { t.remove(); return; }
+      lastRight = bb.x + bb.width;
+      g.append('line').attr('class','grid').attr('x1', x(y[0])).attr('x2', x(y[0])).attr('y1', H - m.b).attr('y2', H - m.b + 6);
+    });
+  }
+  // Notes never overlap other text: try four placements, else drop the note.
+  function hit(a, b){ return a.x < b.x + b.width + 4 && b.x < a.x + a.width + 4 && a.y < b.y + b.height + 2 && b.y < a.y + a.height + 2; }
+  function place(svg, draw){
+    var W = +svg.attr('width'), H = +svg.attr('height');
+    var others = svg.selectAll('text').nodes().map(function(el){ return el.getBBox(); });
+    return function(tries){
+      for (var k = 0; k < tries.length; k++){
+        var g = svg.append('g'); var t = draw(g, tries[k]); var bb = t.node().getBBox();
+        if (bb.x >= 0 && bb.x + bb.width <= W && bb.y >= 0 && bb.y + bb.height <= H && !others.some(function(o){ return hit(bb, o); })) return true;
+        g.remove();
+      }
+      return false;
+    };
+  }
+  function addNote(svg, px, py, n){
+    var flip = { start: 'end', end: 'start' }, dx = n.dx || 0, dy = n.dy || 0, an = n.anchor || 'start';
+    place(svg, function(g, c){
+      var tx = px + c.dx, ty = py + c.dy;
+      g.append('line').attr('class','note-line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty + (c.dy < 0 ? 6 : -14));
+      var t = g.append('text').attr('class','note').attr('x', tx).attr('y', ty).attr('text-anchor', c.anchor);
+      n.text.split('\n').forEach(function(line, j){ t.append('tspan').attr('x', tx).attr('dy', j ? '1.25em' : 0).text(line); });
+      return t;
+    })([{dx: dx, dy: dy, anchor: an}, {dx: dx, dy: -dy, anchor: an}, {dx: -dx, dy: dy, anchor: flip[an]}, {dx: -dx, dy: -dy, anchor: flip[an]}]);
+  }
+  function thresholdLabel(svg, x0, y, label, shortLabel){
+    [label, shortLabel].filter(Boolean).some(function(txt){
+      return place(svg, function(g, c){ return g.append('text').attr('class', 'th-label').attr('x', x0 + 4).attr('y', y + c.dy).text(txt); })([{dy: -8}, {dy: 18}]);
+    });
+  }
+
+  // ---------- line chart ----------
+  function lineChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = cfg.height || 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var all = [].concat.apply([], cfg.series.map(function(s){ return s.values.filter(function(v){ return v != null; }); }));
+      var lo = Math.min(0, d3.min(all)), hi = Math.max(d3.max(all), cfg.minTop || 0) * 1.08;
+      var y = d3.scaleLinear().domain([lo, hi]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(cfg.tickFmt)) + 12;
+      m.r = 18 + Math.max(
+        measure(svg, cfg.series.map(function(s){ return cfg.fmt(last(s.values)); }), 600),
+        measure(svg, cfg.series.map(function(s){ return s.label; })));
+      var x = d3.scaleLinear().domain([0, Q.length - 1]).range([m.l, W - m.r]);
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(cfg.tickFmt(t));
+      });
+      xAxis(svg, x, H, m);
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        svg.append('line').attr('class','threshold').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(th.y)).attr('y2', y(th.y));
+      });
+      var ends = [];
+      cfg.series.forEach(function(s){
+        var line = d3.line().defined(function(d){ return d != null; }).x(function(d,i){ return x(i); }).y(function(d){ return y(d); }).curve(d3.curveMonotoneX);
+        svg.append('path').attr('d', line(s.values)).attr('fill','none').style('stroke', s.color)
+          .attr('stroke-width', s.w || 2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+        var li = lastIndex(s.values); if (li < 0) return;
+        svg.append('circle').attr('cx', x(li)).attr('cy', y(s.values[li])).attr('r', 4).style('fill', s.color);
+        ends.push({ s: s, y: y(s.values[li]), x: x(li) });
+      });
+      // End labels: spread apart vertically so two lines ending close never collide.
+      ends.sort(function(a, b){ return a.y - b.y; });
+      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 36) ends[i].y = ends[i-1].y + 36;
+      var over = ends.length ? ends[ends.length - 1].y - (H - m.b + 8) : 0;
+      if (over > 0) ends.forEach(function(e){ e.y -= over; });
+      ends.forEach(function(e){
+        var t = svg.append('text').attr('x', e.x + 10).attr('y', Math.max(m.t, e.y));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '-0.15em').style('fill', e.s.color).attr('font-weight', 600).text(cfg.fmt(last(e.s.values)));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '1.25em').text(e.s.label);
+      });
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        thresholdLabel(svg, m.l, y(th.y), narrow() ? (th.short || th.label) : th.label, th.short);
+      });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        var s = cfg.series.filter(function(s){ return s.key === n.series; })[0] || cfg.series[0];
+        if (s.values[i] == null) return;
+        addNote(svg, x(i), y(s.values[i]), n);
+      });
+      var focus = svg.append('g').style('display','none');
+      focus.append('line').attr('class','rule').attr('y1', m.t).attr('y2', H - m.b);
+      var dots = cfg.series.map(function(s){ return focus.append('circle').attr('r', 5).style('fill', s.color).style('stroke','var(--color-surface)').attr('stroke-width', 2); });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.round(x.invert(d3.pointer(ev)[0]))));
+        focus.style('display', null); focus.select('line').attr('x1', x(i)).attr('x2', x(i));
+        cfg.series.forEach(function(s, k){ dots[k].style('display', s.values[i] == null ? 'none' : null).attr('cx', x(i)).attr('cy', s.values[i] == null ? 0 : y(s.values[i])); });
+        readout.textContent = Q[i] + ': ' + cfg.series.map(function(s){ return s.label + ' ' + cfg.fmt(s.values[i]); }).join(', ');
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', H - m.t - m.b)
+        .attr('fill','transparent').on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ focus.style('display','none'); readout.textContent = cfg.readout || ''; });
+    });
+  }
+  function last(a){ var i = lastIndex(a); return i < 0 ? null : a[i]; }
+  function lastIndex(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i] != null) return i; return -1; }
+
+  // ---------- bar chart (net income) ----------
+  function barChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var lo = Math.min(0, d3.min(cfg.values)), hi = Math.max(0, d3.max(cfg.values));
+      var y = d3.scaleLinear().domain([lo * 1.08, hi * 1.08 || 1]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(usd0)) + 12;
+      var x = d3.scaleBand().domain(d3.range(Q.length)).range([m.l, W - m.r]).padding(0.25);
+      var xc = function(i){ return x(i) + x.bandwidth() / 2; };
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(usd0(t));
+      });
+      xAxis(svg, xc, H, m);
+      var bars = svg.append('g').selectAll('rect').data(cfg.values).enter().append('rect')
+        .attr('x', function(d,i){ return x(i); }).attr('width', x.bandwidth())
+        .attr('y', function(d){ return y(Math.max(0, d)); })
+        .attr('height', function(d){ return Math.max(1, Math.abs(y(d) - y(0))); })
+        .style('fill', function(d){ return d < 0 ? 'var(--color-accent)' : 'var(--color-secondary)'; });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        addNote(svg, xc(i), y(cfg.values[i]), n);
+      });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.floor((d3.pointer(ev)[0] - m.l) / x.step())));
+        bars.style('opacity', function(d, k){ return k === i ? 1 : 0.45; });
+        readout.textContent = Q[i] + ': net income ' + usd(cfg.values[i]);
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill','transparent')
+        .on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ bars.style('opacity', 1); readout.textContent = cfg.readout || ''; });
+    });
+  }
+
+  // ---------- wire the fixed chart set to the data ----------
+  var S = R.series, C = R.charts;
+  var ACC = 'var(--color-accent)', SEC = 'var(--color-secondary)', TXT = 'var(--color-text)';
+  function notes(id){ return (R.annotations || []).filter(function(a){ return a.chart === id; }); }
+
+  lineChart('c-texas', { aria: C.texas.aria, readout: C.texas.readout, tickFmt: pct0, fmt: pct1, height: 300, minTop: 110,
+    series: [{ key: 'texas_ratio', label: 'Texas ratio', values: S.texas_ratio, color: ACC, w: 2.5 }],
+    thresholds: [{ y: 100, label: '100%: insolvency warning', short: '100% warning' }], notes: notes('texas') });
+  lineChart('c-credit', { aria: C.credit.aria, readout: C.credit.readout, tickFmt: usd0, fmt: usd,
+    series: [{ key: 'nonaccrual_m', label: 'Nonaccrual', values: S.nonaccrual_m, color: ACC, w: 2.5 },
+             { key: 'allowance_m', label: 'Reserves', values: S.allowance_m, color: SEC }], notes: notes('credit') });
+  lineChart('c-margin', { aria: C.margin.aria, readout: C.margin.readout, tickFmt: pct0, fmt: pct2,
+    series: [{ key: 'deposit_cost', label: 'Deposit cost', values: S.deposit_cost, color: ACC, w: 2.5 },
+             { key: 'nim', label: 'Net int. margin', values: S.nim, color: SEC }], notes: notes('margin') });
+  lineChart('c-funding', { aria: C.funding.aria, readout: C.funding.readout, tickFmt: pct0, fmt: pct1,
+    series: [{ key: 'noninterest_share', label: 'Non-interest', values: S.noninterest_share, color: SEC },
+             { key: 'brokered_share', label: 'Brokered', values: S.brokered_share, color: ACC, w: 2.5 }], notes: notes('funding') });
+  barChart('c-income', { aria: C.income.aria, readout: C.income.readout, values: S.net_income_m, notes: notes('income') });
+  var capSeries = [{ key: 'leverage_ratio', label: 'Tier 1 leverage', values: S.leverage_ratio, color: TXT }];
+  var capThresh = [{ y: 5, label: '5% well capitalized, leverage', short: '5% leverage line' }];
+  if (S.total_rbc_ratio.some(function(v){ return v != null; })) {
+    capSeries.unshift({ key: 'total_rbc_ratio', label: 'Total risk-based', values: S.total_rbc_ratio, color: SEC, w: 2.5 });
+    capThresh.unshift({ y: 10, label: '10% well capitalized, total', short: '10% total line' });
+  }
+  lineChart('c-capital', { aria: C.capital.aria, readout: C.capital.readout, tickFmt: pct0, fmt: pct1,
+    series: capSeries, thresholds: capThresh, notes: notes('capital') });
+})();
+</script>
+</body>
+</html>

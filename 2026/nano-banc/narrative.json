@@ -1,0 +1,138 @@
+{
+  "headline": "Nano Banc lost {net_income_2025_m:usdabs} in 2025 as problem loans reached a quarter of its book, and its capital fell below the well-capitalized line in {leverage_below_quarter}",
+  "title": "How Nano Banc failed",
+  "dek": "California regulators closed the Irvine bank on {closed:date}. Over its last five years of call reports, problem loans multiplied {nonaccrual_multiple:x}, deposit costs rose {deposit_cost_multiple:x}, and a {net_income_2025_m:usdabs} loss in 2025 erased most of its capital. Sunwest Bank took the deposits; the FDIC estimates the failure will cost the insurance fund {est_cost_m:usd}.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them. Above 100%, the bad assets are bigger than the cushion. Nano Banc's stayed low through 2024, crossed 100% in {texas_cross_100} and peaked at {texas_peak:pct1} in {texas_peak_quarter}. It was still {texas_last:pct1} at the last report, for {last_quarter}."
+    },
+    "credit": {
+      "h2": "Problem loans multiplied {nonaccrual_multiple:x} as reserves shrank",
+      "p": "Nonaccrual loans, the ones on which the bank had stopped expecting interest, went from {nonaccrual_first_m:usd} in {first_quarter} to {nonaccrual_last_m:usd}, {npl_ratio_last:pct1} of all loans. The allowance for credit losses moved the other way, from {allowance_first_m:usd} to {allowance_last_m:usd}, as losses were charged off. Reserves covered {coverage_first:pct0} of problem loans at the start and {coverage_last:pct0} at the end."
+    },
+    "margin": {
+      "h2": "Deposit costs rose {deposit_cost_multiple:x} and the margin more than halved",
+      "p": "Interest-bearing deposits cost {deposit_cost_first:pct2} a year in {first_quarter} and {deposit_cost_last:pct2} in {last_quarter}. By then earning assets yielded only {asset_yield_last:pct2}, less than the bank paid on those deposits. Net interest margin fell from {nim_first:pct2} to {nim_last:pct2}."
+    },
+    "funding": {
+      "h2": "Brokered money replaced free deposits",
+      "p": "Non-interest-bearing deposits, the cheapest funding a bank has, fell from {noninterest_first:pct1} of deposits to {noninterest_last:pct1}. The bank filled the gap with brokered deposits, which peaked at {brokered_peak:pct1} in {brokered_peak_quarter}. That funding is fragile: federal law bars a bank that drops below well capitalized from taking brokered deposits without an FDIC waiver."
+    },
+    "income": {
+      "h2": "2025 cost the bank {net_income_2025_m:usdabs}",
+      "p": "Nano Banc swung between small profits and losses until late 2024. In 2025 it lost {net_income_2025_m:usdabs}, the loss the DFPI cited when it ordered the bank to raise capital. Loan loss provisions were only {provision_2025_m:usd} of that; noninterest expense ran to {nonint_exp_2025_m:usd} for the year. In {worst_quarter}, the worst quarter, a {worst_tax_m:usd} tax expense on a pre-tax loss, which usually means a write-off of deferred tax assets, turned a {worst_pretax_m:usdabs} pre-tax loss into a {worst_net_income_m:usdabs} net loss."
+    },
+    "capital": {
+      "h2": "Capital fell below the well-capitalized line in {leverage_below_quarter}",
+      "p": "Equity fell from {equity_first_m:usd} to {equity_last_m:usd}. Because the balance sheet was shrinking too, the leverage ratio held up for years, peaking at {leverage_peak:pct1} in {leverage_peak_quarter}. The 2025 losses then pushed it to {leverage_min:pct2} in {leverage_min_quarter}, under the well-capitalized minimum. It was back to {leverage_last:pct2} at the last report only because assets shrank faster than equity. Regulators closed the bank when its shareholders' equity fell below the state's {ext.statutory_minimum} minimum."
+    },
+    "resolution": {
+      "h2": "Where the bank's assets went",
+      "p": "Sunwest Bank assumed substantially all deposits and agreed to buy about {assets_purchased_m:usd} of assets. The FDIC kept the rest to sell, and preliminarily estimates the failure will cost the Deposit Insurance Fund {est_cost_m:usd}, {cost_pct_assets:pct1} of the bank's assets."
+    }
+  },
+  "annotations": [
+    {
+      "chart": "texas",
+      "series": "texas_ratio",
+      "quarter": "Q3 2025",
+      "text": "Crosses 100%\nin {texas_cross_100}",
+      "dx": -16,
+      "dy": -36,
+      "anchor": "end"
+    },
+    {
+      "chart": "capital",
+      "series": "leverage_ratio",
+      "quarter": "Q4 2025",
+      "text": "Below 5%",
+      "dx": -16,
+      "dy": 30,
+      "anchor": "end"
+    },
+    {
+      "chart": "income",
+      "quarter": "Q3 2025",
+      "text": "Tax charge",
+      "dx": -16,
+      "dy": 8,
+      "anchor": "end"
+    },
+    {
+      "chart": "credit",
+      "series": "nonaccrual_m",
+      "quarter": "Q4 2025",
+      "text": "Peak {nonaccrual_peak_m:usd}",
+      "dx": -16,
+      "dy": -16,
+      "anchor": "end",
+      "wide_only": true
+    }
+  ],
+  "timeline_h2": "Regulators were watching for years",
+  "timeline": [
+    {
+      "date": "2021-02-24",
+      "text": "The Federal Reserve signs a written agreement with Nano Banc, its holding company Nano Financial Holdings and Allegiant United Holdings.",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261105a.htm"
+    },
+    {
+      "date": "2021-02",
+      "text": "The California DFPI orders the bank to give advance notice before appointing new directors or senior executives.",
+      "url": "https://www.ocbj.com/news/2021/dec/21/nano-banc-gets-cease-and-desist-order/"
+    },
+    {
+      "date": "2021-12",
+      "text": "The DFPI issues a cease-and-desist order after the bank replaced its CEO, chairman and directors without that notice.",
+      "url": "https://www.ocbj.com/news/2021/dec/21/nano-banc-gets-cease-and-desist-order/"
+    },
+    {
+      "date": "2022-01-18",
+      "text": "The Federal Reserve issues a cease-and-desist order against Nano Banc, Nano Financial Holdings and Allegiant United Holdings, requiring better oversight of loans to the bank's executives.",
+      "url": "https://www.americanbanker.com/news/fed-orders-nano-banc-to-improve-oversight-of-loans-to-executives"
+    },
+    {
+      "date": "2024-11-12",
+      "text": "The Federal Reserve bars former interim CEO and director Anthony R. Gressak III and former director James T. Chung from banking, finding fraud in obtaining CARES Act loans and grants, and fines Gressak {ext.gressak_penalty} for, among other things, violating the bank's written agreement.",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20241112a.htm"
+    },
+    {
+      "date": "2025-03-20",
+      "text": "The Federal Reserve ends its January 2022 cease-and-desist order.",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20250401a.htm"
+    },
+    {
+      "date": "2026-03",
+      "text": "After the {net_income_2025_m:usdabs} loss for 2025, the DFPI orders the bank to hold tangible shareholders' equity of at least {ext.tangible_equity_required}, or sell or merge.",
+      "url": "https://dfpi.ca.gov/press_release/california-seizes-nano-banc/"
+    },
+    {
+      "date": "2026-09-25",
+      "text": "The DFPI closes the bank, with shareholders' equity below the {ext.statutory_minimum} statutory minimum, and names the FDIC receiver. Sunwest Bank takes the deposits.",
+      "url": "https://dfpi.ca.gov/press_release/california-seizes-nano-banc/"
+    },
+    {
+      "date": "2026-10-21",
+      "text": "The Federal Reserve ends the February 2021 written agreement, nearly a month after the failure.",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261105a.htm"
+    }
+  ],
+  "notes": [],
+  "external": {
+    "statutory_minimum": {
+      "value": "3%",
+      "label": "California statutory minimum shareholders' equity ratio",
+      "url": "https://dfpi.ca.gov/press_release/california-seizes-nano-banc/"
+    },
+    "tangible_equity_required": {
+      "value": "9.5%",
+      "label": "Tangible shareholders' equity required by DFPI's March 2026 order",
+      "url": "https://dfpi.ca.gov/press_release/california-seizes-nano-banc/"
+    },
+    "gressak_penalty": {
+      "value": "$75,000",
+      "label": "Civil money penalty on Anthony R. Gressak III",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20241112a.htm"
+    }
+  }
+}
