@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var t=null;try{t=localStorage.getItem("usbf-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Metropolitan Capital Bank &amp; Trust failed</title>
+<meta name="description" content="Metropolitan Capital Bank &amp; Trust lost $12.4 million in 2024 and $17.3 million in 2025 on bad business loans, and its equity was below zero at its last report">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Dark is the default; light applies only when the reader picks it. */
+:root {
+  font-size: 16px;
+  --color-base:#000000; --color-surface:#0D0D0D; --color-border:#1F1F1F;
+  --color-secondary:#5B9BD5; --color-secondary-lt:#0A1520;
+  --color-accent:#FF6B52; --color-accent-lt:#1A0A08;
+  --color-text:#F0EDEA; --color-text-muted:#888580;
+  --color-warning:#F5A623; --color-warning-lt:#120A00;
+  --grid:#161616; --toggle-track:#1F1F1F; --toggle-knob:#F0EDEA;
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:32px; --space-xl:48px; --space-2xl:64px;
+  --sans:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --color-base:#F7F6F3; --color-surface:#FFFFFF; --color-border:#E2DFD8;
+  --color-secondary:#2C4A6E; --color-secondary-lt:#EDF2F9;
+  --color-accent:#C8412D; --color-accent-lt:#FDECEA;
+  --color-text:#1A1918; --color-text-muted:#5C5750;
+  --color-warning:#7A4F00; --color-warning-lt:#FFF4DC;
+  --grid:#ECE9E3; --toggle-track:#E2DFD8; --toggle-knob:#FFFFFF;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+html { background: var(--color-base); }
+body {
+  margin: 0; background: var(--color-base); color: var(--color-text);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.page { max-width: 760px; margin: 0 auto; padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-md); }
+.byline { font-size: .875rem; color: var(--color-text-muted); }
+.theme { display: flex; align-items: center; gap: var(--space-xs); font-size: .875rem; color: var(--color-text-muted); }
+.toggle { position: relative; display: inline-block; width: 52px; height: 28px; cursor: pointer; flex: none; }
+.toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.toggle-track { position: absolute; inset: 0; border-radius: 14px; background: var(--toggle-track); border: 1px solid var(--color-border); }
+.toggle-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--toggle-knob); border: 1px solid var(--color-border); transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.toggle input:checked + .toggle-track::after { transform: translateX(24px); }
+.toggle input:focus-visible + .toggle-track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.953rem, 6vw, 3.052rem); }
+h2 { font-size: 1.563rem; }
+.dek { font-size: 1.25rem; line-height: 1.45; color: var(--color-text-muted); margin: var(--space-sm) 0 0; max-width: 62ch; }
+section { padding-top: var(--space-xl); }
+section p { max-width: 64ch; margin: var(--space-sm) 0 0; }
+figure { margin: var(--space-md) 0 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: var(--space-sm) var(--space-sm) var(--space-xs); }
+figcaption { font-size: .875rem; color: var(--color-text-muted); padding-bottom: var(--space-xs); }
+.chart { width: 100%; min-height: 240px; touch-action: pan-y; }
+.chart svg { display: block; }
+.readout { font-size: .875rem; color: var(--color-text-muted); min-height: 1.5em; margin: 0; padding-top: var(--space-xs); border-top: 1px solid var(--color-border); }
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--color-text-muted); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .zero { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .threshold { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .note-line { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .note { fill: var(--color-text); }
+/* A halo in the chart's background colour keeps labels readable where a line passes behind them. */
+svg .note, svg .th-label { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
+svg .rule { stroke: var(--color-text-muted); stroke-width: 1; }
+.hero figure { margin-top: var(--space-lg); }
+.split { margin-top: var(--space-sm); }
+.split-row + .split-row { margin-top: var(--space-md); }
+.split-title { font-size: .875rem; color: var(--color-text-muted); margin: 0 0 var(--space-xs); }
+.bar { display: flex; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border); }
+.seg.keep { background: var(--color-secondary); }
+.seg.lose { background: var(--color-accent); }
+.seg.hatch { background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 8px); }
+.seg.dim { background: var(--color-accent); opacity: .35; }
+.legend { display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs); font-size: .875rem; }
+.legend div { color: var(--color-text-muted); }
+.legend strong { display: block; font-size: 1rem; color: var(--color-text); font-weight: 600; }
+.legend .right { text-align: right; }
+ol.timeline { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-left: 2px solid var(--color-border); }
+ol.timeline li { position: relative; padding: 0 0 var(--space-sm) var(--space-md); max-width: 64ch; }
+ol.timeline li::before { content: ''; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+ol.timeline time { display: block; font-size: .875rem; color: var(--color-text-muted); }
+table.data { width: 100%; border-collapse: collapse; font-size: .875rem; margin-top: var(--space-sm); }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+details.tbl { margin-top: var(--space-xs); font-size: .875rem; }
+details.tbl summary { cursor: pointer; color: var(--color-secondary); }
+.tbl-wrap { overflow-x: auto; }
+footer { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-text-muted); }
+footer h2 { font-family: var(--sans); font-size: 1rem; color: var(--color-text); font-weight: 600; }
+footer p, footer ul { max-width: 68ch; margin: var(--space-xs) 0 var(--space-md); }
+footer ul { padding-left: var(--space-sm); }
+footer li + li { margin-top: var(--space-xs); }
+</style>
+<!-- pub:og -->
+<meta name="author" content="David Gerbino">
+<meta property="article:author" content="David Gerbino">
+<meta property="article:published_time" content="2026-11-28T02:18:11-05:00">
+<meta property="article:modified_time" content="2026-11-28T02:19:52-05:00">
+<meta property="og:updated_time" content="2026-11-28T02:19:52-05:00">
+<meta name="publish_date" content="2026-11-28T02:18:11-05:00">
+<meta property="og:publish_date" content="2026-11-28T02:18:11-05:00">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="U.S. Bank Failures">
+<meta property="og:title" content="Metropolitan Capital Bank &amp; Trust failure, Jan 30, 2026">
+<meta property="og:description" content="Metropolitan Capital Bank &amp; Trust lost $12.4 million in 2024 and $17.3 million in 2025 on bad business loans, and its equity was below zero at its last report">
+<meta property="og:url" content="https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/">
+<meta property="og:image" content="https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/og.png?v=20261128T021952-1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metropolitan Capital Bank &amp; Trust failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Metropolitan Capital Bank &amp; Trust failure, Jan 30, 2026">
+<meta name="twitter:description" content="Metropolitan Capital Bank &amp; Trust lost $12.4 million in 2024 and $17.3 million in 2025 on bad business loans, and its equity was below zero at its last report">
+<meta name="twitter:image" content="https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/og.png?v=20261128T021952-1">
+<meta name="twitter:image:alt" content="Metropolitan Capital Bank &amp; Trust failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
+<!-- /pub:og -->
+<link rel="canonical" href="https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Metropolitan Capital Bank & Trust failure, Jan 30, 2026", "description": "Metropolitan Capital Bank & Trust lost $12.4 million in 2024 and $17.3 million in 2025 on bad business loans, and its equity was below zero at its last report", "datePublished": "2026-11-28T02:18:11-05:00", "dateModified": "2026-11-28T02:19:52-05:00", "url": "https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/", "image": "https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/og.png", "author": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "about": {"@type": "BankOrCreditUnion", "name": "Metropolitan Capital Bank & Trust", "address": "Chicago, IL"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Metropolitan Capital Bank & Trust call report series", "description": "Quarterly call report figures for Metropolitan Capital Bank & Trust before its failure.", "url": "https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/", "creator": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/data.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/data.csv"}]}</script>
+</head>
+<body>
+<style>
+.pub-nav{max-width:760px;margin:0 auto;padding:12px 16px 0;font:600 .875rem/1.4 var(--sans,system-ui,-apple-system,sans-serif)}
+.pub-nav a{color:var(--color-secondary,#2C4A6E)}
+.pub-pre{max-width:760px;margin:8px auto 0;padding:0 16px;font:.875rem/1.5 var(--sans,system-ui,sans-serif);color:var(--color-warning,#7A4F00)}
+.pub-pre span{display:block;background:var(--color-warning-lt,#FFF4DC);border:1px solid var(--color-border,#E2DFD8);border-radius:8px;padding:8px 16px}
+.pub-dl{font-size:.875rem}
+</style><nav class="pub-nav"><a href="../../">← All U.S. bank failures</a></nav>
+
+<div class="page">
+<header class="top">
+  <span class="byline">U.S. bank failure report by <a href="https://dmgerbino.com">David Gerbino</a></span>
+  <div class="theme">
+    <span id="theme-label" aria-live="polite">Dark mode</span>
+    <label class="toggle" for="theme-toggle">
+      <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked>
+      <span class="toggle-track"></span>
+    </label>
+  </div>
+</header>
+<main>
+<section class="hero" style="padding-top:0"><h1>How Metropolitan Capital Bank &amp; Trust failed</h1><p class="dek">Illinois regulators closed the Chicago bank on January 30, 2026, citing an unsafe and unsound condition and impaired capital. It lost $12.4 million in 2024 and $17.3 million in 2025 as commercial loans went bad, and its last call report showed equity of −$1.8 million. First Independence Bank took the deposits; the FDIC estimates the cost to the insurance fund at $19.6 million.</p>
+<p>The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Metropolitan's crossed 100% in Q2 2024, peaked at 172.1% in Q2 2025, and was 152.5% at its last report, for Q4 2025.</p>
+<figure><figcaption>Texas ratio: problem assets as a share of tangible equity plus loan loss reserves</figcaption><div class="chart" id="c-texas"></div><p class="readout" id="c-texas-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Texas ratio</th></tr></thead><tbody><tr><td>Q1 2021</td><td>31.0%</td></tr><tr><td>Q2 2021</td><td>24.1%</td></tr><tr><td>Q3 2021</td><td>15.9%</td></tr><tr><td>Q4 2021</td><td>19.7%</td></tr><tr><td>Q1 2022</td><td>19.8%</td></tr><tr><td>Q2 2022</td><td>19.8%</td></tr><tr><td>Q3 2022</td><td>19.6%</td></tr><tr><td>Q4 2022</td><td>21.5%</td></tr><tr><td>Q1 2023</td><td>23.8%</td></tr><tr><td>Q2 2023</td><td>24.7%</td></tr><tr><td>Q3 2023</td><td>23.3%</td></tr><tr><td>Q4 2023</td><td>9.2%</td></tr><tr><td>Q1 2024</td><td>9.3%</td></tr><tr><td>Q2 2024</td><td>105.3%</td></tr><tr><td>Q3 2024</td><td>92.2%</td></tr><tr><td>Q4 2024</td><td>166.7%</td></tr><tr><td>Q1 2025</td><td>138.8%</td></tr><tr><td>Q2 2025</td><td>172.1%</td></tr><tr><td>Q3 2025</td><td>76.6%</td></tr><tr><td>Q4 2025</td><td>152.5%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Problem business loans jumped in 2024</h2><p>This was a business lender: commercial and industrial loans were 77.5% of the book. Nonaccrual loans jumped to $18.4 million in Q2 2024 and stayed high for a year. The bank charged off $8.1 million in 2024 and $16.9 million in 2025, so by the end the problem loans left on the books, $3.8 million, were much smaller than the losses already taken.</p><figure><figcaption>Nonaccrual loans vs. allowance for credit losses</figcaption><div class="chart" id="c-credit"></div><p class="readout" id="c-credit-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Nonaccrual</th><th>Reserves</th><th>Coverage</th></tr></thead><tbody><tr><td>Q1 2021</td><td>$2.8M</td><td>$4.0M</td><td>145%</td></tr><tr><td>Q2 2021</td><td>$2.7M</td><td>$4.0M</td><td>148%</td></tr><tr><td>Q3 2021</td><td>$2.9M</td><td>$4.0M</td><td>138%</td></tr><tr><td>Q4 2021</td><td>$3.9M</td><td>$3.8M</td><td>99%</td></tr><tr><td>Q1 2022</td><td>$3.1M</td><td>$3.6M</td><td>116%</td></tr><tr><td>Q2 2022</td><td>$3.4M</td><td>$3.5M</td><td>103%</td></tr><tr><td>Q3 2022</td><td>$2.8M</td><td>$3.3M</td><td>115%</td></tr><tr><td>Q4 2022</td><td>$3.6M</td><td>$3.1M</td><td>86%</td></tr><tr><td>Q1 2023</td><td>$4.4M</td><td>$3.2M</td><td>74%</td></tr><tr><td>Q2 2023</td><td>$4.4M</td><td>$3.3M</td><td>75%</td></tr><tr><td>Q3 2023</td><td>$3.7M</td><td>$2.9M</td><td>79%</td></tr><tr><td>Q4 2023</td><td>$0.3M</td><td>$2.2M</td><td>675%</td></tr><tr><td>Q1 2024</td><td>$0.3M</td><td>$3.0M</td><td>926%</td></tr><tr><td>Q2 2024</td><td>$18.4M</td><td>$3.0M</td><td>16%</td></tr><tr><td>Q3 2024</td><td>$18.0M</td><td>$3.3M</td><td>18%</td></tr><tr><td>Q4 2024</td><td>$16.9M</td><td>$7.9M</td><td>46%</td></tr><tr><td>Q1 2025</td><td>$14.5M</td><td>$7.8M</td><td>54%</td></tr><tr><td>Q2 2025</td><td>$18.3M</td><td>$7.8M</td><td>42%</td></tr><tr><td>Q3 2025</td><td>$4.5M</td><td>$3.4M</td><td>76%</td></tr><tr><td>Q4 2025</td><td>$3.8M</td><td>$5.2M</td><td>135%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>The margin wasn't the problem</h2><p>Deposit costs rose from 1.76% to 3.56%, but the bank's loans yielded enough that earning assets returned 7.96% at the end. Net interest margin was 4.79% in Q4 2025, higher than when the period began.</p><figure><figcaption>Cost of interest-bearing deposits vs. net interest margin, annualized by quarter</figcaption><div class="chart" id="c-margin"></div><p class="readout" id="c-margin-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Deposit cost</th><th>NIM</th><th>Asset yield</th></tr></thead><tbody><tr><td>Q1 2021</td><td>1.76%</td><td>4.06%</td><td>5.30%</td></tr><tr><td>Q2 2021</td><td>1.12%</td><td>4.92%</td><td>5.70%</td></tr><tr><td>Q3 2021</td><td>1.11%</td><td>4.54%</td><td>5.25%</td></tr><tr><td>Q4 2021</td><td>1.01%</td><td>4.40%</td><td>5.04%</td></tr><tr><td>Q1 2022</td><td>0.91%</td><td>4.88%</td><td>5.47%</td></tr><tr><td>Q2 2022</td><td>1.10%</td><td>5.57%</td><td>6.29%</td></tr><tr><td>Q3 2022</td><td>1.23%</td><td>5.97%</td><td>6.78%</td></tr><tr><td>Q4 2022</td><td>1.57%</td><td>6.48%</td><td>7.57%</td></tr><tr><td>Q1 2023</td><td>1.82%</td><td>7.51%</td><td>8.96%</td></tr><tr><td>Q2 2023</td><td>2.57%</td><td>6.74%</td><td>8.77%</td></tr><tr><td>Q3 2023</td><td>2.92%</td><td>7.80%</td><td>10.21%</td></tr><tr><td>Q4 2023</td><td>3.07%</td><td>7.46%</td><td>9.90%</td></tr><tr><td>Q1 2024</td><td>3.15%</td><td>7.07%</td><td>9.64%</td></tr><tr><td>Q2 2024</td><td>2.94%</td><td>7.45%</td><td>10.17%</td></tr><tr><td>Q3 2024</td><td>3.41%</td><td>6.11%</td><td>9.07%</td></tr><tr><td>Q4 2024</td><td>3.57%</td><td>5.69%</td><td>8.77%</td></tr><tr><td>Q1 2025</td><td>3.48%</td><td>5.25%</td><td>8.17%</td></tr><tr><td>Q2 2025</td><td>3.96%</td><td>4.37%</td><td>7.65%</td></tr><tr><td>Q3 2025</td><td>3.49%</td><td>5.07%</td><td>8.38%</td></tr><tr><td>Q4 2025</td><td>3.56%</td><td>4.79%</td><td>7.96%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Brokered deposits were a fifth of funding</h2><p>Brokered deposits peaked at 24.7% of deposits in Q1 2024 and were 22.0% at the end, while non-interest-bearing accounts fell from 26.3% to 19.5%. A bank that drops below well capitalized needs an FDIC waiver to keep taking brokered deposits, so this funding became harder to hold as capital fell.</p><figure><figcaption>Share of total deposits</figcaption><div class="chart" id="c-funding"></div><p class="readout" id="c-funding-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Non-interest</th><th>Brokered</th></tr></thead><tbody><tr><td>Q1 2021</td><td>26.3%</td><td>20.6%</td></tr><tr><td>Q2 2021</td><td>32.5%</td><td>18.4%</td></tr><tr><td>Q3 2021</td><td>37.4%</td><td>16.1%</td></tr><tr><td>Q4 2021</td><td>33.6%</td><td>16.3%</td></tr><tr><td>Q1 2022</td><td>35.9%</td><td>15.8%</td></tr><tr><td>Q2 2022</td><td>33.9%</td><td>18.7%</td></tr><tr><td>Q3 2022</td><td>36.1%</td><td>19.1%</td></tr><tr><td>Q4 2022</td><td>33.7%</td><td>19.8%</td></tr><tr><td>Q1 2023</td><td>27.6%</td><td>22.6%</td></tr><tr><td>Q2 2023</td><td>26.3%</td><td>20.7%</td></tr><tr><td>Q3 2023</td><td>22.9%</td><td>22.1%</td></tr><tr><td>Q4 2023</td><td>27.3%</td><td>21.1%</td></tr><tr><td>Q1 2024</td><td>19.4%</td><td>24.7%</td></tr><tr><td>Q2 2024</td><td>22.0%</td><td>23.9%</td></tr><tr><td>Q3 2024</td><td>21.0%</td><td>23.7%</td></tr><tr><td>Q4 2024</td><td>23.4%</td><td>23.4%</td></tr><tr><td>Q1 2025</td><td>21.9%</td><td>21.7%</td></tr><tr><td>Q2 2025</td><td>20.7%</td><td>23.2%</td></tr><tr><td>Q3 2025</td><td>17.7%</td><td>21.0%</td></tr><tr><td>Q4 2025</td><td>19.5%</td><td>22.0%</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Two years of losses wiped out its capital</h2><p>Metropolitan earned $2.1 million in 2023. Then provisions for loan losses of $13.8 million in 2024 and $14.3 million in 2025 drove losses of $12.4 million and $17.3 million. The worst quarter, Q4 2024, lost $12.6 million.</p><figure><figcaption>Quarterly net income</figcaption><div class="chart" id="c-income"></div><p class="readout" id="c-income-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Net income</th><th>Provision</th></tr></thead><tbody><tr><td>Q1 2021</td><td>−$0.1M</td><td>$0.0M</td></tr><tr><td>Q2 2021</td><td>$0.3M</td><td>$0.0M</td></tr><tr><td>Q3 2021</td><td>$1.3M</td><td>$0.0M</td></tr><tr><td>Q4 2021</td><td>$0.2M</td><td>−$0.2M</td></tr><tr><td>Q1 2022</td><td>$0.3M</td><td>−$0.2M</td></tr><tr><td>Q2 2022</td><td>$0.5M</td><td>−$0.2M</td></tr><tr><td>Q3 2022</td><td>$0.4M</td><td>−$0.2M</td></tr><tr><td>Q4 2022</td><td>$0.7M</td><td>−$0.2M</td></tr><tr><td>Q1 2023</td><td>$0.7M</td><td>$0.2M</td></tr><tr><td>Q2 2023</td><td>−$0.0M</td><td>$0.7M</td></tr><tr><td>Q3 2023</td><td>$1.0M</td><td>−$0.3M</td></tr><tr><td>Q4 2023</td><td>$0.4M</td><td>$0.6M</td></tr><tr><td>Q1 2024</td><td>−$0.2M</td><td>$0.8M</td></tr><tr><td>Q2 2024</td><td>$0.6M</td><td>$0.0M</td></tr><tr><td>Q3 2024</td><td>−$0.1M</td><td>$0.3M</td></tr><tr><td>Q4 2024</td><td>−$12.6M</td><td>$12.7M</td></tr><tr><td>Q1 2025</td><td>−$0.6M</td><td>$0.1M</td></tr><tr><td>Q2 2025</td><td>−$0.8M</td><td>$0.0M</td></tr><tr><td>Q3 2025</td><td>−$9.4M</td><td>$8.2M</td></tr><tr><td>Q4 2025</td><td>−$6.5M</td><td>$6.0M</td></tr></tbody></table></div></details></figure></section>
+<section><h2>Equity fell below zero</h2><p>Regulators call a bank well capitalized when its leverage ratio is at least 5% and its total risk-based capital ratio at least 10%. Metropolitan's leverage ratio fell below 5% in Q4 2024 and never recovered. Equity went from $19.6 million to −$1.8 million at the last report, and total risk-based capital to 4.32%.</p><figure><figcaption>Regulatory capital ratios. Dashed lines mark the well-capitalized minimums: 10% total risk-based, 5% leverage.</figcaption><div class="chart" id="c-capital"></div><p class="readout" id="c-capital-readout" aria-live="polite"></p><details class="tbl"><summary>Show the numbers</summary><div class="tbl-wrap"><table class="data"><thead><tr><th>Quarter</th><th>Leverage</th><th>Total risk-based</th><th>Equity</th></tr></thead><tbody><tr><td>Q1 2021</td><td>9.36%</td><td>14.53%</td><td>$19.6M</td></tr><tr><td>Q2 2021</td><td>9.43%</td><td>14.37%</td><td>$20.9M</td></tr><tr><td>Q3 2021</td><td>9.11%</td><td>14.96%</td><td>$21.8M</td></tr><tr><td>Q4 2021</td><td>9.25%</td><td>15.07%</td><td>$21.8M</td></tr><tr><td>Q1 2022</td><td>9.52%</td><td>14.94%</td><td>$18.2M</td></tr><tr><td>Q2 2022</td><td>9.69%</td><td>14.80%</td><td>$15.6M</td></tr><tr><td>Q3 2022</td><td>10.22%</td><td>15.22%</td><td>$12.6M</td></tr><tr><td>Q4 2022</td><td>10.66%</td><td>15.29%</td><td>$13.6M</td></tr><tr><td>Q1 2023</td><td>11.00%</td><td>14.74%</td><td>$15.1M</td></tr><tr><td>Q2 2023</td><td>10.41%</td><td>14.07%</td><td>$14.4M</td></tr><tr><td>Q3 2023</td><td>10.80%</td><td>15.06%</td><td>$12.8M</td></tr><tr><td>Q4 2023</td><td>11.13%</td><td>14.48%</td><td>$16.2M</td></tr><tr><td>Q1 2024</td><td>10.71%</td><td>14.00%</td><td>$15.2M</td></tr><tr><td>Q2 2024</td><td>10.38%</td><td>13.31%</td><td>$15.8M</td></tr><tr><td>Q3 2024</td><td>9.94%</td><td>13.37%</td><td>$17.7M</td></tr><tr><td>Q4 2024</td><td>4.60%</td><td>7.26%</td><td>$3.1M</td></tr><tr><td>Q1 2025</td><td>4.64%</td><td>7.55%</td><td>$3.6M</td></tr><tr><td>Q2 2025</td><td>4.56%</td><td>7.27%</td><td>$3.7M</td></tr><tr><td>Q3 2025</td><td>4.43%</td><td>8.32%</td><td>$4.2M</td></tr><tr><td>Q4 2025</td><td>1.83%</td><td>4.32%</td><td>−$1.8M</td></tr></tbody></table></div></details></figure></section>
+<section><h2>The FDIC expects to lose 7.5% of the bank's assets</h2><p>First Independence Bank of Detroit assumed substantially all deposits and agreed to buy about $251 million of assets, most of the bank. The FDIC estimates the cost to the Deposit Insurance Fund at $19.6 million.</p><figure><figcaption>Resolution, $ millions</figcaption><div class="split" role="img" aria-label="Of $261M in assets, First Independence Bank bought $251M and the FDIC kept $10.2M; the FDIC estimates a $19.6M cost to the Deposit Insurance Fund."><div class="split-row"><p class="split-title">Total assets, $261M</p><div class="bar"><div class="seg keep" style="flex:251.0"></div><div class="seg lose" style="flex:10.199999999999989"></div></div><div class="legend"><div>Bought by First Independence Bank<strong>$251M</strong></div><div class="right">Kept by the FDIC<strong>$10.2M</strong></div></div></div><div class="split-row"><p class="split-title">FDIC retained pool, $10.2M</p><div class="bar"><div class="seg hatch" style="flex:19.6"></div><div class="seg dim" style="flex:0"></div></div><div class="legend"><div>Est. cost to insurance fund<strong>$19.6M</strong></div><div class="right">Remainder<strong>$0.0M</strong></div></div></div></div><p class="readout">Source: FDIC BankFind failures data (latest estimate); assets last call report before failure.</p></figure></section>
+<section><h2>What regulators found</h2><ol class="timeline"><li><time datetime="2026-01-30">January 30, 2026</time>The Illinois Department of Financial and Professional Regulation closes the bank, citing unsafe and unsound conditions and an impaired capital position, and names the FDIC receiver. <a href="https://idfpr.illinois.gov/news/2026/state-of-illinois-announces-steps-to-protect-consumers-deposits-state-chartered-bank.html" target="_blank" rel="noopener">Source</a></li><li><time datetime="2026-06-01">June 1, 2026</time>The FDIC's inspector general publishes a failed bank review: after a period of supervisory actions, continued asset quality problems eroded the bank's capital. <a href="https://fdicoig.gov/news/summary-announcements/failed-bank-review-metropolitan-capital-bank-trust-chicago-il" target="_blank" rel="noopener">Source</a></li></ol></section>
+</main>
+<footer>
+<h2>Data notes</h2>
+<p>Figures are from the bank's call reports as published by the FDIC, Q1 2021 to Q4 2025, and from the FDIC's failure announcement. Income is filed year to date; quarterly figures are the differences.</p>
+<p>Texas ratio = (nonaccrual loans + loans 90 or more days past due + other real estate owned) / (equity capital − intangible assets + allowance for credit losses). Net interest margin, asset yield and deposit cost are each quarter's income or expense, annualized, over the average of that quarter's and the prior quarter's balances, so they differ slightly from the year-to-date ratios the FDIC publishes.</p>
+<ul><li>In Q2 2021, retained earnings changed by $1.4 million while net income was $0.3 million; the call report doesn't explain the $1.0 million difference. In Q4 2023, retained earnings changed by $3.4 million while net income was $0.4 million; the call report doesn't explain the $2.9 million difference. In Q3 2024, retained earnings changed by $1.9 million while net income was −$0.1 million; the call report doesn't explain the $2.1 million difference. 2 more quarter(s) show similar gaps.</li></ul>
+<p class="pub-dl">Download the data: <a href="data.json">JSON</a>, <a href="data.csv">CSV</a></p>
+<!-- pub:method -->
+<style>
+.ms p{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;color:var(--fg,inherit);margin:.5rem 0;max-width:65ch}
+.ms ul{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;list-style:disc;padding-left:1.1rem;margin:.5rem 0}
+.ms li{margin:.35rem 0;max-width:65ch}
+.ms a{color:var(--accent,var(--brand,#2A6DB0))}
+.ms p.ms-note{color:var(--muted,#5A626C)}
+</style>
+<section class="ms" aria-labelledby="h-method">
+<h2 id="h-method">Method and sources</h2>
+<p>Quarterly figures cover Q1 2021 to Q4 2025 and come from Metropolitan Capital Bank &amp; Trust's call reports as published by the FDIC (BankFind), in thousands of dollars as filed. Income items are filed year to date and converted to single quarters; margins and deposit costs use average balances. The Texas ratio and other ratios are computed from the call report lines (definitions in Data notes), and every figure was recomputed independently before publishing. The estimated cost to the Deposit Insurance Fund is from the FDIC BankFind failures data (latest estimate); assets and deposits at failure are from the FDIC's failure announcement. Regulatory events link to the regulators' releases. Data was read on Nov 28, 2026.</p>
+<ul>
+<li><a href="https://www.fdic.gov/bank-failures/failed-bank-list/metropolitan-capital-bank-trust" target="_blank" rel="noopener">Metropolitan Capital Bank &amp; Trust failed bank information (FDIC)</a></li>
+<li><a href="https://www.fdic.gov/news/press-releases/2026/first-independence-bank-detroit-michigan-assumes-all-deposits-metropolitan" target="_blank" rel="noopener">Metropolitan Capital Bank &amp; Trust failure press release (FDIC)</a></li>
+<li><a href="https://api.fdic.gov/banks/financials?filters=CERT:57488&amp;sort_by=REPDTE&amp;sort_order=DESC" target="_blank" rel="noopener">Metropolitan Capital Bank &amp; Trust call report data, Q1 2021 to Q4 2025 (FDIC BankFind)</a></li>
+<li><a href="https://banks.data.fdic.gov/bankfind-suite/bankfind/details/57488" target="_blank" rel="noopener">Metropolitan Capital Bank &amp; Trust institution profile (FDIC BankFind)</a></li>
+</ul>
+<p class="ms-note">Not investment advice.</p>
+</section>
+<!-- /pub:method -->
+</footer>
+</div>
+<script type="application/json" id="report-data">{"quarters": ["Q1 2021", "Q2 2021", "Q3 2021", "Q4 2021", "Q1 2022", "Q2 2022", "Q3 2022", "Q4 2022", "Q1 2023", "Q2 2023", "Q3 2023", "Q4 2023", "Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024", "Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025"], "series": {"cblr": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], "texas_ratio": [31.04, 24.05, 15.95, 19.66, 19.83, 19.84, 19.59, 21.5, 23.77, 24.68, 23.33, 9.2, 9.27, 105.34, 92.17, 166.7, 138.78, 172.11, 76.58, 152.54], "nonaccrual_m": [2.768, 2.719, 2.931, 3.858, 3.144, 3.35, 2.823, 3.575, 4.365, 4.364, 3.667, 0.32, 0.32, 18.445, 17.958, 16.946, 14.468, 18.332, 4.477, 3.849], "allowance_m": [4.026, 4.029, 4.033, 3.838, 3.64, 3.461, 3.254, 3.063, 3.25, 3.279, 2.882, 2.159, 2.962, 3.014, 3.256, 7.877, 7.775, 7.775, 3.412, 5.194], "reserve_coverage": [145.45, 148.18, 137.6, 99.48, 115.78, 103.31, 115.27, 85.68, 74.46, 75.14, 78.59, 674.69, 925.62, 16.34, 18.13, 46.48, 53.74, 42.41, 76.21, 134.94], "nim": [4.06, 4.92, 4.54, 4.4, 4.88, 5.57, 5.97, 6.48, 7.51, 6.74, 7.8, 7.46, 7.07, 7.45, 6.11, 5.69, 5.25, 4.37, 5.07, 4.79], "deposit_cost": [1.76, 1.12, 1.11, 1.01, 0.91, 1.1, 1.23, 1.57, 1.82, 2.57, 2.92, 3.07, 3.15, 2.94, 3.41, 3.57, 3.48, 3.96, 3.49, 3.56], "asset_yield": [5.3, 5.7, 5.25, 5.04, 5.47, 6.29, 6.78, 7.57, 8.96, 8.77, 10.21, 9.9, 9.64, 10.17, 9.07, 8.77, 8.17, 7.65, 8.38, 7.96], "brokered_share": [20.55, 18.44, 16.05, 16.34, 15.85, 18.74, 19.11, 19.81, 22.56, 20.72, 22.13, 21.14, 24.73, 23.93, 23.73, 23.35, 21.71, 23.19, 20.97, 21.99], "noninterest_share": [26.28, 32.5, 37.39, 33.6, 35.88, 33.88, 36.14, 33.74, 27.63, 26.3, 22.91, 27.33, 19.38, 21.98, 21.02, 23.36, 21.85, 20.74, 17.69, 19.46], "net_income_m": [-0.112, 0.343, 1.268, 0.211, 0.319, 0.473, 0.381, 0.711, 0.711, -0.006, 0.996, 0.406, -0.235, 0.622, -0.148, -12.618, -0.615, -0.776, -9.415, -6.493], "provision_m": [0.0, 0.0, 0.0, -0.2, -0.2, -0.2, -0.2, -0.2, 0.185, 0.7, -0.275, 0.55, 0.85, 0.049, 0.261, 12.66, 0.079, 0.0, 8.238, 6.025], "leverage_ratio": [9.36, 9.43, 9.11, 9.25, 9.52, 9.69, 10.22, 10.66, 11.0, 10.41, 10.8, 11.13, 10.71, 10.38, 9.94, 4.6, 4.64, 4.56, 4.43, 1.83], "total_rbc_ratio": [14.53, 14.37, 14.96, 15.07, 14.94, 14.8, 15.22, 15.29, 14.74, 14.07, 15.06, 14.48, 14.0, 13.31, 13.37, 7.26, 7.55, 7.27, 8.32, 4.32], "equity_m": [19.56, 20.922, 21.812, 21.843, 18.222, 15.621, 12.619, 13.566, 15.112, 14.401, 12.837, 16.191, 15.245, 15.795, 17.712, 3.109, 3.636, 3.671, 4.221, -1.774], "assets_m": [229.418, 244.504, 267.575, 262.043, 243.224, 240.311, 233.289, 230.713, 252.757, 254.064, 232.953, 251.219, 247.259, 255.945, 258.831, 247.142, 258.944, 246.479, 261.185, 235.465], "loans_m": [129.174, 134.544, 140.248, 141.116, 141.203, 149.024, 146.286, 152.015, 163.635, 170.599, 160.327, 167.284, 176.766, 178.023, 178.84, 178.506, 165.145, 175.423, 145.553, 136.634], "deposits_m": [206.925, 215.645, 241.4, 237.203, 224.502, 218.682, 214.451, 206.852, 203.453, 222.011, 207.259, 216.332, 206.796, 213.729, 215.447, 218.025, 235.311, 223.086, 212.152, 202.073]}, "charts": {"texas": {"aria": "Line chart: Metropolitan Capital Bank & Trust Texas ratio went from 31.0% in Q1 2021 to 152.5% in Q4 2025.", "readout": "Tap or hover a chart for any quarter. 20 quarters of call reports, Q1 2021 to Q4 2025."}, "credit": {"aria": "Line chart: nonaccrual loans went from $2.8M to $3.8M; reserves from $4.0M to $5.2M.", "readout": "Reserves covered 134.9% of nonaccrual loans in Q4 2025."}, "margin": {"aria": "Line chart: deposit cost went from 1.8% to 3.6%; net interest margin from 4.1% to 4.8%.", "readout": "Earning assets yielded 8.0% in Q4 2025."}, "funding": {"aria": "Line chart: non-interest-bearing deposits went from 26.3% to 19.5% of deposits; brokered deposits from 20.6% to 22.0%.", "readout": "Brokered deposits peaked at 24.7% of deposits in Q1 2024."}, "income": {"aria": "Bar chart of quarterly net income; the largest loss was \u2212$12.6M in Q4 2024.", "readout": "Cumulative net income, Q1 2021 to Q4 2025: \u2212$24.0M."}, "capital": {"aria": "Line chart: Tier 1 leverage ratio went from 9.4% to 1.8%, peaking at 11.1% in Q4 2023.", "readout": "Equity went from $19.6M to \u2212$1.8M."}}, "annotations": [{"chart": "income", "quarter": "Q4 2024", "text": "\u2212$12.6 million", "dx": -16, "dy": 8, "anchor": "end"}]}</script>
+<script src="../../assets/d3.min.js"></script>
+<script>
+(function(){
+  // ---------- theme: dark unless the reader chose light ----------
+  var KEY = 'usbf-theme', root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle'), label = document.getElementById('theme-label');
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch(e) {}
+  function apply(d){ root.setAttribute('data-theme', d ? 'dark' : 'light'); toggle.checked = d; toggle.setAttribute('aria-checked', String(d)); label.textContent = d ? 'Dark mode' : 'Light mode'; }
+  apply(saved !== 'light');
+  toggle.addEventListener('change', function(){ apply(toggle.checked); try { localStorage.setItem(KEY, toggle.checked ? 'dark' : 'light'); } catch(e) {} });
+
+  var R = JSON.parse(document.getElementById('report-data').textContent);
+  var Q = R.quarters;
+  // Year ticks: the first quarter of each year shown (Q1), labelled with the year.
+  var YEARS = []; Q.forEach(function(q, i){ if (q.slice(0,2) === 'Q1') YEARS.push([i, q.slice(3)]); });
+
+  var fmtPct = function(d){ return function(v){ return v == null ? 'n/a' : v.toFixed(d) + '%'; }; };
+  var pct0 = fmtPct(0), pct1 = fmtPct(1), pct2 = fmtPct(2);
+  function usd(v){ if (v == null) return 'n/a'; var a = Math.abs(v), s = v < 0 ? '−$' : '$';
+    return a >= 1000 ? s + (a/1000).toFixed(2) + 'B' : a >= 100 ? s + a.toFixed(0) + 'M' : s + a.toFixed(1) + 'M'; }
+  function usd0(v){ var a = Math.abs(v), s = v < 0 ? '−$' : '$'; return a >= 1000 ? s + (a/1000).toFixed(1) + 'B' : s + a.toFixed(0) + 'M'; }
+  var FMT = { pct0: pct0, pct1: pct1, pct2: pct2, usd: usd, usd0: usd0 };
+  function narrow(){ return window.innerWidth < 520; }
+
+  function mount(id, draw){
+    var host = document.getElementById(id); if (!host) return;
+    var lastW = 0;
+    function redraw(){ var w = host.clientWidth; if (w) { lastW = w; host.innerHTML = ''; draw(host, w); } }
+    new ResizeObserver(function(){ if (Math.abs(host.clientWidth - lastW) > 1) redraw(); }).observe(host);
+    // Label widths are measured, so draw again once the web fonts arrive.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  }
+  function frame(host, W, H, aria){
+    return d3.select(host).append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('role', 'img').attr('aria-label', aria);
+  }
+  function measure(svg, strings, weight){
+    var t = svg.append('text').attr('font-weight', weight || 400), w = 0;
+    strings.forEach(function(s){ t.text(s); w = Math.max(w, t.node().getComputedTextLength()); });
+    t.remove(); return Math.ceil(w);
+  }
+  // Year labels thin out instead of overlapping.
+  function xAxis(svg, x, H, m){
+    var g = svg.append('g'), lastRight = -Infinity;
+    YEARS.forEach(function(y){
+      var t = g.append('text').attr('x', x(y[0])).attr('y', H - 6).attr('text-anchor','middle').text(y[1]);
+      var bb = t.node().getBBox();
+      if (bb.x < lastRight + 12 || bb.x < 0 || bb.x + bb.width > +svg.attr('width')) { t.remove(); return; }
+      lastRight = bb.x + bb.width;
+      g.append('line').attr('class','grid').attr('x1', x(y[0])).attr('x2', x(y[0])).attr('y1', H - m.b).attr('y2', H - m.b + 6);
+    });
+  }
+  // Notes never overlap other text: try four placements, else drop the note.
+  function hit(a, b){ return a.x < b.x + b.width + 4 && b.x < a.x + a.width + 4 && a.y < b.y + b.height + 2 && b.y < a.y + a.height + 2; }
+  function place(svg, draw){
+    var W = +svg.attr('width'), H = +svg.attr('height');
+    var others = svg.selectAll('text').nodes().map(function(el){ return el.getBBox(); });
+    return function(tries){
+      for (var k = 0; k < tries.length; k++){
+        var g = svg.append('g'); var t = draw(g, tries[k]); var bb = t.node().getBBox();
+        if (bb.x >= 0 && bb.x + bb.width <= W && bb.y >= 0 && bb.y + bb.height <= H && !others.some(function(o){ return hit(bb, o); })) return true;
+        g.remove();
+      }
+      return false;
+    };
+  }
+  function addNote(svg, px, py, n){
+    var flip = { start: 'end', end: 'start' }, dx = n.dx || 0, dy = n.dy || 0, an = n.anchor || 'start';
+    place(svg, function(g, c){
+      var tx = px + c.dx, ty = py + c.dy;
+      g.append('line').attr('class','note-line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty + (c.dy < 0 ? 6 : -14));
+      var t = g.append('text').attr('class','note').attr('x', tx).attr('y', ty).attr('text-anchor', c.anchor);
+      n.text.split('\n').forEach(function(line, j){ t.append('tspan').attr('x', tx).attr('dy', j ? '1.25em' : 0).text(line); });
+      return t;
+    })([{dx: dx, dy: dy, anchor: an}, {dx: dx, dy: -dy, anchor: an}, {dx: -dx, dy: dy, anchor: flip[an]}, {dx: -dx, dy: -dy, anchor: flip[an]}]);
+  }
+  function thresholdLabel(svg, x0, y, label, shortLabel){
+    [label, shortLabel].filter(Boolean).some(function(txt){
+      return place(svg, function(g, c){ return g.append('text').attr('class', 'th-label').attr('x', x0 + 4).attr('y', y + c.dy).text(txt); })([{dy: -8}, {dy: 18}]);
+    });
+  }
+
+  // ---------- line chart ----------
+  function lineChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = cfg.height || 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var all = [].concat.apply([], cfg.series.map(function(s){ return s.values.filter(function(v){ return v != null; }); }));
+      var lo = Math.min(0, d3.min(all)), hi = Math.max(d3.max(all), cfg.minTop || 0) * 1.08;
+      var y = d3.scaleLinear().domain([lo, hi]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(cfg.tickFmt)) + 12;
+      m.r = 18 + Math.max(
+        measure(svg, cfg.series.map(function(s){ return cfg.fmt(last(s.values)); }), 600),
+        measure(svg, cfg.series.map(function(s){ return s.label; })));
+      var x = d3.scaleLinear().domain([0, Q.length - 1]).range([m.l, W - m.r]);
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(cfg.tickFmt(t));
+      });
+      xAxis(svg, x, H, m);
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        svg.append('line').attr('class','threshold').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(th.y)).attr('y2', y(th.y));
+      });
+      var ends = [];
+      cfg.series.forEach(function(s){
+        var line = d3.line().defined(function(d){ return d != null; }).x(function(d,i){ return x(i); }).y(function(d){ return y(d); }).curve(d3.curveMonotoneX);
+        svg.append('path').attr('d', line(s.values)).attr('fill','none').style('stroke', s.color)
+          .attr('stroke-width', s.w || 2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+        var li = lastIndex(s.values); if (li < 0) return;
+        svg.append('circle').attr('cx', x(li)).attr('cy', y(s.values[li])).attr('r', 4).style('fill', s.color);
+        ends.push({ s: s, y: y(s.values[li]), x: x(li) });
+      });
+      // End labels: spread apart vertically so two lines ending close never collide.
+      ends.sort(function(a, b){ return a.y - b.y; });
+      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i-1].y < 36) ends[i].y = ends[i-1].y + 36;
+      // Keep the lowest two-line label clear of the year labels under the axis.
+      var over = ends.length ? ends[ends.length - 1].y - (H - m.b - 12) : 0;
+      if (over > 0) ends.forEach(function(e){ e.y -= over; });
+      ends.forEach(function(e){
+        var t = svg.append('text').attr('x', e.x + 10).attr('y', Math.max(m.t, e.y));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '-0.15em').style('fill', e.s.color).attr('font-weight', 600).text(cfg.fmt(last(e.s.values)));
+        t.append('tspan').attr('x', e.x + 10).attr('dy', '1.25em').text(e.s.label);
+      });
+      (cfg.thresholds || []).forEach(function(th){
+        if (th.y < y.domain()[0] || th.y > y.domain()[1]) return;
+        thresholdLabel(svg, m.l, y(th.y), narrow() ? (th.short || th.label) : th.label, th.short);
+      });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        var s = cfg.series.filter(function(s){ return s.key === n.series; })[0] || cfg.series[0];
+        if (s.values[i] == null) return;
+        addNote(svg, x(i), y(s.values[i]), n);
+      });
+      var focus = svg.append('g').style('display','none');
+      focus.append('line').attr('class','rule').attr('y1', m.t).attr('y2', H - m.b);
+      var dots = cfg.series.map(function(s){ return focus.append('circle').attr('r', 5).style('fill', s.color).style('stroke','var(--color-surface)').attr('stroke-width', 2); });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.round(x.invert(d3.pointer(ev)[0]))));
+        focus.style('display', null); focus.select('line').attr('x1', x(i)).attr('x2', x(i));
+        cfg.series.forEach(function(s, k){ dots[k].style('display', s.values[i] == null ? 'none' : null).attr('cx', x(i)).attr('cy', s.values[i] == null ? 0 : y(s.values[i])); });
+        readout.textContent = Q[i] + ': ' + cfg.series.map(function(s){ return s.label + ' ' + cfg.fmt(s.values[i]); }).join(', ');
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', H - m.t - m.b)
+        .attr('fill','transparent').on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ focus.style('display','none'); readout.textContent = cfg.readout || ''; });
+    });
+  }
+  function last(a){ var i = lastIndex(a); return i < 0 ? null : a[i]; }
+  function lastIndex(a){ for (var i = a.length - 1; i >= 0; i--) if (a[i] != null) return i; return -1; }
+
+  // ---------- bar chart (net income) ----------
+  function barChart(id, cfg){
+    var readout = document.getElementById(id + '-readout'); if (!readout) return;
+    readout.textContent = cfg.readout || '';
+    mount(id, function(host, W){
+      var H = 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, cfg.aria);
+      var lo = Math.min(0, d3.min(cfg.values)), hi = Math.max(0, d3.max(cfg.values));
+      var y = d3.scaleLinear().domain([lo * 1.08, hi * 1.08 || 1]).nice(4).range([H - m.b, m.t]);
+      var ticks = y.ticks(4);
+      m.l = measure(svg, ticks.map(usd0)) + 12;
+      var x = d3.scaleBand().domain(d3.range(Q.length)).range([m.l, W - m.r]).padding(0.25);
+      var xc = function(i){ return x(i) + x.bandwidth() / 2; };
+      ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(usd0(t));
+      });
+      xAxis(svg, xc, H, m);
+      var bars = svg.append('g').selectAll('rect').data(cfg.values).enter().append('rect')
+        .attr('x', function(d,i){ return x(i); }).attr('width', x.bandwidth())
+        .attr('y', function(d){ return y(Math.max(0, d)); })
+        .attr('height', function(d){ return Math.max(1, Math.abs(y(d) - y(0))); })
+        .style('fill', function(d){ return d < 0 ? 'var(--color-accent)' : 'var(--color-secondary)'; });
+      (cfg.notes || []).forEach(function(n){
+        if (n.wide_only && narrow()) return;
+        var i = Q.indexOf(n.quarter); if (i < 0) return;
+        addNote(svg, xc(i), y(cfg.values[i]), n);
+      });
+      function show(ev){
+        var i = Math.max(0, Math.min(Q.length - 1, Math.floor((d3.pointer(ev)[0] - m.l) / x.step())));
+        bars.style('opacity', function(d, k){ return k === i ? 1 : 0.45; });
+        readout.textContent = Q[i] + ': net income ' + usd(cfg.values[i]);
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill','transparent')
+        .on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ bars.style('opacity', 1); readout.textContent = cfg.readout || ''; });
+    });
+  }
+
+  // ---------- wire the fixed chart set to the data ----------
+  var S = R.series, C = R.charts;
+  var ACC = 'var(--color-accent)', SEC = 'var(--color-secondary)', TXT = 'var(--color-text)';
+  function notes(id){ return (R.annotations || []).filter(function(a){ return a.chart === id; }); }
+
+  lineChart('c-texas', { aria: C.texas.aria, readout: C.texas.readout, tickFmt: pct0, fmt: pct1, height: 300, minTop: 110,
+    series: [{ key: 'texas_ratio', label: 'Texas ratio', values: S.texas_ratio, color: ACC, w: 2.5 }],
+    thresholds: [{ y: 100, label: '100%: insolvency warning', short: '100% warning' }], notes: notes('texas') });
+  lineChart('c-credit', { aria: C.credit.aria, readout: C.credit.readout, tickFmt: usd0, fmt: usd,
+    series: [{ key: 'nonaccrual_m', label: 'Nonaccrual', values: S.nonaccrual_m, color: ACC, w: 2.5 },
+             { key: 'allowance_m', label: 'Reserves', values: S.allowance_m, color: SEC }], notes: notes('credit') });
+  lineChart('c-margin', { aria: C.margin.aria, readout: C.margin.readout, tickFmt: pct0, fmt: pct2,
+    series: [{ key: 'deposit_cost', label: 'Deposit cost', values: S.deposit_cost, color: ACC, w: 2.5 },
+             { key: 'nim', label: 'Net int. margin', values: S.nim, color: SEC }], notes: notes('margin') });
+  lineChart('c-funding', { aria: C.funding.aria, readout: C.funding.readout, tickFmt: pct0, fmt: pct1,
+    series: [{ key: 'noninterest_share', label: 'Non-interest', values: S.noninterest_share, color: SEC },
+             { key: 'brokered_share', label: 'Brokered', values: S.brokered_share, color: ACC, w: 2.5 }], notes: notes('funding') });
+  barChart('c-income', { aria: C.income.aria, readout: C.income.readout, values: S.net_income_m, notes: notes('income') });
+  var capSeries = [{ key: 'leverage_ratio', label: 'Tier 1 leverage', values: S.leverage_ratio, color: TXT }];
+  var capThresh = [{ y: 5, label: '5% well capitalized, leverage', short: '5% leverage line' }];
+  // Banks in the community bank leverage ratio framework are well capitalized above 9% leverage.
+  if (S.cblr && S.cblr.some(Boolean)) capThresh.push({ y: 9, label: '9% community bank leverage minimum', short: '9% CBLR line' });
+  if (S.total_rbc_ratio.some(function(v){ return v != null; })) {
+    capSeries.unshift({ key: 'total_rbc_ratio', label: 'Total risk-based', values: S.total_rbc_ratio, color: SEC, w: 2.5 });
+    capThresh.unshift({ y: 10, label: '10% well capitalized, total', short: '10% total line' });
+  }
+  lineChart('c-capital', { aria: C.capital.aria, readout: C.capital.readout, tickFmt: pct0, fmt: pct1,
+    series: capSeries, thresholds: capThresh, notes: notes('capital') });
+})();
+</script>
+</body>
+</html>

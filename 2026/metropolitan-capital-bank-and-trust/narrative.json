@@ -1,0 +1,59 @@
+{
+  "headline": "Metropolitan Capital Bank & Trust lost {net_income_2024_m:usdabs} in 2024 and {net_income_2025_m:usdabs} in 2025 on bad business loans, and its equity was below zero at its last report",
+  "title": "How Metropolitan Capital Bank & Trust failed",
+  "dek": "Illinois regulators closed the Chicago bank on {closed:date}, citing an unsafe and unsound condition and impaired capital. It lost {net_income_2024_m:usdabs} in 2024 and {net_income_2025_m:usdabs} in 2025 as commercial loans went bad, and its last call report showed equity of {equity_last_m:usd}. First Independence Bank took the deposits; the FDIC estimates the cost to the insurance fund at {est_cost_m:usd}.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Metropolitan's crossed 100% in {texas_cross_100}, peaked at {texas_peak:pct1} in {texas_peak_quarter}, and was {texas_last:pct1} at its last report, for {last_quarter}."
+    },
+    "credit": {
+      "h2": "Problem business loans jumped in 2024",
+      "p": "This was a business lender: commercial and industrial loans were {ci_share_last:pct1} of the book. Nonaccrual loans jumped to {nonaccrual_peak_m:usd} in {nonaccrual_peak_quarter} and stayed high for a year. The bank charged off {net_chargeoffs_2024_m:usd} in 2024 and {net_chargeoffs_2025_m:usd} in 2025, so by the end the problem loans left on the books, {nonaccrual_last_m:usd}, were much smaller than the losses already taken."
+    },
+    "margin": {
+      "h2": "The margin wasn't the problem",
+      "p": "Deposit costs rose from {deposit_cost_first:pct2} to {deposit_cost_last:pct2}, but the bank's loans yielded enough that earning assets returned {asset_yield_last:pct2} at the end. Net interest margin was {nim_last:pct2} in {last_quarter}, higher than when the period began."
+    },
+    "funding": {
+      "h2": "Brokered deposits were a fifth of funding",
+      "p": "Brokered deposits peaked at {brokered_peak:pct1} of deposits in {brokered_peak_quarter} and were {brokered_last:pct1} at the end, while non-interest-bearing accounts fell from {noninterest_first:pct1} to {noninterest_last:pct1}. A bank that drops below well capitalized needs an FDIC waiver to keep taking brokered deposits, so this funding became harder to hold as capital fell."
+    },
+    "income": {
+      "h2": "Two years of losses wiped out its capital",
+      "p": "Metropolitan earned {net_income_2023_m:usd} in 2023. Then provisions for loan losses of {provision_2024_m:usd} in 2024 and {provision_2025_m:usd} in 2025 drove losses of {net_income_2024_m:usdabs} and {net_income_2025_m:usdabs}. The worst quarter, {worst_quarter}, lost {worst_net_income_m:usdabs}."
+    },
+    "capital": {
+      "h2": "Equity fell below zero",
+      "p": "Regulators call a bank well capitalized when its leverage ratio is at least 5% and its total risk-based capital ratio at least 10%. Metropolitan's leverage ratio fell below 5% in {leverage_below_quarter} and never recovered. Equity went from {equity_first_m:usd} to {equity_last_m:usd} at the last report, and total risk-based capital to {trbc_last:pct2}."
+    },
+    "resolution": {
+      "h2": "The FDIC expects to lose {cost_pct_assets:pct1} of the bank's assets",
+      "p": "First Independence Bank of Detroit assumed substantially all deposits and agreed to buy about {assets_purchased_m:usd} of assets, most of the bank. The FDIC estimates the cost to the Deposit Insurance Fund at {est_cost_m:usd}."
+    }
+  },
+  "annotations": [
+    {
+      "chart": "income",
+      "quarter": "Q4 2024",
+      "text": "{worst_net_income_m:usd}",
+      "dx": -16,
+      "dy": 8,
+      "anchor": "end"
+    }
+  ],
+  "timeline_h2": "What regulators found",
+  "timeline": [
+    {
+      "date": "2026-01-30",
+      "text": "The Illinois Department of Financial and Professional Regulation closes the bank, citing unsafe and unsound conditions and an impaired capital position, and names the FDIC receiver.",
+      "url": "https://idfpr.illinois.gov/news/2026/state-of-illinois-announces-steps-to-protect-consumers-deposits-state-chartered-bank.html"
+    },
+    {
+      "date": "2026-06-01",
+      "text": "The FDIC's inspector general publishes a failed bank review: after a period of supervisory actions, continued asset quality problems eroded the bank's capital.",
+      "url": "https://fdicoig.gov/news/summary-announcements/failed-bank-review-metropolitan-capital-bank-trust-chicago-il"
+    }
+  ],
+  "notes": [],
+  "external": {}
+}

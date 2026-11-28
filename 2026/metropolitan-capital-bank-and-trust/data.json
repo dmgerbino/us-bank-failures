@@ -1,0 +1,3873 @@
+{
+ "generated": "2026-11-28T07:13:47+00:00",
+ "status": "verified-source",
+ "basis": "FDIC BankFind call report data (FFIEC 031/041/051 as filed), $ thousands raw; income items filed year to date and converted to quarterly; averages use adjacent quarter ends.",
+ "bank": {
+  "name": "Metropolitan Capital Bank & Trust",
+  "cert": 57488,
+  "rssd": "3153233",
+  "city": "Chicago",
+  "state": "IL",
+  "charter_class": "NM",
+  "federal_regulator": "FDIC",
+  "holding_company": "METROPOLITAN CAPITAL BCORP INC",
+  "established": "01/25/2005",
+  "specialty": "Commercial Lending Specialization"
+ },
+ "failure": {
+  "closed": "2026-01-30",
+  "acquirer": "First Independence Bank",
+  "regulator": "Illinois Department of Financial and Professional Regulation",
+  "fund": "10550",
+  "assets_m": 261.2,
+  "deposits_m": 212.2,
+  "assets_as_of": "last call report before failure",
+  "assets_purchased_m": 251.0,
+  "est_cost_m": 19.6,
+  "est_cost_initial_m": 19.7,
+  "cost_source": "FDIC BankFind failures data (latest estimate)",
+  "resolution": "PA",
+  "failure_page": "https://www.fdic.gov/bank-failures/failed-bank-list/metropolitan-capital-bank-trust",
+  "press_release": "https://www.fdic.gov/news/press-releases/2026/first-independence-bank-detroit-michigan-assumes-all-deposits-metropolitan"
+ },
+ "prior_raw": {
+  "ITAX": 7,
+  "NIMY": 4.141606200722056,
+  "LNATRES": 4021,
+  "ELNATR": -1400,
+  "EQUPTOT": 2327,
+  "INTINC": 11327,
+  "NTLNLS": -1069,
+  "INTAN": 0,
+  "LNRE": 31965,
+  "NCLNLSR": 2.4149921189991526,
+  "LNLSNET": 122232,
+  "IDT1CER": 14.116219759576815,
+  "ROA": 0.018141313576233428,
+  "DEPDOM": 202542,
+  "NTRTMLG": 59939,
+  "ROE": 0.19,
+  "EDEP": 2761,
+  "LNLSGR": 126253,
+  "NETINC": 40,
+  "EQ": 21577,
+  "DEPUNINS": 35208,
+  "RBCT1J": 21642,
+  "DEPNIDOM": 64081,
+  "FREPO": 0,
+  "LNREMULT": 104,
+  "CHBAL": 42823,
+  "LNRERES": 11819,
+  "LNRECONS": 7753,
+  "EINTEXP": 2893,
+  "ORE": 4883,
+  "COREDEP": 150681,
+  "DEPIDOM": 138461,
+  "REPDTE": "20201231",
+  "RWAJT": 153313,
+  "RBC1AAJ": 9.48507465957251,
+  "LNCI": 93730,
+  "CBLRIND": 0,
+  "EQCCOMPI": -33,
+  "SC": 50371,
+  "NCLNLS": 3049,
+  "PTAXNETINC": 47,
+  "ERNAST": 214048,
+  "ASSET": 227391,
+  "NONIX": 10626,
+  "NALNLS": 3049,
+  "DEP": 202542,
+  "NTRSMMDA": 22668,
+  "LNCON": 558,
+  "NIM": 8434,
+  "RBCRWAJ": 15.38290947277791,
+  "EQSUR": 19240,
+  "P9ASSET": 0,
+  "P3ASSET": 0,
+  "ESAL": 5121,
+  "LNRENRES": 12289,
+  "NONII": 839,
+  "BRO": 42514,
+  "EQTOT": 21577,
+  "ID": "57488_20201231"
+ },
+ "quarters": [
+  {
+   "quarter": "Q1 2021",
+   "repdte": "20210331",
+   "raw": {
+    "ITAX": -51,
+    "NIMY": 4.057081764514479,
+    "LNATRES": 4026,
+    "ELNATR": 0,
+    "EQUPTOT": 310,
+    "INTINC": 2850,
+    "NTLNLS": -4,
+    "INTAN": 0,
+    "LNRE": 33427,
+    "NCLNLSR": 2.14284608357719,
+    "LNLSNET": 125148,
+    "IDT1CER": 13.260737008727572,
+    "ROA": -0.19614324586424525,
+    "DEPDOM": 206925,
+    "NTRTMLG": 59572,
+    "ROE": -2.18,
+    "EDEP": 641,
+    "LNLSGR": 129174,
+    "NETINC": -112,
+    "EQ": 19560,
+    "DEPUNINS": 36619,
+    "RBCT1J": 21530,
+    "DEPNIDOM": 54370,
+    "FREPO": 0,
+    "LNREMULT": 96,
+    "CHBAL": 28669,
+    "LNRERES": 10769,
+    "LNRECONS": 8712,
+    "EINTEXP": 668,
+    "ORE": 4553,
+    "COREDEP": 155055,
+    "DEPIDOM": 152555,
+    "REPDTE": "20210331",
+    "RWAJT": 162359,
+    "RBC1AAJ": 9.358468914495846,
+    "LNCI": 95133,
+    "CBLRIND": 0,
+    "EQCCOMPI": -1905,
+    "SC": 62830,
+    "NCLNLS": 2768,
+    "PTAXNETINC": -163,
+    "ERNAST": 216212,
+    "ASSET": 229418,
+    "NONIX": 2435,
+    "NALNLS": 2768,
+    "DEP": 206925,
+    "NTRSMMDA": 23325,
+    "LNCON": 614,
+    "NIM": 2182,
+    "RBCRWAJ": 14.52583472428384,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 1563,
+    "ESAL": 1173,
+    "LNRENRES": 13850,
+    "NONII": 90,
+    "BRO": 42515,
+    "EQTOT": 19560,
+    "ID": "57488_20210331"
+   },
+   "quarterly": {
+    "INTINC": 2850.0,
+    "EINTEXP": 668.0,
+    "EDEP": 641.0,
+    "NIM": 2182.0,
+    "ELNATR": 0.0,
+    "NONII": 90.0,
+    "NONIX": 2435.0,
+    "ESAL": 1173.0,
+    "PTAXNETINC": -163.0,
+    "ITAX": -51.0,
+    "NETINC": -112.0,
+    "NTLNLS": -4.0
+   },
+   "metrics": {
+    "texas_ratio": 31.04,
+    "nonaccrual_m": 2.768,
+    "allowance_m": 4.026,
+    "reserve_coverage": 145.45,
+    "npl_ratio": 2.14,
+    "nim": 4.06,
+    "deposit_cost": 1.76,
+    "asset_yield": 5.3,
+    "brokered_share": 20.55,
+    "noninterest_share": 26.28,
+    "uninsured_share": 17.7,
+    "net_income_m": -0.112,
+    "provision_m": 0.0,
+    "net_chargeoffs_m": -0.004,
+    "leverage_ratio": 9.36,
+    "total_rbc_ratio": 14.53,
+    "equity_m": 19.56,
+    "retained_m": 0.31,
+    "assets_m": 229.418,
+    "loans_m": 129.174,
+    "deposits_m": 206.925,
+    "brokered_m": 42.515,
+    "cre_share": 17.54
+   },
+   "cblr": false,
+   "prev_repdte": "20201231"
+  },
+  {
+   "quarter": "Q2 2021",
+   "repdte": "20210630",
+   "raw": {
+    "ITAX": 97,
+    "NIMY": 4.472172294987708,
+    "LNATRES": 4029,
+    "ELNATR": 0,
+    "EQUPTOT": 1672,
+    "INTINC": 6047,
+    "NTLNLS": -8,
+    "INTAN": 0,
+    "LNRE": 35128,
+    "NCLNLSR": 2.0209002259483886,
+    "LNLSNET": 130515,
+    "IDT1CER": 13.103175601603075,
+    "ROA": 0.19762930389141511,
+    "DEPDOM": 215645,
+    "NTRTMLG": 54342,
+    "ROE": 2.23,
+    "EDEP": 1057,
+    "LNLSGR": 134544,
+    "NETINC": 231,
+    "EQ": 20922,
+    "DEPUNINS": 49111,
+    "RBCT1J": 21873,
+    "DEPNIDOM": 70088,
+    "FREPO": 0,
+    "LNREMULT": 90,
+    "CHBAL": 39365,
+    "LNRERES": 7127,
+    "LNRECONS": 10794,
+    "EINTEXP": 1108,
+    "ORE": 3282,
+    "COREDEP": 166529,
+    "DEPIDOM": 145557,
+    "REPDTE": "20210630",
+    "RWAJT": 166929,
+    "RBC1AAJ": 9.429886960345586,
+    "LNCI": 98808,
+    "CBLRIND": 0,
+    "EQCCOMPI": -886,
+    "SC": 63690,
+    "NCLNLS": 2719,
+    "PTAXNETINC": 331,
+    "ERNAST": 232371,
+    "ASSET": 244504,
+    "NONIX": 4974,
+    "NALNLS": 2719,
+    "DEP": 215645,
+    "NTRSMMDA": 23203,
+    "LNCON": 608,
+    "NIM": 4939,
+    "RBCRWAJ": 14.367785106242772,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 4,
+    "ESAL": 2291,
+    "LNRENRES": 17117,
+    "NONII": 366,
+    "BRO": 39756,
+    "EQTOT": 20922,
+    "ID": "57488_20210630"
+   },
+   "quarterly": {
+    "INTINC": 3197.0,
+    "EINTEXP": 440.0,
+    "EDEP": 416.0,
+    "NIM": 2757.0,
+    "ELNATR": 0.0,
+    "NONII": 276.0,
+    "NONIX": 2539.0,
+    "ESAL": 1118.0,
+    "PTAXNETINC": 494.0,
+    "ITAX": 148.0,
+    "NETINC": 343.0,
+    "NTLNLS": -4.0
+   },
+   "metrics": {
+    "texas_ratio": 24.05,
+    "nonaccrual_m": 2.719,
+    "allowance_m": 4.029,
+    "reserve_coverage": 148.18,
+    "npl_ratio": 2.02,
+    "nim": 4.92,
+    "deposit_cost": 1.12,
+    "asset_yield": 5.7,
+    "brokered_share": 18.44,
+    "noninterest_share": 32.5,
+    "uninsured_share": 22.77,
+    "net_income_m": 0.343,
+    "provision_m": 0.0,
+    "net_chargeoffs_m": -0.004,
+    "leverage_ratio": 9.43,
+    "total_rbc_ratio": 14.37,
+    "equity_m": 20.922,
+    "retained_m": 1.672,
+    "assets_m": 244.504,
+    "loans_m": 134.544,
+    "deposits_m": 215.645,
+    "brokered_m": 39.756,
+    "cre_share": 20.81
+   },
+   "cblr": false,
+   "prev_repdte": "20210331"
+  },
+  {
+   "quarter": "Q3 2021",
+   "repdte": "20210930",
+   "raw": {
+    "ITAX": 640,
+    "NIMY": 4.473955146436247,
+    "LNATRES": 4033,
+    "ELNATR": 0,
+    "EQUPTOT": 2562,
+    "INTINC": 9271,
+    "NTLNLS": -11,
+    "INTAN": 0,
+    "LNRE": 38847,
+    "NCLNLSR": 2.089869374251326,
+    "LNLSNET": 136215,
+    "IDT1CER": 13.694787672205653,
+    "ROA": 0.8251177432272873,
+    "DEPDOM": 241400,
+    "NTRTMLG": 53394,
+    "ROE": 9.53,
+    "EDEP": 1467,
+    "LNLSGR": 140248,
+    "NETINC": 1499,
+    "EQ": 21812,
+    "DEPUNINS": 68661,
+    "RBCT1J": 23142,
+    "DEPNIDOM": 90260,
+    "FREPO": 0,
+    "LNREMULT": 2088,
+    "CHBAL": 57777,
+    "LNRERES": 8315,
+    "LNRECONS": 11000,
+    "EINTEXP": 1543,
+    "ORE": 1191,
+    "COREDEP": 194281,
+    "DEPIDOM": 151140,
+    "REPDTE": "20210930",
+    "RWAJT": 168984,
+    "RBC1AAJ": 9.110880143619786,
+    "LNCI": 100789,
+    "CBLRIND": 0,
+    "EQCCOMPI": -1264,
+    "SC": 65226,
+    "NCLNLS": 2931,
+    "PTAXNETINC": 2142,
+    "ERNAST": 258589,
+    "ASSET": 267575,
+    "NONIX": 7708,
+    "NALNLS": 2931,
+    "DEP": 241400,
+    "NTRSMMDA": 24442,
+    "LNCON": 611,
+    "NIM": 7728,
+    "RBCRWAJ": 14.95881266865502,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 3,
+    "ESAL": 3673,
+    "LNRENRES": 17444,
+    "NONII": 2122,
+    "BRO": 38755,
+    "EQTOT": 21812,
+    "ID": "57488_20210930"
+   },
+   "quarterly": {
+    "INTINC": 3224.0,
+    "EINTEXP": 435.0,
+    "EDEP": 410.0,
+    "NIM": 2789.0,
+    "ELNATR": 0.0,
+    "NONII": 1756.0,
+    "NONIX": 2734.0,
+    "ESAL": 1382.0,
+    "PTAXNETINC": 1811.0,
+    "ITAX": 543.0,
+    "NETINC": 1268.0,
+    "NTLNLS": -3.0
+   },
+   "metrics": {
+    "texas_ratio": 15.95,
+    "nonaccrual_m": 2.931,
+    "allowance_m": 4.033,
+    "reserve_coverage": 137.6,
+    "npl_ratio": 2.09,
+    "nim": 4.54,
+    "deposit_cost": 1.11,
+    "asset_yield": 5.25,
+    "brokered_share": 16.05,
+    "noninterest_share": 37.39,
+    "uninsured_share": 28.44,
+    "net_income_m": 1.268,
+    "provision_m": 0.0,
+    "net_chargeoffs_m": -0.003,
+    "leverage_ratio": 9.11,
+    "total_rbc_ratio": 14.96,
+    "equity_m": 21.812,
+    "retained_m": 2.562,
+    "assets_m": 267.575,
+    "loans_m": 140.248,
+    "deposits_m": 241.4,
+    "brokered_m": 38.755,
+    "cre_share": 21.77
+   },
+   "cblr": false,
+   "prev_repdte": "20210630"
+  },
+  {
+   "quarter": "Q4 2021",
+   "repdte": "20211231",
+   "raw": {
+    "ITAX": 735,
+    "NIMY": 4.48807663101404,
+    "LNATRES": 3838,
+    "ELNATR": -200,
+    "EQUPTOT": 2593,
+    "INTINC": 12499,
+    "NTLNLS": -17,
+    "INTAN": 0,
+    "LNRE": 35507,
+    "NCLNLSR": 2.733921029507639,
+    "LNLSNET": 137278,
+    "IDT1CER": 13.808028666205452,
+    "ROA": 0.6945962040114352,
+    "DEPDOM": 237203,
+    "NTRTMLG": 51574,
+    "ROE": 8.09,
+    "EDEP": 1855,
+    "LNLSGR": 141116,
+    "NETINC": 1710,
+    "EQ": 21843,
+    "DEPUNINS": 59989,
+    "RBCT1J": 23352,
+    "DEPNIDOM": 79697,
+    "FREPO": 0,
+    "LNREMULT": 2082,
+    "CHBAL": 50544,
+    "LNRERES": 9300,
+    "LNRECONS": 7478,
+    "EINTEXP": 1955,
+    "ORE": 1191,
+    "COREDEP": 191327,
+    "DEPIDOM": 157506,
+    "REPDTE": "20211231",
+    "RWAJT": 169119,
+    "RBC1AAJ": 9.245607227980711,
+    "LNCI": 105033,
+    "CBLRIND": 0,
+    "EQCCOMPI": -1444,
+    "SC": 66074,
+    "NCLNLS": 3858,
+    "PTAXNETINC": 2448,
+    "ERNAST": 253448,
+    "ASSET": 262043,
+    "NONIX": 10490,
+    "NALNLS": 3858,
+    "DEP": 237203,
+    "NTRSMMDA": 26164,
+    "LNCON": 576,
+    "NIM": 10544,
+    "RBCRWAJ": 15.07163594865154,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 0,
+    "ESAL": 5060,
+    "LNRENRES": 16647,
+    "NONII": 2194,
+    "BRO": 38755,
+    "EQTOT": 21843,
+    "ID": "57488_20211231"
+   },
+   "quarterly": {
+    "INTINC": 3228.0,
+    "EINTEXP": 412.0,
+    "EDEP": 388.0,
+    "NIM": 2816.0,
+    "ELNATR": -200.0,
+    "NONII": 72.0,
+    "NONIX": 2782.0,
+    "ESAL": 1387.0,
+    "PTAXNETINC": 306.0,
+    "ITAX": 95.0,
+    "NETINC": 211.0,
+    "NTLNLS": -6.0
+   },
+   "metrics": {
+    "texas_ratio": 19.66,
+    "nonaccrual_m": 3.858,
+    "allowance_m": 3.838,
+    "reserve_coverage": 99.48,
+    "npl_ratio": 2.73,
+    "nim": 4.4,
+    "deposit_cost": 1.01,
+    "asset_yield": 5.04,
+    "brokered_share": 16.34,
+    "noninterest_share": 33.6,
+    "uninsured_share": 25.29,
+    "net_income_m": 0.211,
+    "provision_m": -0.2,
+    "net_chargeoffs_m": -0.006,
+    "leverage_ratio": 9.25,
+    "total_rbc_ratio": 15.07,
+    "equity_m": 21.843,
+    "retained_m": 2.593,
+    "assets_m": 262.043,
+    "loans_m": 141.116,
+    "deposits_m": 237.203,
+    "brokered_m": 38.755,
+    "cre_share": 18.57
+   },
+   "cblr": false,
+   "prev_repdte": "20210930"
+  },
+  {
+   "quarter": "Q1 2022",
+   "repdte": "20220331",
+   "raw": {
+    "ITAX": 137,
+    "NIMY": 4.878028683138253,
+    "LNATRES": 3640,
+    "ELNATR": -200,
+    "EQUPTOT": -1028,
+    "INTINC": 3320,
+    "NTLNLS": -3,
+    "INTAN": 0,
+    "LNRE": 32056,
+    "NCLNLSR": 2.226581588209882,
+    "LNLSNET": 137563,
+    "IDT1CER": 13.676808763881345,
+    "ROA": 0.5050794926246915,
+    "DEPDOM": 224502,
+    "NTRTMLG": 49214,
+    "ROE": 6.37,
+    "EDEP": 344,
+    "LNLSGR": 141203,
+    "NETINC": 319,
+    "EQ": 18222,
+    "DEPUNINS": 62880,
+    "RBCT1J": 23671,
+    "DEPNIDOM": 80561,
+    "FREPO": 0,
+    "LNREMULT": 2079,
+    "CHBAL": 30533,
+    "LNRERES": 8685,
+    "LNRECONS": 5448,
+    "EINTEXP": 360,
+    "ORE": 1191,
+    "COREDEP": 182042,
+    "DEPIDOM": 143940,
+    "REPDTE": "20220331",
+    "RWAJT": 173074,
+    "RBC1AAJ": 9.51973038624262,
+    "LNCI": 108598,
+    "CBLRIND": 0,
+    "EQCCOMPI": -3940,
+    "SC": 65429,
+    "NCLNLS": 3144,
+    "PTAXNETINC": 456,
+    "ERNAST": 231994,
+    "ASSET": 243224,
+    "NONIX": 2769,
+    "NALNLS": 3144,
+    "DEP": 224502,
+    "NTRSMMDA": 28378,
+    "LNCON": 548,
+    "NIM": 2960,
+    "RBCRWAJ": 14.937541167361937,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 4615,
+    "ESAL": 1366,
+    "LNRENRES": 15844,
+    "NONII": 65,
+    "BRO": 35584,
+    "EQTOT": 18222,
+    "ID": "57488_20220331"
+   },
+   "quarterly": {
+    "INTINC": 3320.0,
+    "EINTEXP": 360.0,
+    "EDEP": 344.0,
+    "NIM": 2960.0,
+    "ELNATR": -200.0,
+    "NONII": 65.0,
+    "NONIX": 2769.0,
+    "ESAL": 1366.0,
+    "PTAXNETINC": 456.0,
+    "ITAX": 137.0,
+    "NETINC": 319.0,
+    "NTLNLS": -3.0
+   },
+   "metrics": {
+    "texas_ratio": 19.83,
+    "nonaccrual_m": 3.144,
+    "allowance_m": 3.64,
+    "reserve_coverage": 115.78,
+    "npl_ratio": 2.23,
+    "nim": 4.88,
+    "deposit_cost": 0.91,
+    "asset_yield": 5.47,
+    "brokered_share": 15.85,
+    "noninterest_share": 35.88,
+    "uninsured_share": 28.01,
+    "net_income_m": 0.319,
+    "provision_m": -0.2,
+    "net_chargeoffs_m": -0.003,
+    "leverage_ratio": 9.52,
+    "total_rbc_ratio": 14.94,
+    "equity_m": 18.222,
+    "retained_m": -1.028,
+    "assets_m": 243.224,
+    "loans_m": 141.203,
+    "deposits_m": 224.502,
+    "brokered_m": 35.584,
+    "cre_share": 16.55
+   },
+   "cblr": false,
+   "prev_repdte": "20211231"
+  },
+  {
+   "quarter": "Q2 2022",
+   "repdte": "20220630",
+   "raw": {
+    "ITAX": 339,
+    "NIMY": 5.181086308087949,
+    "LNATRES": 3461,
+    "ELNATR": -400,
+    "EQUPTOT": -3629,
+    "INTINC": 6950,
+    "NTLNLS": -23,
+    "INTAN": 0,
+    "LNRE": 31847,
+    "NCLNLSR": 2.248631092978312,
+    "LNLSNET": 145563,
+    "IDT1CER": 13.542361948565498,
+    "ROA": 0.6373578619540812,
+    "DEPDOM": 218682,
+    "NTRTMLG": 51469,
+    "ROE": 8.53,
+    "EDEP": 742,
+    "LNLSGR": 149024,
+    "NETINC": 792,
+    "EQ": 15621,
+    "DEPUNINS": 58199,
+    "RBCT1J": 24144,
+    "DEPNIDOM": 74091,
+    "FREPO": 0,
+    "LNREMULT": 2575,
+    "CHBAL": 24661,
+    "LNRERES": 9618,
+    "LNRECONS": 3864,
+    "EINTEXP": 775,
+    "ORE": 435,
+    "COREDEP": 166790,
+    "DEPIDOM": 144591,
+    "REPDTE": "20220630",
+    "RWAJT": 178285,
+    "RBC1AAJ": 9.69124801310149,
+    "LNCI": 116624,
+    "CBLRIND": 0,
+    "EQCCOMPI": -7014,
+    "SC": 60196,
+    "NCLNLS": 3351,
+    "PTAXNETINC": 1131,
+    "ERNAST": 229659,
+    "ASSET": 240311,
+    "NONIX": 5807,
+    "NALNLS": 3350,
+    "DEP": 218682,
+    "NTRSMMDA": 27996,
+    "LNCON": 553,
+    "NIM": 6175,
+    "RBCRWAJ": 14.801020837423225,
+    "EQSUR": 19240,
+    "P9ASSET": 1,
+    "P3ASSET": 0,
+    "ESAL": 3125,
+    "LNRENRES": 15790,
+    "NONII": 363,
+    "BRO": 40978,
+    "EQTOT": 15621,
+    "ID": "57488_20220630"
+   },
+   "quarterly": {
+    "INTINC": 3630.0,
+    "EINTEXP": 415.0,
+    "EDEP": 398.0,
+    "NIM": 3215.0,
+    "ELNATR": -200.0,
+    "NONII": 298.0,
+    "NONIX": 3038.0,
+    "ESAL": 1759.0,
+    "PTAXNETINC": 675.0,
+    "ITAX": 202.0,
+    "NETINC": 473.0,
+    "NTLNLS": -20.0
+   },
+   "metrics": {
+    "texas_ratio": 19.84,
+    "nonaccrual_m": 3.35,
+    "allowance_m": 3.461,
+    "reserve_coverage": 103.31,
+    "npl_ratio": 2.25,
+    "nim": 5.57,
+    "deposit_cost": 1.1,
+    "asset_yield": 6.29,
+    "brokered_share": 18.74,
+    "noninterest_share": 33.88,
+    "uninsured_share": 26.61,
+    "net_income_m": 0.473,
+    "provision_m": -0.2,
+    "net_chargeoffs_m": -0.02,
+    "leverage_ratio": 9.69,
+    "total_rbc_ratio": 14.8,
+    "equity_m": 15.621,
+    "retained_m": -3.629,
+    "assets_m": 240.311,
+    "loans_m": 149.024,
+    "deposits_m": 218.682,
+    "brokered_m": 40.978,
+    "cre_share": 14.92
+   },
+   "cblr": false,
+   "prev_repdte": "20220331"
+  },
+  {
+   "quarter": "Q3 2022",
+   "repdte": "20220930",
+   "raw": {
+    "ITAX": 502,
+    "NIMY": 5.433003332031258,
+    "LNATRES": 3254,
+    "ELNATR": -600,
+    "EQUPTOT": -6631,
+    "INTINC": 10778,
+    "NTLNLS": -16,
+    "INTAN": 0,
+    "LNRE": 30942,
+    "NCLNLSR": 1.929781387145728,
+    "LNLSNET": 143032,
+    "IDT1CER": 13.957816377171216,
+    "ROA": 0.6390902543450744,
+    "DEPDOM": 214451,
+    "NTRTMLG": 52988,
+    "ROE": 9.16,
+    "EDEP": 1174,
+    "LNLSGR": 146286,
+    "NETINC": 1173,
+    "EQ": 12619,
+    "DEPUNINS": 57844,
+    "RBCT1J": 24525,
+    "DEPNIDOM": 77511,
+    "FREPO": 0,
+    "LNREMULT": 2074,
+    "CHBAL": 24651,
+    "LNRERES": 13797,
+    "LNRECONS": 5339,
+    "EINTEXP": 1233,
+    "ORE": 287,
+    "COREDEP": 161289,
+    "DEPIDOM": 136940,
+    "REPDTE": "20220930",
+    "RWAJT": 175708,
+    "RBC1AAJ": 10.216876905900584,
+    "LNCI": 114755,
+    "CBLRIND": 0,
+    "EQCCOMPI": -10397,
+    "SC": 54712,
+    "NCLNLS": 2823,
+    "PTAXNETINC": 1675,
+    "ERNAST": 221865,
+    "ASSET": 233289,
+    "NONIX": 8950,
+    "NALNLS": 2823,
+    "DEP": 214451,
+    "NTRSMMDA": 24684,
+    "LNCON": 589,
+    "NIM": 9545,
+    "RBCRWAJ": 15.215015821704192,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 15,
+    "ESAL": 4776,
+    "LNRENRES": 9732,
+    "NONII": 480,
+    "BRO": 40978,
+    "EQTOT": 12619,
+    "ID": "57488_20220930"
+   },
+   "quarterly": {
+    "INTINC": 3828.0,
+    "EINTEXP": 458.0,
+    "EDEP": 432.0,
+    "NIM": 3370.0,
+    "ELNATR": -200.0,
+    "NONII": 117.0,
+    "NONIX": 3143.0,
+    "ESAL": 1651.0,
+    "PTAXNETINC": 544.0,
+    "ITAX": 163.0,
+    "NETINC": 381.0,
+    "NTLNLS": 7.0
+   },
+   "metrics": {
+    "texas_ratio": 19.59,
+    "nonaccrual_m": 2.823,
+    "allowance_m": 3.254,
+    "reserve_coverage": 115.27,
+    "npl_ratio": 1.93,
+    "nim": 5.97,
+    "deposit_cost": 1.23,
+    "asset_yield": 6.78,
+    "brokered_share": 19.11,
+    "noninterest_share": 36.14,
+    "uninsured_share": 26.97,
+    "net_income_m": 0.381,
+    "provision_m": -0.2,
+    "net_chargeoffs_m": 0.007,
+    "leverage_ratio": 10.22,
+    "total_rbc_ratio": 15.22,
+    "equity_m": 12.619,
+    "retained_m": -6.631,
+    "assets_m": 233.289,
+    "loans_m": 146.286,
+    "deposits_m": 214.451,
+    "brokered_m": 40.978,
+    "cre_share": 11.72
+   },
+   "cblr": false,
+   "prev_repdte": "20220630"
+  },
+  {
+   "quarter": "Q4 2022",
+   "repdte": "20221231",
+   "raw": {
+    "ITAX": 807,
+    "NIMY": 5.672945054450934,
+    "LNATRES": 3063,
+    "ELNATR": -800,
+    "EQUPTOT": -5684,
+    "INTINC": 14955,
+    "NTLNLS": -26,
+    "INTAN": 0,
+    "LNRE": 26172,
+    "NCLNLSR": 2.3517416044469295,
+    "LNLSNET": 148952,
+    "IDT1CER": 14.034736473296963,
+    "ROA": 0.7787827179682204,
+    "DEPDOM": 206852,
+    "NTRTMLG": 50185,
+    "ROE": 11.51,
+    "EDEP": 1713,
+    "LNLSGR": 152015,
+    "NETINC": 1884,
+    "EQ": 13566,
+    "DEPUNINS": 51656,
+    "RBCT1J": 25236,
+    "DEPNIDOM": 69798,
+    "FREPO": 0,
+    "LNREMULT": 2071,
+    "CHBAL": 16745,
+    "LNRERES": 15328,
+    "LNRECONS": 2479,
+    "EINTEXP": 1834,
+    "ORE": 0,
+    "COREDEP": 154221,
+    "DEPIDOM": 137053,
+    "REPDTE": "20221231",
+    "RWAJT": 179811,
+    "RBC1AAJ": 10.664074880094656,
+    "LNCI": 124738,
+    "CBLRIND": 0,
+    "EQCCOMPI": -10161,
+    "SC": 54481,
+    "NCLNLS": 3575,
+    "PTAXNETINC": 2691,
+    "ERNAST": 219488,
+    "ASSET": 230713,
+    "NONIX": 11854,
+    "NALNLS": 3575,
+    "DEP": 206852,
+    "NTRSMMDA": 21993,
+    "LNCON": 1105,
+    "NIM": 13121,
+    "RBCRWAJ": 15.290499468886775,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 2,
+    "ESAL": 6307,
+    "LNRENRES": 6294,
+    "NONII": 624,
+    "BRO": 40978,
+    "EQTOT": 13566,
+    "ID": "57488_20221231"
+   },
+   "quarterly": {
+    "INTINC": 4177.0,
+    "EINTEXP": 601.0,
+    "EDEP": 539.0,
+    "NIM": 3576.0,
+    "ELNATR": -200.0,
+    "NONII": 144.0,
+    "NONIX": 2904.0,
+    "ESAL": 1531.0,
+    "PTAXNETINC": 1016.0,
+    "ITAX": 305.0,
+    "NETINC": 711.0,
+    "NTLNLS": -10.0
+   },
+   "metrics": {
+    "texas_ratio": 21.5,
+    "nonaccrual_m": 3.575,
+    "allowance_m": 3.063,
+    "reserve_coverage": 85.68,
+    "npl_ratio": 2.35,
+    "nim": 6.48,
+    "deposit_cost": 1.57,
+    "asset_yield": 7.57,
+    "brokered_share": 19.81,
+    "noninterest_share": 33.74,
+    "uninsured_share": 24.97,
+    "net_income_m": 0.711,
+    "provision_m": -0.2,
+    "net_chargeoffs_m": -0.01,
+    "leverage_ratio": 10.66,
+    "total_rbc_ratio": 15.29,
+    "equity_m": 13.566,
+    "retained_m": -5.684,
+    "assets_m": 230.713,
+    "loans_m": 152.015,
+    "deposits_m": 206.852,
+    "brokered_m": 40.978,
+    "cre_share": 7.13
+   },
+   "cblr": false,
+   "prev_repdte": "20220930"
+  },
+  {
+   "quarter": "Q1 2023",
+   "repdte": "20230331",
+   "raw": {
+    "ITAX": 305,
+    "NIMY": 7.510267944455309,
+    "LNATRES": 3250,
+    "ELNATR": 185,
+    "EQUPTOT": -4138,
+    "INTINC": 5152,
+    "NTLNLS": -1,
+    "INTAN": 0,
+    "LNRE": 25236,
+    "NCLNLSR": 2.667522229351911,
+    "LNLSNET": 160385,
+    "IDT1CER": 13.4826323036554,
+    "ROA": 1.176494922125468,
+    "DEPDOM": 203453,
+    "NTRTMLG": 62693,
+    "ROE": 19.83,
+    "EDEP": 647,
+    "LNLSGR": 163635,
+    "NETINC": 711,
+    "EQ": 15112,
+    "DEPUNINS": 37019,
+    "RBCT1J": 25948,
+    "DEPNIDOM": 56223,
+    "FREPO": 0,
+    "LNREMULT": 2063,
+    "CHBAL": 26050,
+    "LNRERES": 10962,
+    "LNRECONS": 2479,
+    "EINTEXP": 832,
+    "ORE": 0,
+    "COREDEP": 141377,
+    "DEPIDOM": 147230,
+    "REPDTE": "20230331",
+    "RWAJT": 192455,
+    "RBC1AAJ": 10.99705874873916,
+    "LNCI": 137273,
+    "CBLRIND": 0,
+    "EQCCOMPI": 835,
+    "SC": 55202,
+    "NCLNLS": 4365,
+    "PTAXNETINC": 1016,
+    "ERNAST": 240682,
+    "ASSET": 252757,
+    "NONIX": 3191,
+    "NALNLS": 4365,
+    "DEP": 203453,
+    "NTRSMMDA": 20288,
+    "LNCON": 1126,
+    "NIM": 4320,
+    "RBCRWAJ": 14.73799069912447,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 260,
+    "ESAL": 1765,
+    "LNRENRES": 9732,
+    "NONII": 72,
+    "BRO": 45900,
+    "EQTOT": 15112,
+    "ID": "57488_20230331"
+   },
+   "quarterly": {
+    "INTINC": 5152.0,
+    "EINTEXP": 832.0,
+    "EDEP": 647.0,
+    "NIM": 4320.0,
+    "ELNATR": 185.0,
+    "NONII": 72.0,
+    "NONIX": 3191.0,
+    "ESAL": 1765.0,
+    "PTAXNETINC": 1016.0,
+    "ITAX": 305.0,
+    "NETINC": 711.0,
+    "NTLNLS": -1.0
+   },
+   "metrics": {
+    "texas_ratio": 23.77,
+    "nonaccrual_m": 4.365,
+    "allowance_m": 3.25,
+    "reserve_coverage": 74.46,
+    "npl_ratio": 2.67,
+    "nim": 7.51,
+    "deposit_cost": 1.82,
+    "asset_yield": 8.96,
+    "brokered_share": 22.56,
+    "noninterest_share": 27.63,
+    "uninsured_share": 18.2,
+    "net_income_m": 0.711,
+    "provision_m": 0.185,
+    "net_chargeoffs_m": -0.001,
+    "leverage_ratio": 11.0,
+    "total_rbc_ratio": 14.74,
+    "equity_m": 15.112,
+    "retained_m": -4.138,
+    "assets_m": 252.757,
+    "loans_m": 163.635,
+    "deposits_m": 203.453,
+    "brokered_m": 45.9,
+    "cre_share": 8.72
+   },
+   "cblr": false,
+   "prev_repdte": "20221231"
+  },
+  {
+   "quarter": "Q2 2023",
+   "repdte": "20230630",
+   "raw": {
+    "ITAX": 307,
+    "NIMY": 7.165814712871625,
+    "LNATRES": 3279,
+    "ELNATR": 885,
+    "EQUPTOT": -4849,
+    "INTINC": 10443,
+    "NTLNLS": 670,
+    "INTAN": 0,
+    "LNRE": 24303,
+    "NCLNLSR": 2.5580454750614012,
+    "LNLSNET": 167320,
+    "IDT1CER": 12.811025899294926,
+    "ROA": 0.5735328811959856,
+    "DEPDOM": 222011,
+    "NTRTMLG": 64132,
+    "ROE": 9.82,
+    "EDEP": 1647,
+    "LNLSGR": 170599,
+    "NETINC": 705,
+    "EQ": 14401,
+    "DEPUNINS": 44523,
+    "RBCT1J": 25692,
+    "DEPNIDOM": 58392,
+    "FREPO": 0,
+    "LNREMULT": 2415,
+    "CHBAL": 21338,
+    "LNRERES": 8326,
+    "LNRECONS": 2479,
+    "EINTEXP": 2060,
+    "ORE": 0,
+    "COREDEP": 150801,
+    "DEPIDOM": 163619,
+    "REPDTE": "20230630",
+    "RWAJT": 200546,
+    "RBC1AAJ": 10.410850105964398,
+    "LNCI": 145267,
+    "CBLRIND": 0,
+    "EQCCOMPI": 380,
+    "SC": 53997,
+    "NCLNLS": 4364,
+    "PTAXNETINC": 1012,
+    "ERNAST": 241746,
+    "ASSET": 254064,
+    "NONIX": 6681,
+    "NALNLS": 4364,
+    "DEP": 222011,
+    "NTRSMMDA": 18130,
+    "LNCON": 1029,
+    "NIM": 8383,
+    "RBCRWAJ": 14.065600909517018,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 0,
+    "ESAL": 3727,
+    "LNRENRES": 11083,
+    "NONII": 195,
+    "BRO": 45999,
+    "EQTOT": 14401,
+    "ID": "57488_20230630"
+   },
+   "quarterly": {
+    "INTINC": 5291.0,
+    "EINTEXP": 1228.0,
+    "EDEP": 1000.0,
+    "NIM": 4063.0,
+    "ELNATR": 700.0,
+    "NONII": 123.0,
+    "NONIX": 3490.0,
+    "ESAL": 1962.0,
+    "PTAXNETINC": -4.0,
+    "ITAX": 2.0,
+    "NETINC": -6.0,
+    "NTLNLS": 671.0
+   },
+   "metrics": {
+    "texas_ratio": 24.68,
+    "nonaccrual_m": 4.364,
+    "allowance_m": 3.279,
+    "reserve_coverage": 75.14,
+    "npl_ratio": 2.56,
+    "nim": 6.74,
+    "deposit_cost": 2.57,
+    "asset_yield": 8.77,
+    "brokered_share": 20.72,
+    "noninterest_share": 26.3,
+    "uninsured_share": 20.05,
+    "net_income_m": -0.006,
+    "provision_m": 0.7,
+    "net_chargeoffs_m": 0.671,
+    "leverage_ratio": 10.41,
+    "total_rbc_ratio": 14.07,
+    "equity_m": 14.401,
+    "retained_m": -4.849,
+    "assets_m": 254.064,
+    "loans_m": 170.599,
+    "deposits_m": 222.011,
+    "brokered_m": 45.999,
+    "cre_share": 9.37
+   },
+   "cblr": false,
+   "prev_repdte": "20230331"
+  },
+  {
+   "quarter": "Q3 2023",
+   "repdte": "20230930",
+   "raw": {
+    "ITAX": 713,
+    "NIMY": 7.45186199626718,
+    "LNATRES": 2882,
+    "ELNATR": 610,
+    "EQUPTOT": -6413,
+    "INTINC": 16336,
+    "NTLNLS": 669,
+    "INTAN": 0,
+    "LNRE": 16974,
+    "NCLNLSR": 2.2872005339088237,
+    "LNLSNET": 157445,
+    "IDT1CER": 13.807391286150756,
+    "ROA": 0.9347650406445424,
+    "DEPDOM": 207259,
+    "NTRTMLG": 63668,
+    "ROE": 16.22,
+    "EDEP": 2826,
+    "LNLSGR": 160327,
+    "NETINC": 1701,
+    "EQ": 12837,
+    "DEPUNINS": 37142,
+    "RBCT1J": 26392,
+    "DEPNIDOM": 47477,
+    "FREPO": 0,
+    "LNREMULT": 2107,
+    "CHBAL": 13256,
+    "LNRERES": 3761,
+    "LNRECONS": 2989,
+    "EINTEXP": 3452,
+    "ORE": 0,
+    "COREDEP": 136157,
+    "DEPIDOM": 159782,
+    "REPDTE": "20230930",
+    "RWAJT": 191144,
+    "RBC1AAJ": 10.801430804868666,
+    "LNCI": 142373,
+    "CBLRIND": 0,
+    "EQCCOMPI": -1885,
+    "SC": 50304,
+    "NCLNLS": 3667,
+    "PTAXNETINC": 2414,
+    "ERNAST": 220175,
+    "ASSET": 232953,
+    "NONIX": 10114,
+    "NALNLS": 3667,
+    "DEP": 207259,
+    "NTRSMMDA": 22818,
+    "LNCON": 979,
+    "NIM": 12884,
+    "RBCRWAJ": 15.061419662662704,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 0,
+    "ESAL": 5714,
+    "LNRENRES": 8117,
+    "NONII": 254,
+    "BRO": 45873,
+    "EQTOT": 12837,
+    "ID": "57488_20230930"
+   },
+   "quarterly": {
+    "INTINC": 5893.0,
+    "EINTEXP": 1392.0,
+    "EDEP": 1179.0,
+    "NIM": 4501.0,
+    "ELNATR": -275.0,
+    "NONII": 59.0,
+    "NONIX": 3433.0,
+    "ESAL": 1987.0,
+    "PTAXNETINC": 1402.0,
+    "ITAX": 406.0,
+    "NETINC": 996.0,
+    "NTLNLS": -1.0
+   },
+   "metrics": {
+    "texas_ratio": 23.33,
+    "nonaccrual_m": 3.667,
+    "allowance_m": 2.882,
+    "reserve_coverage": 78.59,
+    "npl_ratio": 2.29,
+    "nim": 7.8,
+    "deposit_cost": 2.92,
+    "asset_yield": 10.21,
+    "brokered_share": 22.13,
+    "noninterest_share": 22.91,
+    "uninsured_share": 17.92,
+    "net_income_m": 0.996,
+    "provision_m": -0.275,
+    "net_chargeoffs_m": -0.001,
+    "leverage_ratio": 10.8,
+    "total_rbc_ratio": 15.06,
+    "equity_m": 12.837,
+    "retained_m": -6.413,
+    "assets_m": 232.953,
+    "loans_m": 160.327,
+    "deposits_m": 207.259,
+    "brokered_m": 45.873,
+    "cre_share": 8.24
+   },
+   "cblr": false,
+   "prev_repdte": "20230630"
+  },
+  {
+   "quarter": "Q4 2023",
+   "repdte": "20231231",
+   "raw": {
+    "ITAX": 879,
+    "NIMY": 7.397564058866419,
+    "LNATRES": 2159,
+    "ELNATR": 1160,
+    "EQUPTOT": -3059,
+    "INTINC": 21990,
+    "NTLNLS": 1915,
+    "INTAN": 0,
+    "LNRE": 16774,
+    "NCLNLSR": 0.1912914564453265,
+    "LNLSNET": 165125,
+    "IDT1CER": 13.330116502342982,
+    "ROA": 0.8623187575406848,
+    "DEPDOM": 216332,
+    "NTRTMLG": 62845,
+    "ROE": 14.61,
+    "EDEP": 4043,
+    "LNLSGR": 167284,
+    "NETINC": 2107,
+    "EQ": 16191,
+    "DEPUNINS": 49154,
+    "RBCT1J": 26797,
+    "DEPNIDOM": 59128,
+    "FREPO": 0,
+    "LNREMULT": 2106,
+    "CHBAL": 18697,
+    "LNRERES": 3955,
+    "LNRECONS": 2531,
+    "EINTEXP": 4844,
+    "ORE": 1368,
+    "COREDEP": 145336,
+    "DEPIDOM": 157204,
+    "REPDTE": "20231231",
+    "RWAJT": 201026,
+    "RBC1AAJ": 11.126751206225034,
+    "LNCI": 149401,
+    "CBLRIND": 0,
+    "EQCCOMPI": 1063,
+    "SC": 53978,
+    "NCLNLS": 320,
+    "PTAXNETINC": 2986,
+    "ERNAST": 236804,
+    "ASSET": 251219,
+    "NONIX": 13327,
+    "NALNLS": 320,
+    "DEP": 216332,
+    "NTRSMMDA": 24609,
+    "LNCON": 1109,
+    "NIM": 17146,
+    "RBCRWAJ": 14.478724145135455,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 4000,
+    "ESAL": 7521,
+    "LNRENRES": 8182,
+    "NONII": 327,
+    "BRO": 45741,
+    "EQTOT": 16191,
+    "ID": "57488_20231231"
+   },
+   "quarterly": {
+    "INTINC": 5654.0,
+    "EINTEXP": 1392.0,
+    "EDEP": 1217.0,
+    "NIM": 4262.0,
+    "ELNATR": 550.0,
+    "NONII": 73.0,
+    "NONIX": 3213.0,
+    "ESAL": 1807.0,
+    "PTAXNETINC": 572.0,
+    "ITAX": 166.0,
+    "NETINC": 406.0,
+    "NTLNLS": 1246.0
+   },
+   "metrics": {
+    "texas_ratio": 9.2,
+    "nonaccrual_m": 0.32,
+    "allowance_m": 2.159,
+    "reserve_coverage": 674.69,
+    "npl_ratio": 0.19,
+    "nim": 7.46,
+    "deposit_cost": 3.07,
+    "asset_yield": 9.9,
+    "brokered_share": 21.14,
+    "noninterest_share": 27.33,
+    "uninsured_share": 22.72,
+    "net_income_m": 0.406,
+    "provision_m": 0.55,
+    "net_chargeoffs_m": 1.246,
+    "leverage_ratio": 11.13,
+    "total_rbc_ratio": 14.48,
+    "equity_m": 16.191,
+    "retained_m": -3.059,
+    "assets_m": 251.219,
+    "loans_m": 167.284,
+    "deposits_m": 216.332,
+    "brokered_m": 45.741,
+    "cre_share": 7.66
+   },
+   "cblr": false,
+   "prev_repdte": "20230930"
+  },
+  {
+   "quarter": "Q1 2024",
+   "repdte": "20240331",
+   "raw": {
+    "ITAX": -95,
+    "NIMY": 7.07290788617279,
+    "LNATRES": 2962,
+    "ELNATR": 850,
+    "EQUPTOT": -4005,
+    "INTINC": 5648,
+    "NTLNLS": -3,
+    "INTAN": 0,
+    "LNRE": 20058,
+    "NCLNLSR": 0.18103028863016643,
+    "LNLSNET": 173804,
+    "IDT1CER": 12.741697965683803,
+    "ROA": -0.37714803862958846,
+    "DEPDOM": 206796,
+    "NTRTMLG": 73672,
+    "ROE": -5.98,
+    "EDEP": 1277,
+    "LNLSGR": 176766,
+    "NETINC": -235,
+    "EQ": 15245,
+    "DEPUNINS": 28282,
+    "RBCT1J": 26563,
+    "DEPNIDOM": 40068,
+    "FREPO": 0,
+    "LNREMULT": 2105,
+    "CHBAL": 6621,
+    "LNRERES": 7966,
+    "LNRECONS": 1722,
+    "EINTEXP": 1505,
+    "ORE": 1368,
+    "COREDEP": 137921,
+    "DEPIDOM": 166728,
+    "REPDTE": "20240331",
+    "RWAJT": 208473,
+    "RBC1AAJ": 10.709116637975173,
+    "LNCI": 155756,
+    "CBLRIND": 0,
+    "EQCCOMPI": -711,
+    "SC": 52558,
+    "NCLNLS": 320,
+    "PTAXNETINC": -330,
+    "ERNAST": 231801,
+    "ASSET": 247259,
+    "NONIX": 3679,
+    "NALNLS": 320,
+    "DEP": 206796,
+    "NTRSMMDA": 25131,
+    "LNCON": 951,
+    "NIM": 4143,
+    "RBCRWAJ": 13.995097686510963,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 0,
+    "ESAL": 2087,
+    "LNRENRES": 8265,
+    "NONII": 56,
+    "BRO": 51137,
+    "EQTOT": 15245,
+    "ID": "57488_20240331"
+   },
+   "quarterly": {
+    "INTINC": 5648.0,
+    "EINTEXP": 1505.0,
+    "EDEP": 1277.0,
+    "NIM": 4143.0,
+    "ELNATR": 850.0,
+    "NONII": 56.0,
+    "NONIX": 3679.0,
+    "ESAL": 2087.0,
+    "PTAXNETINC": -330.0,
+    "ITAX": -95.0,
+    "NETINC": -235.0,
+    "NTLNLS": -3.0
+   },
+   "metrics": {
+    "texas_ratio": 9.27,
+    "nonaccrual_m": 0.32,
+    "allowance_m": 2.962,
+    "reserve_coverage": 925.62,
+    "npl_ratio": 0.18,
+    "nim": 7.07,
+    "deposit_cost": 3.15,
+    "asset_yield": 9.64,
+    "brokered_share": 24.73,
+    "noninterest_share": 19.38,
+    "uninsured_share": 13.68,
+    "net_income_m": -0.235,
+    "provision_m": 0.85,
+    "net_chargeoffs_m": -0.003,
+    "leverage_ratio": 10.71,
+    "total_rbc_ratio": 14.0,
+    "equity_m": 15.245,
+    "retained_m": -4.005,
+    "assets_m": 247.259,
+    "loans_m": 176.766,
+    "deposits_m": 206.796,
+    "brokered_m": 51.137,
+    "cre_share": 6.84
+   },
+   "cblr": false,
+   "prev_repdte": "20231231"
+  },
+  {
+   "quarter": "Q2 2024",
+   "repdte": "20240630",
+   "raw": {
+    "ITAX": 159,
+    "NIMY": 7.23210797773865,
+    "LNATRES": 3014,
+    "ELNATR": 899,
+    "EQUPTOT": -3455,
+    "INTINC": 11622,
+    "NTLNLS": -6,
+    "INTAN": 0,
+    "LNRE": 22325,
+    "NCLNLSR": 10.361020766979548,
+    "LNLSNET": 175009,
+    "IDT1CER": 12.060635905080055,
+    "ROA": 0.30778488990924185,
+    "DEPDOM": 213729,
+    "NTRTMLG": 72784,
+    "ROE": 4.92,
+    "EDEP": 2501,
+    "LNLSGR": 178023,
+    "NETINC": 387,
+    "EQ": 15795,
+    "DEPUNINS": 36401,
+    "RBCT1J": 27186,
+    "DEPNIDOM": 46981,
+    "FREPO": 0,
+    "LNREMULT": 1748,
+    "CHBAL": 14548,
+    "LNRERES": 10044,
+    "LNRECONS": 1550,
+    "EINTEXP": 3106,
+    "ORE": 1368,
+    "COREDEP": 140258,
+    "DEPIDOM": 166748,
+    "REPDTE": "20240630",
+    "RWAJT": 225411,
+    "RBC1AAJ": 10.383985149365754,
+    "LNCI": 154698,
+    "CBLRIND": 0,
+    "EQCCOMPI": -783,
+    "SC": 51910,
+    "NCLNLS": 18445,
+    "PTAXNETINC": 546,
+    "ERNAST": 237911,
+    "ASSET": 255945,
+    "NONIX": 7225,
+    "NALNLS": 18445,
+    "DEP": 213729,
+    "NTRSMMDA": 24318,
+    "LNCON": 1000,
+    "NIM": 8516,
+    "RBCRWAJ": 13.312571258722954,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 4202,
+    "ESAL": 4102,
+    "LNRENRES": 8983,
+    "NONII": 154,
+    "BRO": 51135,
+    "EQTOT": 15795,
+    "ID": "57488_20240630"
+   },
+   "quarterly": {
+    "INTINC": 5974.0,
+    "EINTEXP": 1601.0,
+    "EDEP": 1224.0,
+    "NIM": 4373.0,
+    "ELNATR": 49.0,
+    "NONII": 98.0,
+    "NONIX": 3546.0,
+    "ESAL": 2015.0,
+    "PTAXNETINC": 876.0,
+    "ITAX": 254.0,
+    "NETINC": 622.0,
+    "NTLNLS": -3.0
+   },
+   "metrics": {
+    "texas_ratio": 105.34,
+    "nonaccrual_m": 18.445,
+    "allowance_m": 3.014,
+    "reserve_coverage": 16.34,
+    "npl_ratio": 10.36,
+    "nim": 7.45,
+    "deposit_cost": 2.94,
+    "asset_yield": 10.17,
+    "brokered_share": 23.93,
+    "noninterest_share": 21.98,
+    "uninsured_share": 17.03,
+    "net_income_m": 0.622,
+    "provision_m": 0.049,
+    "net_chargeoffs_m": -0.003,
+    "leverage_ratio": 10.38,
+    "total_rbc_ratio": 13.31,
+    "equity_m": 15.795,
+    "retained_m": -3.455,
+    "assets_m": 255.945,
+    "loans_m": 178.023,
+    "deposits_m": 213.729,
+    "brokered_m": 51.135,
+    "cre_share": 6.9
+   },
+   "cblr": false,
+   "prev_repdte": "20240331"
+  },
+  {
+   "quarter": "Q3 2024",
+   "repdte": "20240930",
+   "raw": {
+    "ITAX": 266,
+    "NIMY": 6.841490420706665,
+    "LNATRES": 3256,
+    "ELNATR": 1160,
+    "EQUPTOT": -1538,
+    "INTINC": 17091,
+    "NTLNLS": -6,
+    "INTAN": 0,
+    "LNRE": 25040,
+    "NCLNLSR": 10.041377767837172,
+    "LNLSNET": 175584,
+    "IDT1CER": 12.120397019662695,
+    "ROA": 0.12579617746389357,
+    "DEPDOM": 215447,
+    "NTRTMLG": 71111,
+    "ROE": 1.96,
+    "EDEP": 3937,
+    "LNLSGR": 178840,
+    "NETINC": 239,
+    "EQ": 17712,
+    "DEPUNINS": 36329,
+    "RBCT1J": 27036,
+    "DEPNIDOM": 45295,
+    "FREPO": 0,
+    "LNREMULT": 2233,
+    "CHBAL": 15634,
+    "LNRERES": 12808,
+    "LNRECONS": 1750,
+    "EINTEXP": 4890,
+    "ORE": 1368,
+    "COREDEP": 143033,
+    "DEPIDOM": 170152,
+    "REPDTE": "20240930",
+    "RWAJT": 223062,
+    "RBC1AAJ": 9.942593620941375,
+    "LNCI": 152833,
+    "CBLRIND": 0,
+    "EQCCOMPI": 1282,
+    "SC": 54239,
+    "NCLNLS": 17958,
+    "PTAXNETINC": 505,
+    "ERNAST": 244598,
+    "ASSET": 258831,
+    "NONIX": 10796,
+    "NALNLS": 17958,
+    "DEP": 215447,
+    "NTRSMMDA": 27883,
+    "LNCON": 967,
+    "NIM": 12201,
+    "RBCRWAJ": 13.374308488223004,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 4001,
+    "ESAL": 6081,
+    "LNRENRES": 8249,
+    "NONII": 260,
+    "BRO": 51135,
+    "EQTOT": 17712,
+    "ID": "57488_20240930"
+   },
+   "quarterly": {
+    "INTINC": 5469.0,
+    "EINTEXP": 1784.0,
+    "EDEP": 1436.0,
+    "NIM": 3685.0,
+    "ELNATR": 261.0,
+    "NONII": 106.0,
+    "NONIX": 3571.0,
+    "ESAL": 1979.0,
+    "PTAXNETINC": -41.0,
+    "ITAX": 107.0,
+    "NETINC": -148.0,
+    "NTLNLS": 0.0
+   },
+   "metrics": {
+    "texas_ratio": 92.17,
+    "nonaccrual_m": 17.958,
+    "allowance_m": 3.256,
+    "reserve_coverage": 18.13,
+    "npl_ratio": 10.04,
+    "nim": 6.11,
+    "deposit_cost": 3.41,
+    "asset_yield": 9.07,
+    "brokered_share": 23.73,
+    "noninterest_share": 21.02,
+    "uninsured_share": 16.86,
+    "net_income_m": -0.148,
+    "provision_m": 0.261,
+    "net_chargeoffs_m": 0.0,
+    "leverage_ratio": 9.94,
+    "total_rbc_ratio": 13.37,
+    "equity_m": 17.712,
+    "retained_m": -1.538,
+    "assets_m": 258.831,
+    "loans_m": 178.84,
+    "deposits_m": 215.447,
+    "brokered_m": 51.135,
+    "cre_share": 6.84
+   },
+   "cblr": false,
+   "prev_repdte": "20240630"
+  },
+  {
+   "quarter": "Q4 2024",
+   "repdte": "20241231",
+   "raw": {
+    "ITAX": 0,
+    "NIMY": 6.590734903740249,
+    "LNATRES": 7877,
+    "ELNATR": 13820,
+    "EQUPTOT": -16141,
+    "INTINC": 22304,
+    "NTLNLS": 8086,
+    "INTAN": 0,
+    "LNRE": 24489,
+    "NCLNLSR": 9.493238322521371,
+    "LNLSNET": 170629,
+    "IDT1CER": 5.968961962635738,
+    "ROA": -4.910758206151082,
+    "DEPDOM": 218025,
+    "NTRTMLG": 71099,
+    "ROE": -90.95,
+    "EDEP": 5441,
+    "LNLSGR": 178506,
+    "NETINC": -12379,
+    "EQ": 3109,
+    "DEPUNINS": 42722,
+    "RBCT1J": 12681,
+    "DEPNIDOM": 50926,
+    "FREPO": 0,
+    "LNREMULT": 2212,
+    "CHBAL": 11330,
+    "LNRERES": 16228,
+    "LNRECONS": 60,
+    "EINTEXP": 6722,
+    "ORE": 1368,
+    "COREDEP": 146080,
+    "DEPIDOM": 167099,
+    "REPDTE": "20241231",
+    "RWAJT": 212449,
+    "RBC1AAJ": 4.600883096716143,
+    "LNCI": 153079,
+    "CBLRIND": 0,
+    "EQCCOMPI": -703,
+    "SC": 50994,
+    "NCLNLS": 16946,
+    "PTAXNETINC": -12379,
+    "ERNAST": 231000,
+    "ASSET": 247142,
+    "NONIX": 14559,
+    "NALNLS": 16946,
+    "DEP": 218025,
+    "NTRSMMDA": 28197,
+    "LNCON": 938,
+    "NIM": 15582,
+    "RBCRWAJ": 7.2605660652674295,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 966,
+    "ESAL": 8048,
+    "LNRENRES": 5989,
+    "NONII": 418,
+    "BRO": 50917,
+    "EQTOT": 3109,
+    "ID": "57488_20241231"
+   },
+   "quarterly": {
+    "INTINC": 5213.0,
+    "EINTEXP": 1832.0,
+    "EDEP": 1504.0,
+    "NIM": 3381.0,
+    "ELNATR": 12660.0,
+    "NONII": 158.0,
+    "NONIX": 3763.0,
+    "ESAL": 1967.0,
+    "PTAXNETINC": -12884.0,
+    "ITAX": -266.0,
+    "NETINC": -12618.0,
+    "NTLNLS": 8092.0
+   },
+   "metrics": {
+    "texas_ratio": 166.7,
+    "nonaccrual_m": 16.946,
+    "allowance_m": 7.877,
+    "reserve_coverage": 46.48,
+    "npl_ratio": 9.49,
+    "nim": 5.69,
+    "deposit_cost": 3.57,
+    "asset_yield": 8.77,
+    "brokered_share": 23.35,
+    "noninterest_share": 23.36,
+    "uninsured_share": 19.6,
+    "net_income_m": -12.618,
+    "provision_m": 12.66,
+    "net_chargeoffs_m": 8.092,
+    "leverage_ratio": 4.6,
+    "total_rbc_ratio": 7.26,
+    "equity_m": 3.109,
+    "retained_m": -16.141,
+    "assets_m": 247.142,
+    "loans_m": 178.506,
+    "deposits_m": 218.025,
+    "brokered_m": 50.917,
+    "cre_share": 4.63
+   },
+   "cblr": false,
+   "prev_repdte": "20240930"
+  },
+  {
+   "quarter": "Q1 2025",
+   "repdte": "20250331",
+   "raw": {
+    "ITAX": -24,
+    "NIMY": 5.252232600078978,
+    "LNATRES": 7775,
+    "ELNATR": 79,
+    "EQUPTOT": -15614,
+    "INTINC": 4837,
+    "NTLNLS": 171,
+    "INTAN": 0,
+    "LNRE": 23458,
+    "NCLNLSR": 8.76078597596052,
+    "LNLSNET": 157370,
+    "IDT1CER": 6.25427083280607,
+    "ROA": -0.9721667858822414,
+    "DEPDOM": 235311,
+    "NTRTMLG": 76443,
+    "ROE": -72.94,
+    "EDEP": 1529,
+    "LNLSGR": 165145,
+    "NETINC": -615,
+    "EQ": 3636,
+    "DEPUNINS": 50073,
+    "RBCT1J": 12356,
+    "DEPNIDOM": 51412,
+    "FREPO": 0,
+    "LNREMULT": 1933,
+    "CHBAL": 35945,
+    "LNRERES": 12473,
+    "LNRECONS": 297,
+    "EINTEXP": 1728,
+    "ORE": 1368,
+    "COREDEP": 170495,
+    "DEPIDOM": 183899,
+    "REPDTE": "20250331",
+    "RWAJT": 197561,
+    "RBC1AAJ": 4.636884925995977,
+    "LNCI": 140696,
+    "CBLRIND": 0,
+    "EQCCOMPI": 1142,
+    "SC": 52123,
+    "NCLNLS": 14468,
+    "PTAXNETINC": -639,
+    "ERNAST": 242551,
+    "ASSET": 258944,
+    "NONIX": 3860,
+    "NALNLS": 14468,
+    "DEP": 235311,
+    "NTRSMMDA": 33582,
+    "LNCON": 991,
+    "NIM": 3109,
+    "RBCRWAJ": 7.5475422780812,
+    "EQSUR": 19240,
+    "P9ASSET": 0,
+    "P3ASSET": 3848,
+    "ESAL": 2265,
+    "LNRENRES": 8755,
+    "NONII": 191,
+    "BRO": 51089,
+    "EQTOT": 3636,
+    "ID": "57488_20250331"
+   },
+   "quarterly": {
+    "INTINC": 4837.0,
+    "EINTEXP": 1728.0,
+    "EDEP": 1529.0,
+    "NIM": 3109.0,
+    "ELNATR": 79.0,
+    "NONII": 191.0,
+    "NONIX": 3860.0,
+    "ESAL": 2265.0,
+    "PTAXNETINC": -639.0,
+    "ITAX": -24.0,
+    "NETINC": -615.0,
+    "NTLNLS": 171.0
+   },
+   "metrics": {
+    "texas_ratio": 138.78,
+    "nonaccrual_m": 14.468,
+    "allowance_m": 7.775,
+    "reserve_coverage": 53.74,
+    "npl_ratio": 8.76,
+    "nim": 5.25,
+    "deposit_cost": 3.48,
+    "asset_yield": 8.17,
+    "brokered_share": 21.71,
+    "noninterest_share": 21.85,
+    "uninsured_share": 21.28,
+    "net_income_m": -0.615,
+    "provision_m": 0.079,
+    "net_chargeoffs_m": 0.171,
+    "leverage_ratio": 4.64,
+    "total_rbc_ratio": 7.55,
+    "equity_m": 3.636,
+    "retained_m": -15.614,
+    "assets_m": 258.944,
+    "loans_m": 165.145,
+    "deposits_m": 235.311,
+    "brokered_m": 51.089,
+    "cre_share": 6.65
+   },
+   "cblr": false,
+   "prev_repdte": "20241231"
+  },
+  {
+   "quarter": "Q2 2025",
+   "repdte": "20250630",
+   "raw": {
+    "ITAX": 0,
+    "NIMY": 4.850293286740262,
+    "LNATRES": 7775,
+    "ELNATR": 79,
+    "EQUPTOT": -16079,
+    "INTINC": 9373,
+    "NTLNLS": 122,
+    "INTAN": 0,
+    "LNRE": 36574,
+    "NCLNLSR": 10.45016902002588,
+    "LNLSNET": 167648,
+    "IDT1CER": 5.985407672556873,
+    "ROA": -1.1090071953917602,
+    "DEPDOM": 223086,
+    "NTRTMLG": 71258,
+    "ROE": -80.13,
+    "EDEP": 3314,
+    "LNLSGR": 175423,
+    "NETINC": -1391,
+    "EQ": 3671,
+    "DEPUNINS": 48313,
+    "RBCT1J": 12658,
+    "DEPNIDOM": 46257,
+    "FREPO": 0,
+    "LNREMULT": 1916,
+    "CHBAL": 13732,
+    "LNRERES": 16996,
+    "LNRECONS": 3960,
+    "EINTEXP": 3673,
+    "ORE": 1368,
+    "COREDEP": 165344,
+    "DEPIDOM": 176829,
+    "REPDTE": "20250630",
+    "RWAJT": 211481,
+    "RBC1AAJ": 4.561622262504099,
+    "LNCI": 137826,
+    "CBLRIND": 0,
+    "EQCCOMPI": 1453,
+    "SC": 51983,
+    "NCLNLS": 18332,
+    "PTAXNETINC": -1391,
+    "ERNAST": 231561,
+    "ASSET": 246479,
+    "NONIX": 7471,
+    "NALNLS": 18332,
+    "DEP": 223086,
+    "NTRSMMDA": 37589,
+    "LNCON": 1023,
+    "NIM": 5700,
+    "RBCRWAJ": 7.271575224251824,
+    "EQSUR": 19740,
+    "P9ASSET": 0,
+    "P3ASSET": 949,
+    "ESAL": 3886,
+    "LNRENRES": 13702,
+    "NONII": 459,
+    "BRO": 51732,
+    "EQTOT": 3671,
+    "ID": "57488_20250630"
+   },
+   "quarterly": {
+    "INTINC": 4536.0,
+    "EINTEXP": 1945.0,
+    "EDEP": 1785.0,
+    "NIM": 2591.0,
+    "ELNATR": 0.0,
+    "NONII": 268.0,
+    "NONIX": 3611.0,
+    "ESAL": 1621.0,
+    "PTAXNETINC": -752.0,
+    "ITAX": 24.0,
+    "NETINC": -776.0,
+    "NTLNLS": -49.0
+   },
+   "metrics": {
+    "texas_ratio": 172.11,
+    "nonaccrual_m": 18.332,
+    "allowance_m": 7.775,
+    "reserve_coverage": 42.41,
+    "npl_ratio": 10.45,
+    "nim": 4.37,
+    "deposit_cost": 3.96,
+    "asset_yield": 7.65,
+    "brokered_share": 23.19,
+    "noninterest_share": 20.74,
+    "uninsured_share": 21.66,
+    "net_income_m": -0.776,
+    "provision_m": 0.0,
+    "net_chargeoffs_m": -0.049,
+    "leverage_ratio": 4.56,
+    "total_rbc_ratio": 7.27,
+    "equity_m": 3.671,
+    "retained_m": -16.079,
+    "assets_m": 246.479,
+    "loans_m": 175.423,
+    "deposits_m": 223.086,
+    "brokered_m": 51.732,
+    "cre_share": 11.16
+   },
+   "cblr": false,
+   "prev_repdte": "20250331"
+  },
+  {
+   "quarter": "Q3 2025",
+   "repdte": "20250930",
+   "raw": {
+    "ITAX": 0,
+    "NIMY": 4.8939648347814755,
+    "LNATRES": 3412,
+    "ELNATR": 8317,
+    "EQUPTOT": -24679,
+    "INTINC": 14379,
+    "NTLNLS": 12633,
+    "INTAN": 0,
+    "LNRE": 26706,
+    "NCLNLSR": 3.0758555302879365,
+    "LNLSNET": 142141,
+    "IDT1CER": 7.055245535714286,
+    "ROA": -5.684888700369913,
+    "DEPDOM": 212152,
+    "NTRTMLG": 73506,
+    "ROE": -393.73,
+    "EDEP": 4847,
+    "LNLSGR": 145553,
+    "NETINC": -10806,
+    "EQ": 4221,
+    "DEPUNINS": 46801,
+    "RBCT1J": 12643,
+    "DEPNIDOM": 37533,
+    "FREPO": 0,
+    "LNREMULT": 1721,
+    "CHBAL": 53863,
+    "LNRERES": 7956,
+    "LNRECONS": 4672,
+    "EINTEXP": 5646,
+    "ORE": 1368,
+    "COREDEP": 161890,
+    "DEPIDOM": 174619,
+    "REPDTE": "20250930",
+    "RWAJT": 179200,
+    "RBC1AAJ": 4.425317731722769,
+    "LNCI": 117800,
+    "CBLRIND": 0,
+    "EQCCOMPI": 2268,
+    "SC": 52506,
+    "NCLNLS": 4477,
+    "PTAXNETINC": -10806,
+    "ERNAST": 246567,
+    "ASSET": 261185,
+    "NONIX": 11953,
+    "NALNLS": 4477,
+    "DEP": 212152,
+    "NTRSMMDA": 42897,
+    "LNCON": 1047,
+    "NIM": 8733,
+    "RBCRWAJ": 8.319754464285714,
+    "EQSUR": 28890,
+    "P9ASSET": 0,
+    "P3ASSET": 17,
+    "ESAL": 5610,
+    "LNRENRES": 12357,
+    "NONII": 731,
+    "BRO": 44482,
+    "EQTOT": 4221,
+    "ID": "57488_20250930"
+   },
+   "quarterly": {
+    "INTINC": 5006.0,
+    "EINTEXP": 1973.0,
+    "EDEP": 1533.0,
+    "NIM": 3033.0,
+    "ELNATR": 8238.0,
+    "NONII": 272.0,
+    "NONIX": 4482.0,
+    "ESAL": 1724.0,
+    "PTAXNETINC": -9415.0,
+    "ITAX": 0.0,
+    "NETINC": -9415.0,
+    "NTLNLS": 12511.0
+   },
+   "metrics": {
+    "texas_ratio": 76.58,
+    "nonaccrual_m": 4.477,
+    "allowance_m": 3.412,
+    "reserve_coverage": 76.21,
+    "npl_ratio": 3.08,
+    "nim": 5.07,
+    "deposit_cost": 3.49,
+    "asset_yield": 8.38,
+    "brokered_share": 20.97,
+    "noninterest_share": 17.69,
+    "uninsured_share": 22.06,
+    "net_income_m": -9.415,
+    "provision_m": 8.238,
+    "net_chargeoffs_m": 12.511,
+    "leverage_ratio": 4.43,
+    "total_rbc_ratio": 8.32,
+    "equity_m": 4.221,
+    "retained_m": -24.679,
+    "assets_m": 261.185,
+    "loans_m": 145.553,
+    "deposits_m": 212.152,
+    "brokered_m": 44.482,
+    "cre_share": 12.88
+   },
+   "cblr": false,
+   "prev_repdte": "20250630"
+  },
+  {
+   "quarter": "Q4 2025",
+   "repdte": "20251231",
+   "raw": {
+    "ITAX": 0,
+    "NIMY": 4.914463293584874,
+    "LNATRES": 5194,
+    "ELNATR": 14342,
+    "EQUPTOT": -30874,
+    "INTINC": 19041,
+    "NTLNLS": 16876,
+    "INTAN": 0,
+    "LNRE": 29669,
+    "NCLNLSR": 2.817014798659192,
+    "LNLSNET": 131440,
+    "IDT1CER": 3.0239356278080947,
+    "ROA": -6.923948239494402,
+    "DEPDOM": 202073,
+    "NTRTMLG": 71448,
+    "ROE": -672.43,
+    "EDEP": 6350,
+    "LNLSGR": 136634,
+    "NETINC": -17299,
+    "EQ": -1774,
+    "DEPUNINS": 45006,
+    "RBCT1J": 4893,
+    "DEPNIDOM": 39321,
+    "FREPO": 0,
+    "LNREMULT": 40,
+    "CHBAL": 39392,
+    "LNRERES": 8555,
+    "LNRECONS": 6474,
+    "EINTEXP": 7503,
+    "ORE": 1368,
+    "COREDEP": 153106,
+    "DEPIDOM": 162752,
+    "REPDTE": "20251231",
+    "RWAJT": 161809,
+    "RBC1AAJ": 1.83493463537565,
+    "LNCI": 105874,
+    "CBLRIND": 0,
+    "EQCCOMPI": 2566,
+    "SC": 52415,
+    "NCLNLS": 3849,
+    "PTAXNETINC": -17299,
+    "ERNAST": 222203,
+    "ASSET": 235465,
+    "NONIX": 15637,
+    "NALNLS": 3849,
+    "DEP": 202073,
+    "NTRSMMDA": 36271,
+    "LNCON": 896,
+    "NIM": 11538,
+    "RBCRWAJ": 4.3161999641552695,
+    "EQSUR": 29090,
+    "P9ASSET": 0,
+    "P3ASSET": 1610,
+    "ESAL": 6875,
+    "LNRENRES": 14600,
+    "NONII": 1142,
+    "BRO": 44428,
+    "EQTOT": -1774,
+    "ID": "57488_20251231"
+   },
+   "quarterly": {
+    "INTINC": 4662.0,
+    "EINTEXP": 1857.0,
+    "EDEP": 1503.0,
+    "NIM": 2805.0,
+    "ELNATR": 6025.0,
+    "NONII": 411.0,
+    "NONIX": 3684.0,
+    "ESAL": 1265.0,
+    "PTAXNETINC": -6493.0,
+    "ITAX": 0.0,
+    "NETINC": -6493.0,
+    "NTLNLS": 4243.0
+   },
+   "metrics": {
+    "texas_ratio": 152.54,
+    "nonaccrual_m": 3.849,
+    "allowance_m": 5.194,
+    "reserve_coverage": 134.94,
+    "npl_ratio": 2.82,
+    "nim": 4.79,
+    "deposit_cost": 3.56,
+    "asset_yield": 7.96,
+    "brokered_share": 21.99,
+    "noninterest_share": 19.46,
+    "uninsured_share": 22.27,
+    "net_income_m": -6.493,
+    "provision_m": 6.025,
+    "net_chargeoffs_m": 4.243,
+    "leverage_ratio": 1.83,
+    "total_rbc_ratio": 4.32,
+    "equity_m": -1.774,
+    "retained_m": -30.874,
+    "assets_m": 235.465,
+    "loans_m": 136.634,
+    "deposits_m": 202.073,
+    "brokered_m": 44.428,
+    "cre_share": 15.45
+   },
+   "cblr": false,
+   "prev_repdte": "20250930"
+  }
+ ],
+ "series": {
+  "cblr": [
+   {
+    "quarter": "Q1 2021",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": false
+   }
+  ],
+  "texas_ratio": [
+   {
+    "quarter": "Q1 2021",
+    "value": 31.04
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 24.05
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 15.95
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 19.66
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 19.83
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 19.84
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 19.59
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 21.5
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 23.77
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 24.68
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 23.33
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 9.2
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 9.27
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 105.34
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 92.17
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 166.7
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 138.78
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 172.11
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 76.58
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 152.54
+   }
+  ],
+  "nonaccrual_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": 2.768
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 2.719
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 2.931
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 3.858
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 3.144
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 3.35
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 2.823
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 3.575
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 4.365
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 4.364
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 3.667
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 0.32
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 0.32
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 18.445
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 17.958
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 16.946
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 14.468
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 18.332
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 4.477
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 3.849
+   }
+  ],
+  "allowance_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": 4.026
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 4.029
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 4.033
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 3.838
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 3.64
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 3.461
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 3.254
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 3.063
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 3.25
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 3.279
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 2.882
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 2.159
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 2.962
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 3.014
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 3.256
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 7.877
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 7.775
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 7.775
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 3.412
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 5.194
+   }
+  ],
+  "reserve_coverage": [
+   {
+    "quarter": "Q1 2021",
+    "value": 145.45
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 148.18
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 137.6
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 99.48
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 115.78
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 103.31
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 115.27
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 85.68
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 74.46
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 75.14
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 78.59
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 674.69
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 925.62
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 16.34
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 18.13
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 46.48
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 53.74
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 42.41
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 76.21
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 134.94
+   }
+  ],
+  "nim": [
+   {
+    "quarter": "Q1 2021",
+    "value": 4.06
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 4.92
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 4.54
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 4.4
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 4.88
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 5.57
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 5.97
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 6.48
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 7.51
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 6.74
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 7.8
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 7.46
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 7.07
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 7.45
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 6.11
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 5.69
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 5.25
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 4.37
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 5.07
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 4.79
+   }
+  ],
+  "deposit_cost": [
+   {
+    "quarter": "Q1 2021",
+    "value": 1.76
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 1.12
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 1.11
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 1.01
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 0.91
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 1.1
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 1.23
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 1.57
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 1.82
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 2.57
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 2.92
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 3.07
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 3.15
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 2.94
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 3.41
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 3.57
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 3.48
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 3.96
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 3.49
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 3.56
+   }
+  ],
+  "asset_yield": [
+   {
+    "quarter": "Q1 2021",
+    "value": 5.3
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 5.7
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 5.25
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 5.04
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 5.47
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 6.29
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 6.78
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 7.57
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 8.96
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 8.77
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 10.21
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 9.9
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 9.64
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 10.17
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 9.07
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 8.77
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 8.17
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 7.65
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 8.38
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 7.96
+   }
+  ],
+  "brokered_share": [
+   {
+    "quarter": "Q1 2021",
+    "value": 20.55
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 18.44
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 16.05
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 16.34
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 15.85
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 18.74
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 19.11
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 19.81
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 22.56
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 20.72
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 22.13
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 21.14
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 24.73
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 23.93
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 23.73
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 23.35
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 21.71
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 23.19
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 20.97
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 21.99
+   }
+  ],
+  "noninterest_share": [
+   {
+    "quarter": "Q1 2021",
+    "value": 26.28
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 32.5
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 37.39
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 33.6
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 35.88
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 33.88
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 36.14
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 33.74
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 27.63
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 26.3
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 22.91
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 27.33
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 19.38
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 21.98
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 21.02
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 23.36
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 21.85
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 20.74
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 17.69
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 19.46
+   }
+  ],
+  "net_income_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": -0.112
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 0.343
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 1.268
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 0.211
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 0.319
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 0.473
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 0.381
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 0.711
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 0.711
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": -0.006
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 0.996
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 0.406
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": -0.235
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 0.622
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": -0.148
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": -12.618
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": -0.615
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": -0.776
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": -9.415
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": -6.493
+   }
+  ],
+  "provision_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": 0.0
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 0.0
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 0.0
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": -0.2
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": -0.2
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": -0.2
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": -0.2
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": -0.2
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 0.185
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 0.7
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": -0.275
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 0.55
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 0.85
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 0.049
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 0.261
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 12.66
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 0.079
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 0.0
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 8.238
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 6.025
+   }
+  ],
+  "leverage_ratio": [
+   {
+    "quarter": "Q1 2021",
+    "value": 9.36
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 9.43
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 9.11
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 9.25
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 9.52
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 9.69
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 10.22
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 10.66
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 11.0
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 10.41
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 10.8
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 11.13
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 10.71
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 10.38
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 9.94
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 4.6
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 4.64
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 4.56
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 4.43
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 1.83
+   }
+  ],
+  "total_rbc_ratio": [
+   {
+    "quarter": "Q1 2021",
+    "value": 14.53
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 14.37
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 14.96
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 15.07
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 14.94
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 14.8
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 15.22
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 15.29
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 14.74
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 14.07
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 15.06
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 14.48
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 14.0
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 13.31
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 13.37
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 7.26
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 7.55
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 7.27
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 8.32
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 4.32
+   }
+  ],
+  "equity_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": 19.56
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 20.922
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 21.812
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 21.843
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 18.222
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 15.621
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 12.619
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 13.566
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 15.112
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 14.401
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 12.837
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 16.191
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 15.245
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 15.795
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 17.712
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 3.109
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 3.636
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 3.671
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 4.221
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": -1.774
+   }
+  ],
+  "assets_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": 229.418
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 244.504
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 267.575
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 262.043
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 243.224
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 240.311
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 233.289
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 230.713
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 252.757
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 254.064
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 232.953
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 251.219
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 247.259
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 255.945
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 258.831
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 247.142
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 258.944
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 246.479
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 261.185
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 235.465
+   }
+  ],
+  "loans_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": 129.174
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 134.544
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 140.248
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 141.116
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 141.203
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 149.024
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 146.286
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 152.015
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 163.635
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 170.599
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 160.327
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 167.284
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 176.766
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 178.023
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 178.84
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 178.506
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 165.145
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 175.423
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 145.553
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 136.634
+   }
+  ],
+  "deposits_m": [
+   {
+    "quarter": "Q1 2021",
+    "value": 206.925
+   },
+   {
+    "quarter": "Q2 2021",
+    "value": 215.645
+   },
+   {
+    "quarter": "Q3 2021",
+    "value": 241.4
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": 237.203
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": 224.502
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": 218.682
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": 214.451
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": 206.852
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": 203.453
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": 222.011
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": 207.259
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": 216.332
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": 206.796
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": 213.729
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": 215.447
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": 218.025
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": 235.311
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": 223.086
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": 212.152
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": 202.073
+   }
+  ]
+ },
+ "facts": {
+  "first_quarter": "Q1 2021",
+  "last_quarter": "Q4 2025",
+  "n_quarters": 20,
+  "texas_first": 31.04,
+  "texas_last": 152.54,
+  "texas_cross_100": "Q2 2024",
+  "nonaccrual_first_m": 2.768,
+  "nonaccrual_last_m": 3.849,
+  "allowance_first_m": 4.026,
+  "allowance_last_m": 5.194,
+  "coverage_first": 145.45,
+  "coverage_last": 134.94,
+  "npl_ratio_last": 2.82,
+  "nim_first": 4.06,
+  "nim_last": 4.79,
+  "deposit_cost_first": 1.76,
+  "deposit_cost_last": 3.56,
+  "asset_yield_last": 7.96,
+  "brokered_first": 20.55,
+  "brokered_last": 21.99,
+  "brokered_peak": 24.73,
+  "brokered_peak_quarter": "Q1 2024",
+  "noninterest_first": 26.28,
+  "noninterest_last": 19.46,
+  "worst_quarter": "Q4 2024",
+  "worst_net_income_m": -12.618,
+  "cum_net_income_m": -23.977,
+  "leverage_first": 9.36,
+  "leverage_last": 1.83,
+  "leverage_peak": 11.13,
+  "leverage_peak_quarter": "Q4 2023",
+  "trbc_last": 4.32,
+  "equity_first_m": 19.56,
+  "equity_last_m": -1.774,
+  "equity_prev_m": 4.221,
+  "assets_first_m": 229.418,
+  "assets_last_m": 235.465,
+  "assets_peak_m": 267.575,
+  "assets_peak_quarter": "Q3 2021",
+  "loans_last_m": 136.634,
+  "deposits_last_m": 202.073,
+  "cre_share_last": 15.45,
+  "uninsured_last": 22.27,
+  "closed": "2026-01-30",
+  "acquirer": "First Independence Bank",
+  "regulator": "Illinois Department of Financial and Professional Regulation",
+  "fdic_assets_m": 261.2,
+  "fdic_deposits_m": 212.2,
+  "assets_purchased_m": 251.0,
+  "est_cost_m": 19.6,
+  "est_cost_initial_m": 19.7,
+  "cost_pct_assets": 7.5,
+  "texas_peak": 172.11,
+  "texas_peak_quarter": "Q2 2025",
+  "nonaccrual_peak_m": 18.445,
+  "nonaccrual_peak_quarter": "Q2 2024",
+  "cblr_quarters": 0,
+  "leverage_below_quarter": "Q4 2024",
+  "leverage_min": 1.83,
+  "leverage_min_quarter": "Q4 2025",
+  "multifamily_share_last": 0.03,
+  "nonres_cre_share_last": 10.69,
+  "construction_share_last": 4.74,
+  "residential_share_last": 6.26,
+  "ci_share_last": 77.49,
+  "consumer_share_last": 0.66,
+  "prev_quarter": "Q3 2025",
+  "texas_prev": 76.58,
+  "nonaccrual_prev_m": 4.477,
+  "allowance_prev_m": 3.412,
+  "leverage_prev": 4.43,
+  "trbc_prev": 8.32,
+  "npl_ratio_prev": 3.08,
+  "net_chargeoffs_last_m": 4.243,
+  "provision_last_m": 6.025,
+  "net_income_last_m": -6.493,
+  "trbc_first": 14.53,
+  "trbc_peak": 15.29,
+  "nim_negative_quarters": 0,
+  "nim_negative_since": null,
+  "net_income_2021_m": 1.71,
+  "provision_2021_m": -0.2,
+  "nonint_exp_2021_m": 10.49,
+  "tax_2021_m": 0.735,
+  "net_chargeoffs_2021_m": -0.017,
+  "nonint_inc_2021_m": 2.194,
+  "net_int_inc_2021_m": 10.544,
+  "net_income_2022_m": 1.884,
+  "provision_2022_m": -0.8,
+  "nonint_exp_2022_m": 11.854,
+  "tax_2022_m": 0.807,
+  "net_chargeoffs_2022_m": -0.026,
+  "nonint_inc_2022_m": 0.624,
+  "net_int_inc_2022_m": 13.121,
+  "net_income_2023_m": 2.107,
+  "provision_2023_m": 1.16,
+  "nonint_exp_2023_m": 13.327,
+  "tax_2023_m": 0.879,
+  "net_chargeoffs_2023_m": 1.915,
+  "nonint_inc_2023_m": 0.327,
+  "net_int_inc_2023_m": 17.146,
+  "net_income_2024_m": -12.379,
+  "provision_2024_m": 13.82,
+  "nonint_exp_2024_m": 14.559,
+  "tax_2024_m": 0.0,
+  "net_chargeoffs_2024_m": 8.086,
+  "nonint_inc_2024_m": 0.418,
+  "net_int_inc_2024_m": 15.582,
+  "net_income_2025_m": -17.299,
+  "provision_2025_m": 14.342,
+  "nonint_exp_2025_m": 15.637,
+  "tax_2025_m": 0.0,
+  "net_chargeoffs_2025_m": 16.876,
+  "nonint_inc_2025_m": 1.142,
+  "net_int_inc_2025_m": 11.538,
+  "worst_provision_m": 12.66,
+  "worst_nonint_exp_m": 3.763,
+  "worst_tax_m": -0.266,
+  "worst_pretax_m": -12.884,
+  "equity_drop_last_m": 5.995,
+  "nonaccrual_multiple": 1.4,
+  "deposit_cost_multiple": 2.0
+ },
+ "checks": [
+  {
+   "id": "quarters",
+   "status": "pass",
+   "detail": "20 quarters, Q1 2021 to Q4 2025."
+  },
+  {
+   "id": "last_report",
+   "status": "pass",
+   "detail": "Last call report Q4 2025 (2025-12-31), 30 days before closing."
+  },
+  {
+   "id": "retained_vs_income",
+   "status": "warn",
+   "detail": "In Q2 2021, retained earnings changed by $1.4 million while net income was $0.3 million; the call report doesn't explain the $1.0 million difference. In Q4 2023, retained earnings changed by $3.4 million while net income was $0.4 million; the call report doesn't explain the $2.9 million difference. In Q3 2024, retained earnings changed by $1.9 million while net income was −$0.1 million; the call report doesn't explain the $2.1 million difference. 2 more quarter(s) show similar gaps."
+  },
+  {
+   "id": "dividends",
+   "status": "info",
+   "detail": "Retained earnings grew by less than net income in 4 quarter(s), consistent with dividends paid (Q1 2022 to Q3 2023)."
+  },
+  {
+   "id": "deposit_components",
+   "status": "pass",
+   "detail": "Deposit components sum to domestic deposits every quarter."
+  },
+  {
+   "id": "cblr",
+   "status": "pass",
+   "detail": "Risk-based capital ratios reported every quarter."
+  },
+  {
+   "id": "assets_match",
+   "status": "pass",
+   "detail": "Last call report assets $235.5M vs FDIC release $261.2M (last call report before failure)."
+  }
+ ],
+ "sources": [
+  {
+   "label": "Metropolitan Capital Bank & Trust failed bank information (FDIC)",
+   "url": "https://www.fdic.gov/bank-failures/failed-bank-list/metropolitan-capital-bank-trust"
+  },
+  {
+   "label": "Metropolitan Capital Bank & Trust failure press release (FDIC)",
+   "url": "https://www.fdic.gov/news/press-releases/2026/first-independence-bank-detroit-michigan-assumes-all-deposits-metropolitan"
+  },
+  {
+   "label": "Metropolitan Capital Bank & Trust call report data, Q1 2021 to Q4 2025 (FDIC BankFind)",
+   "url": "https://api.fdic.gov/banks/financials?filters=CERT:57488&sort_by=REPDTE&sort_order=DESC"
+  },
+  {
+   "label": "Metropolitan Capital Bank & Trust institution profile (FDIC BankFind)",
+   "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind/details/57488"
+  }
+ ]
+}
