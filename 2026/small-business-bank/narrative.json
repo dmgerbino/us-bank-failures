@@ -1,0 +1,65 @@
+{
+  "headline": "Small Business Bank never had a bad-loan crisis; four straight years of operating losses used up its capital",
+  "title": "How Small Business Bank failed",
+  "dek": "Kansas regulators closed the Lenexa bank on {closed:date}, saying ongoing operating losses had left it critically undercapitalized. Its problem loans stayed modest, but it lost money every year from 2022, and its leverage ratio fell from {leverage_first:pct1} to {leverage_last:pct1}. The Farmers State Bank of Oakley took the deposits; the FDIC estimates the cost to the insurance fund at {est_cost_m:usd}.",
+  "sections": {
+    "texas": {
+      "p": "The Texas ratio compares a bank's problem assets with the capital and reserves it has to absorb them; above 100%, the bad assets are bigger than the cushion. Small Business Bank's never got there: it was {texas_last:pct1} at its last report, for {last_quarter}, its highest. It rose late only because capital was shrinking."
+    },
+    "credit": {
+      "h2": "Problem loans stayed modest",
+      "p": "Nonaccrual loans went from {nonaccrual_first_m:usd} to {nonaccrual_last_m:usd}, {npl_ratio_last:pct1} of loans at the end, and reserves covered {coverage_last:pct0} of them. Commercial real estate other than housing made up {nonres_cre_share_last:pct1} of the book. Loan losses contributed, but they weren't what sank the bank."
+    },
+    "margin": {
+      "h2": "Deposit costs rose fivefold and the margin thinned",
+      "p": "Interest-bearing deposits cost {deposit_cost_first:pct2} in {first_quarter} and {deposit_cost_last:pct2} in {last_quarter}, while earning assets yielded {asset_yield_last:pct2}. Net interest margin fell from {nim_first:pct2} to {nim_last:pct2}."
+    },
+    "funding": {
+      "h2": "Free deposits halved as a share of funding",
+      "p": "Non-interest-bearing accounts were {noninterest_first:pct1} of deposits in {first_quarter} and {noninterest_last:pct1} at the end, so more of the bank's funding had to be paid for as rates rose. It used no brokered deposits."
+    },
+    "income": {
+      "h2": "It lost money every year from 2022",
+      "p": "The bank lost {net_income_2022_m:usdabs} in 2022, {net_income_2023_m:usdabs} in 2023, {net_income_2024_m:usdabs} in 2024 and {net_income_2025_m:usdabs} in 2025. Noninterest expense, the cost of running the bank, was {nonint_exp_2025_m:usd} in 2025, more than its thin margin could carry on about {assets_last_m:usd} of assets."
+    },
+    "capital": {
+      "h2": "Risk-based ratios looked fine; leverage told the story",
+      "p": "Regulators call a bank well capitalized when its leverage ratio is at least 5% and its total risk-based capital ratio at least 10%; for the years it used the community bank leverage ratio framework, the line was leverage above 9%. Equity fell from {equity_first_m:usd} to {equity_last_m:usd}. The leverage ratio dropped below 5% in {leverage_below_quarter}, while total risk-based capital still read {trbc_last:pct2}, because the measure gives less weight to some of the bank's assets."
+    },
+    "resolution": {
+      "h2": "The FDIC expects to lose {cost_pct_assets:pct1} of the bank's assets",
+      "p": "The Farmers State Bank of Oakley assumed substantially all deposits and bought some assets, and the bank's single office reopened as a Farmers State Bank branch. The FDIC estimates the cost to the Deposit Insurance Fund at {est_cost_m:usd}."
+    }
+  },
+  "annotations": [],
+  "timeline_h2": "Regulators were involved for years",
+  "timeline": [
+    {
+      "date": "2023-09-01",
+      "text": "The Federal Reserve issues a cease-and-desist order against the bank and its parent, Gardner Bancshares.",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20230905a.htm"
+    },
+    {
+      "date": "2024-11-13",
+      "text": "The Federal Reserve issues a second cease-and-desist order against the bank. American Banker reported it concerned anti-money-laundering standards.",
+      "url": "https://www.americanbanker.com/news/kansas-banks-runs-afoul-of-money-laundering-standards-again"
+    },
+    {
+      "date": "2026-06-29",
+      "text": "The Federal Reserve issues a prompt corrective action directive, the step regulators take when a bank's capital falls below the minimums.",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20260702a.htm"
+    },
+    {
+      "date": "2026-07-17",
+      "text": "The Kansas Office of the State Bank Commissioner closes the bank, saying ongoing operating losses left it critically undercapitalized, and names the FDIC receiver.",
+      "url": "https://osbckansas.gov/kansas-office-of-the-state-bank-commissioner-closes-small-business-bank-lenexa-kansas-appoints-federal-deposit-insurance-corporation-fdic-as-receiver/"
+    },
+    {
+      "date": "2026-10-13",
+      "text": "The Federal Reserve ends the three actions, after the failure.",
+      "url": "https://federalreserve.gov/newsevents/pressreleases/enforcement20261016a.htm"
+    }
+  ],
+  "notes": [],
+  "external": {}
+}
