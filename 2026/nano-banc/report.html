@@ -306,10 +306,20 @@ footer li + li { margin-top: var(--space-xs); }
 
   function mount(id, draw){
     var host = document.getElementById(id), lastW = 0;
+    function redraw(){ var w = host.clientWidth; if (w) { lastW = w; host.innerHTML = ''; draw(host, w); } }
     new ResizeObserver(function(){
-      var w = host.clientWidth;
-      if (w && Math.abs(w - lastW) > 1) { lastW = w; host.innerHTML = ''; draw(host, w); }
+      if (Math.abs(host.clientWidth - lastW) > 1) redraw();
     }).observe(host);
+    // Label widths are measured, so draw again once the web fonts arrive.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  }
+
+  // Width of the widest string as it will render in this chart.
+  function measure(svg, strings, weight){
+    var t = svg.append('text').attr('font-weight', weight || 400), w = 0;
+    strings.forEach(function(s){ t.text(s); w = Math.max(w, t.node().getComputedTextLength()); });
+    t.remove();
+    return Math.ceil(w);
   }
 
   function frame(host, W, H, m, aria){
@@ -319,20 +329,42 @@ footer li + li { margin-top: var(--space-xs); }
   }
 
   function xAxis(svg, x, H, m){
-    var g = svg.append('g');
+    var g = svg.append('g'), lastRight = -Infinity;
     YEARS.forEach(function(y){
+      var t = g.append('text').attr('x', x(y[0])).attr('y', H - 6).attr('text-anchor','middle').text(y[1]);
+      var bb = t.node().getBBox();
+      if (bb.x < lastRight + 12) { t.remove(); return; }   // thin labels instead of overlapping
+      lastRight = bb.x + bb.width;
       g.append('line').attr('class','grid').attr('x1', x(y[0])).attr('x2', x(y[0])).attr('y1', H - m.b).attr('y2', H - m.b + 6);
-      g.append('text').attr('x', x(y[0])).attr('y', H - 6).attr('text-anchor','middle').text(y[1]);
     });
   }
 
+  // Annotations never overlap other text: try the requested spot, then mirrored
+  // spots; if every spot collides or leaves the chart, drop the note.
+  function boxesHit(a, b){ return a.x < b.x + b.width + 4 && b.x < a.x + a.width + 4 && a.y < b.y + b.height + 2 && b.y < a.y + a.height + 2; }
   function addNote(svg, px, py, n){
-    var tx = px + (n.dx || 0), ty = py + (n.dy || 0);
-    svg.append('line').attr('class','note-line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty + (n.dy < 0 ? 6 : -14));
-    var t = svg.append('text').attr('class','note').attr('x', tx).attr('y', ty).attr('text-anchor', n.anchor || 'start');
-    n.text.split('\n').forEach(function(line, k){
-      t.append('tspan').attr('x', tx).attr('dy', k ? '1.25em' : 0).text(line);
-    });
+    var W = +svg.attr('width');
+    var others = svg.selectAll('text').nodes().map(function(el){ return el.getBBox(); });
+    var flip = { start: 'end', end: 'start' };
+    var tries = [
+      { dx: n.dx || 0, dy: n.dy || 0, anchor: n.anchor || 'start' },
+      { dx: n.dx || 0, dy: -(n.dy || 0), anchor: n.anchor || 'start' },
+      { dx: -(n.dx || 0), dy: n.dy || 0, anchor: flip[n.anchor || 'start'] },
+      { dx: -(n.dx || 0), dy: -(n.dy || 0), anchor: flip[n.anchor || 'start'] }
+    ];
+    for (var k = 0; k < tries.length; k++){
+      var c = tries[k], tx = px + c.dx, ty = py + c.dy;
+      var g = svg.append('g').attr('class','note-group');
+      g.append('line').attr('class','note-line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty + (c.dy < 0 ? 6 : -14));
+      var t = g.append('text').attr('class','note').attr('x', tx).attr('y', ty).attr('text-anchor', c.anchor);
+      n.text.split('\n').forEach(function(line, j){
+        t.append('tspan').attr('x', tx).attr('dy', j ? '1.25em' : 0).text(line);
+      });
+      var bb = t.node().getBBox();
+      var inside = bb.x >= 0 && bb.x + bb.width <= W && bb.y >= 0;
+      if (inside && !others.some(function(o){ return boxesHit(bb, o); })) return;
+      g.remove();
+    }
   }
 
   // ---------- line chart ----------
@@ -342,10 +374,14 @@ footer li + li { margin-top: var(--space-xs); }
     readout.textContent = defaultText;
     mount(id, function(host, W){
       var H = cfg.height || 260;
-      var m = { t: 24, r: cfg.right || 96, b: 32, l: cfg.left || 44 };
+      var m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, m, cfg.aria);
+      m.l = measure(svg, cfg.ticks.map(cfg.tickFmt)) + 12;
+      m.r = 18 + Math.max(
+        measure(svg, cfg.series.map(function(s){ return cfg.fmt(s.values[s.values.length - 1]); }), 600),
+        measure(svg, cfg.series.map(function(s){ return s.label; })));
       var x = d3.scaleLinear().domain([0, Q.length - 1]).range([m.l, W - m.r]);
       var y = d3.scaleLinear().domain(cfg.y).range([H - m.b, m.t]);
-      var svg = frame(host, W, H, m, cfg.aria);
 
       cfg.ticks.forEach(function(t){
         svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
@@ -399,16 +435,17 @@ footer li + li { margin-top: var(--space-xs); }
     var readout = document.getElementById(id + '-readout');
     readout.textContent = cfg.readout;
     mount(id, function(host, W){
-      var H = 260, m = { t: 24, r: 16, b: 32, l: 44 };
+      var H = 260, m = { t: 24, r: 16, b: 32, l: 16 };
+      var svg = frame(host, W, H, m, cfg.aria);
+      m.l = measure(svg, cfg.ticks.map(usd0)) + 12;
       var x = d3.scaleBand().domain(d3.range(Q.length)).range([m.l, W - m.r]).padding(0.25);
       var xc = function(i){ return x(i) + x.bandwidth() / 2; };
       var y = d3.scaleLinear().domain(cfg.y).range([H - m.b, m.t]);
-      var svg = frame(host, W, H, m, cfg.aria);
       cfg.ticks.forEach(function(t){
         svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
         svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(usd0(t));
       });
-      YEARS.forEach(function(yy){ svg.append('text').attr('x', xc(yy[0])).attr('y', H - 6).attr('text-anchor','middle').text(yy[1]); });
+      xAxis(svg, xc, H, m);
       var bars = svg.append('g').selectAll('rect').data(cfg.values).enter().append('rect')
         .attr('x', function(d,i){ return x(i); }).attr('width', x.bandwidth())
         .attr('y', function(d){ return y(Math.max(0, d)); })
@@ -435,14 +472,14 @@ footer li + li { margin-top: var(--space-xs); }
     thresholds: [{ y: 100, label: '100%: insolvency warning' }],
     notes: [
       { i: 14, v: D.texas[14], dx: -20, dy: -12, anchor: 'end', text: 'MOM CA\nbankruptcy' },
-      { i: 17, v: D.texas[17], dx: -8, dy: 52, anchor: 'end', text: 'Q4 2025: crosses 100%' , wideOnly: true }
+      { i: 17, v: D.texas[17], dx: -16, dy: -40, anchor: 'end', text: 'Q4 2025: crosses 100%', wideOnly: true }
     ],
     readout: 'Tap or hover the chart for any quarter. 0th percentile of 2,778 peers in Q2 2026.'
   });
 
   lineChart('c-credit', {
     aria: 'Line chart: non-accrual loans rose from $6.3M to $123.2M while the allowance for credit losses moved from $13.7M to $19.9M.',
-    y: [0, 135], ticks: [0, 40, 80, 120], tickFmt: usd0, fmt: usd, right: 104,
+    y: [0, 135], ticks: [0, 40, 80, 120], tickFmt: usd0, fmt: usd,
     series: [
       { label: 'Non-accrual', values: D.nonaccrual, color: 'var(--color-accent)', w: 2.5 },
       { label: 'Reserves', values: D.acl, color: 'var(--color-secondary)' }
@@ -453,7 +490,7 @@ footer li + li { margin-top: var(--space-xs); }
 
   lineChart('c-margin', {
     aria: 'Line chart: cost of interest-bearing deposits rose from 0.38% to 4.17% while net interest margin fell from 3.82% to 1.76%, crossing in the first half of 2023.',
-    y: [0, 5], ticks: [0, 1, 2, 3, 4, 5], tickFmt: pct0, fmt: function(v){ return v.toFixed(2) + '%'; }, right: 108,
+    y: [0, 5], ticks: [0, 1, 2, 3, 4, 5], tickFmt: pct0, fmt: function(v){ return v.toFixed(2) + '%'; },
     series: [
       { label: 'Deposit cost', values: D.cost, color: 'var(--color-accent)', w: 2.5 },
       { label: 'Net int. margin', values: D.nim, color: 'var(--color-secondary)' }
@@ -464,7 +501,7 @@ footer li + li { margin-top: var(--space-xs); }
 
   lineChart('c-funding', {
     aria: 'Line chart: non-interest-bearing deposits fell from 55% to 41% of deposits while brokered deposits rose from 2% to a 25% peak, ending at 22.8%.',
-    y: [0, 60], ticks: [0, 20, 40, 60], tickFmt: pct0, fmt: pct1, right: 108,
+    y: [0, 60], ticks: [0, 20, 40, 60], tickFmt: pct0, fmt: pct1,
     series: [
       { label: 'Non-interest', values: D.demandShare, color: 'var(--color-secondary)' },
       { label: 'Brokered', values: D.brokered, color: 'var(--color-accent)', w: 2.5 }
@@ -482,7 +519,7 @@ footer li + li { margin-top: var(--space-xs); }
 
   lineChart('c-capital', {
     aria: 'Line chart: total risk-based capital rose from 11.5% to 19.3% in Q1 2026 then fell to 9.1%; Tier 1 leverage rose from 8.6% to 11.7% then fell to 5.0%.',
-    y: [0, 22], ticks: [0, 5, 10, 15, 20], tickFmt: pct0, fmt: pct1, right: 108,
+    y: [0, 22], ticks: [0, 5, 10, 15, 20], tickFmt: pct0, fmt: pct1,
     series: [
       { label: 'Total risk-based', values: D.trbc, color: 'var(--color-secondary)', w: 2.5, dy: -4 },
       { label: 'Tier 1 leverage', values: D.leverage, color: 'var(--color-text)', dy: 6 }
