@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+"""Publish U.S. bank failure reports to this GitHub Pages site. Standard library only
+(rendering share cards needs cairosvg; see scripts/og.py).
+
+Add (or refresh) one failed bank. The folder is <year of closing>/<slug>/:
+  python3 scripts/publish.py add --slug nano-banc --report path/to/report.html \
+      --data path/to/data.json --bank "Nano Banc" --city Irvine --state CA \
+      --closed 2026-09-25 --acquirer "Sunwest Bank" \
+      --headline "One-line finding" \
+      --method "One paragraph ... Data was read on Nov 28, 2026." \
+      --source "FDIC failed bank page for Nano Banc|https://..." \
+      --assets '$736.2M' --assets-note "Q2 2026 call report" \
+      --cost '$114M' --cost-note "FDIC estimate, 15.5% of assets" \
+      [--preliminary]
+
+  --preliminary marks a report whose figures are not yet verified against primary
+  sources: the page gets noindex and a visible notice, and the home list labels it.
+
+Rebuild every page and the home and year indexes from what is in the repo:
+  python3 scripts/publish.py build
+
+Re-render share cards (all, or one) and rebuild:
+  python3 scripts/publish.py og [--slug 2026/nano-banc]
+
+data/failures.json is the list of every U.S. failure (with or without a report).
+It sets the home card's count, so add each new closing there first, even before
+its report exists.
+"""
+import argparse, csv, html, json, os, re, shutil, sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MANIFEST = os.path.join(ROOT, "reports.json")
+FAILURES = os.path.join(ROOT, "data", "failures.json")
+SITE_TITLE = "U.S. Bank Failures"
+SITE_URL = "https://dmgerbino.github.io/us-bank-failures/"
+SITE_DESC = "Every U.S. bank failure, with a report charting the call report data that led to it."
+OG_MARK = ("<!-- pub:og -->", "<!-- /pub:og -->")
+METHOD_TEMPLATE = os.path.join(ROOT, "templates", "method-and-sources.html")
+METHOD_MARK = ("<!-- pub:method -->", "<!-- /pub:method -->")
+MAX_BYTES = 50 * 1024 * 1024
+CDN_D3 = re.compile(r'<script[^>]+src="https://[^"]*d3[^"]*\.js"[^>]*></script>')
+
+
+def load(path=MANIFEST):
+    return json.load(open(path)) if os.path.exists(path) else []
+
+
+def save(rows):
+    with open(MANIFEST, "w") as f:
+        json.dump(rows, f, indent=2)
+        f.write("\n")
+
+
+def fmt_date(s):
+    return date.fromisoformat(s).strftime("%b %-d, %Y")
+
+
+def money(m):
+    return f"${m/1000:.1f}B" if m >= 1000 else f"${m:.1f}M"
+
+
+# ------------------------------------------------------------ method section
+def render_method(method, sources):
+    if not method or not method.strip():
+        sys.exit("--method is required: one paragraph ending with the date the data was read.")
+    if not sources:
+        sys.exit('At least one --source "Label|URL" is required.')
+    items = []
+    for s in sources:
+        if "|" not in s:
+            sys.exit(f'--source must be "Label|URL", got: {s}')
+        label, url = (x.strip() for x in s.rsplit("|", 1))
+        if not label or not re.match(r"https?://", url):
+            sys.exit(f"--source needs a plain-English label and an http(s) URL, got: {s}")
+        items.append(f'<li><a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">'
+                     f'{html.escape(label, quote=False)}</a></li>')
+    t = open(METHOD_TEMPLATE, encoding="utf-8").read()
+    t = re.sub(r"<!--(?! /?pub:method).*?-->\n?", "", t, flags=re.S)
+    text = re.sub(r"\s*Not investment advice\.?\s*$", "", " ".join(method.split()))
+    return (t.replace("{{METHOD}}", html.escape(text, quote=False))
+             .replace("{{SOURCES}}", "\n".join(items)).strip())
+
+
+def swap_method(src, block):
+    a, b = METHOD_MARK
+    i = src.find(a)
+    if i >= 0:
+        return src[:i] + block + src[src.find(b, i) + len(b):]
+    for tag in ("</footer>", "</main>", "</body>"):
+        k = src.rfind(tag)
+        if k >= 0:
+            return src[:k] + block + "\n" + src[k:]
+    return src + block
+
+
+def set_method(slug, method, sources):
+    p = os.path.join(ROOT, slug, "report.html")
+    src = open(p, encoding="utf-8").read()
+    open(p, "w", encoding="utf-8").write(swap_method(src, render_method(method, sources)))
+
+
+# --------------------------------------------------------------- share tags
+def card_version():
+    m = re.search(r'^CARD_VERSION = "([^"]+)"', open(os.path.join(ROOT, "scripts", "og.py")).read(), re.M)
+    return m.group(1) if m else "1"
+
+
+def og_tags(title, desc, url, image, alt, kind="article"):
+    e = lambda x: html.escape(x, quote=True)
+    tags = [
+        ("property", "og:type", kind), ("property", "og:site_name", SITE_TITLE),
+        ("property", "og:title", title), ("property", "og:description", desc),
+        ("property", "og:url", url), ("property", "og:image", image),
+        ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
+        ("property", "og:image:alt", alt),
+        ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", title),
+        ("name", "twitter:description", desc), ("name", "twitter:image", image),
+        ("name", "twitter:image:alt", alt),
+    ]
+    return (OG_MARK[0] + "\n" + "\n".join(f'<meta {k}="{n}" content="{e(v)}">' for k, n, v in tags)
+            + "\n" + OG_MARK[1])
+
+
+def bank_head(slug, row):
+    v = f'{row.get("updated") or row["added"]}-{card_version()}'
+    title = f'{row["bank"]} failure, {fmt_date(row["closed"])}'
+    url = f"{SITE_URL}{slug}/"
+    out = [og_tags(title, row["headline"], url, f"{url}og.png?v={v}",
+                   f'{row["bank"]} failure card: Texas ratio, total assets and estimated cost to the FDIC fund')]
+    out.append(f'<link rel="canonical" href="{url}">')
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
+          "description": row["headline"], "datePublished": row["added"],
+          "dateModified": row.get("updated") or row["added"], "url": url,
+          "image": f"{url}og.png", "author": {"@type": "Person", "name": "David Gerbino",
+                                                "url": "https://dmgerbino.com"},
+          "about": {"@type": "BankOrCreditUnion", "name": row["bank"],
+                    "address": f'{row["city"]}, {row["state"]}'}}
+    ds = {"@context": "https://schema.org", "@type": "Dataset", "name": f'{row["bank"]} call report series',
+          "description": f'Quarterly call report figures for {row["bank"]} before its failure.',
+          "url": url, "creator": {"@type": "Person", "name": "David Gerbino"},
+          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{url}data.json"},
+                           {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{url}data.csv"}]}
+    for obj in (ld, ds):
+        out.append('<script type="application/ld+json">' + json.dumps(obj) + "</script>")
+    if row.get("preliminary"):
+        out.append('<meta name="robots" content="noindex">')
+    return "\n".join(out)
+
+
+PUB_CSS = """<style>
+.pub-nav{max-width:760px;margin:0 auto;padding:12px 16px 0;font:600 .875rem/1.4 var(--sans,system-ui,-apple-system,sans-serif)}
+.pub-nav a{color:var(--color-secondary,#2C4A6E)}
+.pub-pre{max-width:760px;margin:8px auto 0;padding:0 16px;font:.875rem/1.5 var(--sans,system-ui,sans-serif);color:var(--color-warning,#7A4F00)}
+.pub-pre span{display:block;background:var(--color-warning-lt,#FFF4DC);border:1px solid var(--color-border,#E2DFD8);border-radius:8px;padding:8px 16px}
+.pub-dl{font-size:.875rem}
+</style>"""
+
+
+def build_page(slug, row):
+    d = os.path.join(ROOT, slug)
+    src = open(os.path.join(d, "report.html"), encoding="utf-8").read()
+    depth = "../" * slug.count("/") + "../"
+    src = CDN_D3.sub(f'<script src="{depth}assets/d3.min.js"></script>', src)
+    h = re.search(r"</head>", src, re.I)
+    src = src[:h.start()] + bank_head(slug, row) + "\n" + src[h.start():]
+    nav = PUB_CSS + f'<nav class="pub-nav"><a href="{depth}">← All U.S. bank failures</a></nav>'
+    if row.get("preliminary"):
+        nav += ('<p class="pub-pre" role="note"><span>Preliminary: these figures come from a secondary '
+                'analysis and are being checked against the bank\'s call reports. '
+                'See the data notes at the end.</span></p>')
+    m = re.search(r"<body[^>]*>", src, re.I)
+    src = src[:m.end()] + "\n" + nav + "\n" + src[m.end():]
+    dl = ('<p class="pub-dl">Download the data: <a href="data.json">JSON</a>, '
+          '<a href="data.csv">CSV</a></p>')
+    k = src.find(METHOD_MARK[0])
+    if k >= 0:
+        src = src[:k] + dl + "\n" + src[k:]
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(src)
+
+
+def write_csv(slug):
+    data = json.load(open(os.path.join(ROOT, slug, "data.json")))
+    series = data["series"]
+    quarters = [p["quarter"] for p in next(iter(series.values()))]
+    with open(os.path.join(ROOT, slug, "data.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["quarter"] + list(series))
+        for i, q in enumerate(quarters):
+            w.writerow([q] + [series[k][i]["value"] for k in series])
+
+
+# ------------------------------------------------------------------ indexes
+INDEX_CSS = """
+:root{--bg:#F7F6F3;--surface:#FFFFFF;--fg:#1A1918;--muted:#5C5750;--rule:#E2DFD8;--accent:#2C4A6E;--loss:#C8412D;--warn:#7A4F00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A39F99;--rule:#1F1F1F;--accent:#5B9BD5;--loss:#FF6B52;--warn:#F5A623;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A39F99;--rule:#1F1F1F;--accent:#5B9BD5;--loss:#FF6B52;--warn:#F5A623;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:46rem;margin:0 auto;padding:2rem max(16px,env(safe-area-inset-right,0px)) 4rem max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:1.953rem;line-height:1.2;margin:0 0 .5rem;text-wrap:balance}
+h2{font-size:1.25rem;margin:2rem 0 .25rem;display:flex;align-items:baseline;gap:8px}
+h2 a{color:inherit;text-decoration:none}
+h2 .ct{font-size:.875rem;font-weight:500;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 1rem;max-width:60ch}
+.yr{color:var(--muted);font-size:.875rem;margin:0 0 12px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.it{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;color:inherit;text-decoration:none;min-width:0}
+a.it{border-left:4px solid var(--loss)}
+a.it:hover,a.it:focus-visible{border-color:var(--accent);border-left-color:var(--loss)}
+a.it:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nm{font-weight:650}
+a.it .nm{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.mt{color:var(--muted);font-size:.875rem}
+.hl{margin-top:4px;line-height:1.4}
+.tag{font-size:.875rem;color:var(--warn);margin-left:8px;white-space:nowrap}
+.none{color:var(--muted);font-size:.875rem}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.875rem}
+footer a{color:var(--accent)}
+"""
+
+
+def year_section(year, fails, reports, prefix, heading_link=True):
+    by_slug = {r["slug"]: r for r in reports}
+    fails = sorted(fails, key=lambda f: f["closed"], reverse=True)
+    total = sum(f["assets_m"] for f in fails)
+    items = []
+    for f in fails:
+        slug = f"{year}/{f['slug']}" if f.get("slug") else None
+        r = by_slug.get(slug)
+        meta = (f'{html.escape(f["city"])}, {f["state"]} · closed {fmt_date(f["closed"])} · '
+                f'{money(f["assets_m"])} in assets')
+        if not f.get("fdic_confirmed", True):
+            meta += ' <span class="tag">Reported; not yet on the FDIC list</span>'
+        if r:
+            pre = ' <span class="tag">Preliminary</span>' if r.get("preliminary") else ""
+            items.append(f'<li><a class="it" href="{prefix}{slug}/"><span class="nm">{html.escape(f["bank"])}</span>'
+                         f'<span class="mt">{meta}{pre}</span>'
+                         f'<span class="hl">{html.escape(r["headline"])}</span></a></li>')
+        else:
+            items.append(f'<li><div class="it"><span class="nm">{html.escape(f["bank"])}</span>'
+                         f'<span class="mt">{meta}</span><span class="none">Report not published yet</span></div></li>')
+    word = "failure" if len(fails) == 1 else "failures"
+    title = f'<a href="{prefix}{year}/">{year}</a>' if heading_link else str(year)
+    return (f'<section aria-labelledby="y{year}"><h2 id="y{year}">{title} '
+            f'<span class="ct">{len(fails)} {word}, {money(total)} in assets</span></h2>'
+            f'<ul>{"".join(items)}</ul></section>')
+
+
+def page(title, desc, url, image, body, kind="website"):
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc, quote=True)}">
+<link rel="canonical" href="{url}">
+{og_tags(title, desc, url, image, "U.S. Bank Failures by @dmgerbino: count of bank closures this year", kind)}
+<style>{INDEX_CSS}</style></head><body><main>
+{body}
+<footer>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Failure list from the FDIC; reports built from call report data. Not investment advice.</footer>
+</main></body></html>
+"""
+
+
+def build_index(rows):
+    fails = load(FAILURES)
+    years = sorted({f["closed"][:4] for f in fails}, reverse=True)
+    image = f"{SITE_URL}og.png?v={date.today().isoformat()}-{card_version()}"
+    sections = [year_section(y, [f for f in fails if f["closed"].startswith(y)], rows, "") for y in years]
+    body = (f"<h1>{SITE_TITLE}</h1><p class=\"sub\">Every U.S. bank closed by regulators, by year. "
+            f"Each report charts the bank's last five years of call report data. Newest first.</p>"
+            + "".join(sections))
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page(SITE_TITLE, SITE_DESC, SITE_URL, image, body))
+    for y in years:
+        os.makedirs(os.path.join(ROOT, y), exist_ok=True)
+        yf = [f for f in fails if f["closed"].startswith(y)]
+        t = f"U.S. bank failures in {y}"
+        d = f"All {len(yf)} U.S. bank failures in {y}, with reports charting the data behind each."
+        body = (f'<nav class="yr"><a href="../">← All years</a></nav><h1>{t}</h1>'
+                + year_section(y, yf, rows, "../", heading_link=False))
+        open(os.path.join(ROOT, y, "index.html"), "w", encoding="utf-8").write(page(t, d, f"{SITE_URL}{y}/", image, body))
+    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+
+
+def check_sizes():
+    big = [os.path.join(dp, f) for dp, _, fs in os.walk(ROOT) if "/.git" not in dp
+           for f in fs if os.path.getsize(os.path.join(dp, f)) > MAX_BYTES]
+    if big:
+        sys.exit("Files over 50 MB: " + ", ".join(big))
+
+
+# ----------------------------------------------------------------- commands
+def render_cards(rows, slugs=(), force=False):
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import og
+    og.home_png()  # the count can change with any publish
+    for r in rows:
+        png = os.path.join(ROOT, r["slug"], "og.png")
+        if force or r["slug"] in slugs or not os.path.exists(png):
+            og.bank_png(r)
+
+
+def cmd_add(a):
+    year = a.closed[:4]
+    slug = f"{year}/{a.slug}"
+    fails = load(FAILURES)
+    if not any(f.get("slug") == a.slug and f["closed"] == a.closed for f in fails):
+        sys.exit(f"Add {a.bank} (closed {a.closed}) to data/failures.json with \"slug\": \"{a.slug}\" first.")
+    d = os.path.join(ROOT, slug)
+    os.makedirs(d, exist_ok=True)
+    shutil.copyfile(a.report, os.path.join(d, "report.html"))
+    shutil.copyfile(a.data, os.path.join(d, "data.json"))
+    data = json.load(open(os.path.join(d, "data.json")))
+    if not data.get("series", {}).get("texas_ratio"):
+        sys.exit("data.json needs series.texas_ratio for the share card.")
+    write_csv(slug)
+    set_method(slug, a.method, a.source)
+    spec = {"place": f"{a.city}, {a.state}", "acquirer": a.acquirer,
+            "assets": a.assets, "assets_note": a.assets_note, "cost": a.cost, "cost_note": a.cost_note}
+    json.dump(spec, open(os.path.join(d, "og.json"), "w"), indent=2, ensure_ascii=False)
+    rows = load()
+    today = date.today().isoformat()
+    row = {"slug": slug, "year": int(year), "bank": a.bank, "city": a.city, "state": a.state,
+           "closed": a.closed, "acquirer": a.acquirer, "headline": a.headline, "added": today}
+    if a.preliminary:
+        row["preliminary"] = True
+    old = next((r for r in rows if r["slug"] == slug), None)
+    if old:
+        row["added"] = old["added"]
+        if row["added"] != today:
+            row["updated"] = today
+    rows = [r for r in rows if r["slug"] != slug] + [row]
+    save(rows)
+    render_cards(rows, slugs=[slug])
+    cmd_build(None)
+
+
+def cmd_og(a):
+    rows = load()
+    render_cards(rows, slugs=a.slug, force=not a.slug)
+    cmd_build(None)
+
+
+def cmd_build(_):
+    rows = load()
+    for r in rows:
+        build_page(r["slug"], r)
+    build_index(rows)
+    check_sizes()
+    print(f"Built {len(rows)} report page(s), the home page and the year pages")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    p = sp.add_parser("add")
+    for k in ("slug", "report", "data", "bank", "city", "state", "closed", "acquirer", "headline",
+              "method", "assets", "assets-note", "cost", "cost-note"):
+        p.add_argument("--" + k, dest=k.replace("-", "_"), required=True)
+    p.add_argument("--source", action="append", required=True, help='"Label|URL", repeat for each')
+    p.add_argument("--preliminary", action="store_true")
+    p.set_defaults(fn=cmd_add)
+    sp.add_parser("build").set_defaults(fn=cmd_build)
+    o = sp.add_parser("og")
+    o.add_argument("--slug", action="append", default=[])
+    o.set_defaults(fn=cmd_og)
+    a = ap.parse_args()
+    a.fn(a)

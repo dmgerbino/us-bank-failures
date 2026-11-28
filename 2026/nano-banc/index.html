@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Nano Banc failed</title>
+<meta name="description" content="Twenty quarters of call report data tracing Nano Banc from a $1.3 billion peak to FDIC receivership on September 25, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  font-size: 16px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --color-base:#F7F6F3; --color-surface:#FFFFFF; --color-border:#E2DFD8;
+  --color-secondary:#2C4A6E; --color-secondary-lt:#EDF2F9;
+  --color-accent:#C8412D; --color-accent-lt:#FDECEA;
+  --color-text:#1A1918; --color-text-muted:#5C5750;
+  --color-warning:#7A4F00; --color-warning-lt:#FFF4DC;
+  --grid:#ECE9E3; --toggle-track:#E2DFD8; --toggle-knob:#FFFFFF;
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:32px; --space-xl:48px; --space-2xl:64px;
+  --sans:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-base:#000000; --color-surface:#0D0D0D; --color-border:#1F1F1F;
+    --color-secondary:#5B9BD5; --color-secondary-lt:#0A1520;
+    --color-accent:#FF6B52; --color-accent-lt:#1A0A08;
+    --color-text:#F0EDEA; --color-text-muted:#888580;
+    --color-warning:#F5A623; --color-warning-lt:#120A00;
+    --grid:#161616; --toggle-track:#1F1F1F; --toggle-knob:#F0EDEA;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-base:#000000; --color-surface:#0D0D0D; --color-border:#1F1F1F;
+  --color-secondary:#5B9BD5; --color-secondary-lt:#0A1520;
+  --color-accent:#FF6B52; --color-accent-lt:#1A0A08;
+  --color-text:#F0EDEA; --color-text-muted:#888580;
+  --color-warning:#F5A623; --color-warning-lt:#120A00;
+  --grid:#161616; --toggle-track:#1F1F1F; --toggle-knob:#F0EDEA;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+*, *::before, *::after {
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); background: var(--color-base); }
+body {
+  margin: 0; background: var(--color-base); color: var(--color-text);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 2px; }
+
+.page { max-width: 760px; margin: 0 auto; padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+
+header.top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-md); }
+.byline { font-size: .875rem; color: var(--color-text-muted); }
+.theme { display: flex; align-items: center; gap: var(--space-xs); font-size: .875rem; color: var(--color-text-muted); }
+.toggle { position: relative; display: inline-block; width: 52px; height: 28px; cursor: pointer; }
+.toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.toggle-track { position: absolute; inset: 0; border-radius: 14px; background: var(--toggle-track); border: 1px solid var(--color-border); }
+.toggle-track::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--toggle-knob); border: 1px solid var(--color-border);
+  transition: transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+.toggle input:checked + .toggle-track::after { transform: translateX(24px); }
+.toggle input:focus-visible + .toggle-track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -.005em; }
+h1 { font-size: 1.953rem; }
+h2 { font-size: 1.563rem; }
+h1 { font-size: clamp(1.953rem, 6vw, 3.052rem); }
+.dek { font-size: 1.25rem; line-height: 1.45; color: var(--color-text-muted); margin: var(--space-sm) 0 0; max-width: 62ch; }
+
+section { padding-top: var(--space-xl); }
+section p { max-width: 64ch; margin: var(--space-sm) 0 0; }
+
+figure { margin: var(--space-md) 0 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: var(--space-sm) var(--space-sm) var(--space-xs); }
+figcaption { font-size: .875rem; color: var(--color-text-muted); padding-bottom: var(--space-xs); }
+.chart { width: 100%; min-height: 240px; touch-action: pan-y; }
+.chart svg { display: block; overflow: visible; }
+.readout { font-size: .875rem; color: var(--color-text-muted); min-height: 1.5em; margin: 0; padding-top: var(--space-xs); border-top: 1px solid var(--color-border); }
+
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--color-text-muted); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .zero { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .threshold { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .note-line { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .note { fill: var(--color-text); }
+svg .rule { stroke: var(--color-text-muted); stroke-width: 1; }
+
+/* hero chart gets a little more room */
+.hero figure { margin-top: var(--space-lg); }
+
+/* resolution split */
+.split { margin-top: var(--space-sm); }
+.split-row + .split-row { margin-top: var(--space-md); }
+.split-title { font-size: .875rem; color: var(--color-text-muted); margin: 0 0 var(--space-xs); }
+.bar { display: flex; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border); }
+.seg { height: 100%; }
+.seg.keep { background: var(--color-secondary); }
+.seg.lose { background: var(--color-accent); }
+.seg.hatch { background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 8px); }
+.seg.gap { background: transparent; }
+.legend { display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs); font-size: .875rem; }
+.legend div { color: var(--color-text-muted); }
+.legend strong { display: block; font-size: 1rem; color: var(--color-text); font-weight: 600; }
+.legend .right { text-align: right; }
+
+footer { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-text-muted); }
+footer h2 { font-family: var(--sans); font-size: 1rem; color: var(--color-text); font-weight: 600; }
+footer p, footer ul { max-width: 68ch; margin: var(--space-xs) 0 var(--space-md); }
+footer ul { padding-left: var(--space-sm); }
+footer li + li { margin-top: var(--space-xs); }
+</style>
+<!-- pub:og -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="U.S. Bank Failures">
+<meta property="og:title" content="Nano Banc failure, Sep 25, 2026">
+<meta property="og:description" content="Bad loans grew twentyfold in five years, and capital ratios peaked one quarter before $52 million of equity vanished">
+<meta property="og:url" content="https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/">
+<meta property="og:image" content="https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/og.png?v=2026-11-28-1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nano Banc failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nano Banc failure, Sep 25, 2026">
+<meta name="twitter:description" content="Bad loans grew twentyfold in five years, and capital ratios peaked one quarter before $52 million of equity vanished">
+<meta name="twitter:image" content="https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/og.png?v=2026-11-28-1">
+<meta name="twitter:image:alt" content="Nano Banc failure card: Texas ratio, total assets and estimated cost to the FDIC fund">
+<!-- /pub:og -->
+<link rel="canonical" href="https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Nano Banc failure, Sep 25, 2026", "description": "Bad loans grew twentyfold in five years, and capital ratios peaked one quarter before $52 million of equity vanished", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "url": "https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/", "image": "https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/og.png", "author": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}, "about": {"@type": "BankOrCreditUnion", "name": "Nano Banc", "address": "Irvine, CA"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Nano Banc call report series", "description": "Quarterly call report figures for Nano Banc before its failure.", "url": "https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/", "creator": {"@type": "Person", "name": "David Gerbino"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/data.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/data.csv"}]}</script>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<style>
+.pub-nav{max-width:760px;margin:0 auto;padding:12px 16px 0;font:600 .875rem/1.4 var(--sans,system-ui,-apple-system,sans-serif)}
+.pub-nav a{color:var(--color-secondary,#2C4A6E)}
+.pub-pre{max-width:760px;margin:8px auto 0;padding:0 16px;font:.875rem/1.5 var(--sans,system-ui,sans-serif);color:var(--color-warning,#7A4F00)}
+.pub-pre span{display:block;background:var(--color-warning-lt,#FFF4DC);border:1px solid var(--color-border,#E2DFD8);border-radius:8px;padding:8px 16px}
+.pub-dl{font-size:.875rem}
+</style><nav class="pub-nav"><a href="../../">← All U.S. bank failures</a></nav><p class="pub-pre" role="note"><span>Preliminary: these figures come from a secondary analysis and are being checked against the bank's call reports. See the data notes at the end.</span></p>
+
+<div class="page">
+
+<header class="top">
+  <span class="byline">Bank failure case study, <a href="https://dmgerbino.com">dmgerbino.com</a></span>
+  <div class="theme">
+    <span id="theme-label" aria-live="polite">Light mode</span>
+    <label class="toggle" for="theme-toggle">
+      <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="false">
+      <span class="toggle-track"></span>
+    </label>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:0">
+  <h1>How Nano Banc failed</h1>
+  <p class="dek">California closed the Irvine bank on September 25, 2026, after twenty quarters of shrinking assets, souring real estate loans and a capital base that vanished in a single quarter. Sunwest Bank took the deposits; the FDIC kept $260 million of problem assets and an estimated $114 million loss.</p>
+  <figure>
+    <figcaption>Texas ratio, bad assets as a share of equity plus reserves</figcaption>
+    <div class="chart" id="c-texas"></div>
+    <p class="readout" id="c-texas-readout" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section>
+  <h2>Bad loans grew twentyfold while reserves barely moved</h2>
+  <p>Non-accrual loans rose from $6.3 million to $123.2 million, reaching a quarter of the loan book. The allowance for credit losses spiked once, in Q1 2025, then was drawn down by charge-offs. Coverage fell from 217% of problem loans to 16%.</p>
+  <figure>
+    <figcaption>Non-accrual loans vs. allowance for credit losses, $ millions</figcaption>
+    <div class="chart" id="c-credit"></div>
+    <p class="readout" id="c-credit-readout" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section>
+  <h2>Deposit costs rose elevenfold and the margin halved</h2>
+  <p>Fixed-rate and floored real estate loans repriced slowly; deposits did not. By Q2 2026 interest-bearing deposits cost 4.17% while earning assets yielded 4.00%, and net interest margin had fallen from 3.82% to 1.76%.</p>
+  <figure>
+    <figcaption>Cost of interest-bearing deposits vs. net interest margin</figcaption>
+    <div class="chart" id="c-margin"></div>
+    <p class="readout" id="c-margin-readout" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section>
+  <h2>Brokered money replaced free deposits</h2>
+  <p>With one office and no retail franchise, the bank lost non-interest-bearing operating accounts and filled the gap with brokered CDs. Federal law cuts off that funding once a bank drops below well capitalized, unless the FDIC grants a waiver.</p>
+  <figure>
+    <figcaption>Share of total deposits</figcaption>
+    <div class="chart" id="c-funding"></div>
+    <p class="readout" id="c-funding-readout" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section>
+  <h2>One quarter did most of the damage</h2>
+  <p>The bank lost money every quarter from Q3 2022 on, but the February 2025 fraud finding and MOM CA bankruptcy forced a $28.5 million provision and a $25.9 million loss in Q1 2025 alone. Junior liens behind senior lenders were close to worthless.</p>
+  <figure>
+    <figcaption>Quarterly net income, $ millions</figcaption>
+    <div class="chart" id="c-income"></div>
+    <p class="readout" id="c-income-readout" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section>
+  <h2>Capital ratios looked strongest right before the cliff</h2>
+  <p>Because the balance sheet shrank faster than equity, reported ratios climbed for four years, peaking in Q1 2026. Then $52 million of equity disappeared in one quarter, cutting Tier 1 leverage to 5.04%, a hair above the well-capitalized line, before losses pushed tangible equity below the 3% state floor.</p>
+  <figure>
+    <figcaption>Regulatory capital ratios. Dashed lines mark the well-capitalized minimums: 10% total risk-based, 5% leverage.</figcaption>
+    <div class="chart" id="c-capital"></div>
+    <p class="readout" id="c-capital-readout" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section>
+  <h2>Where the $736 million balance sheet went</h2>
+  <p>Sunwest bought the cash, securities and performing loans. Everything else stayed with the receivership, and the FDIC expects to lose about 44 cents on each dollar of it.</p>
+  <figure>
+    <figcaption>Q2 2026 total assets split at resolution, $ millions</figcaption>
+    <div class="split" role="img" aria-label="Of $736.2 million in assets, Sunwest Bank acquired $476.0 million and the FDIC retained $260.2 million, of which an estimated $114 million is a loss to the Deposit Insurance Fund.">
+      <div class="split-row">
+        <p class="split-title">Total assets, $736.2M</p>
+        <div class="bar">
+          <div class="seg keep" style="flex: 476"></div>
+          <div class="seg lose" style="flex: 260.2"></div>
+        </div>
+        <div class="legend">
+          <div>Acquired by Sunwest<strong>$476.0M</strong></div>
+          <div class="right">Retained by FDIC<strong>$260.2M</strong></div>
+        </div>
+      </div>
+      <div class="split-row">
+        <p class="split-title">FDIC retained pool, $260.2M</p>
+        <div class="bar">
+          <div class="seg hatch" style="flex: 114"></div>
+          <div class="seg lose" style="flex: 146.2; opacity:.35"></div>
+        </div>
+        <div class="legend">
+          <div>Est. loss to insurance fund<strong>$114.0M</strong></div>
+          <div class="right">Expected recovery<strong>$146.2M</strong></div>
+        </div>
+      </div>
+    </div>
+    <p class="readout">Deposits fell from $685.8M at June 30 to $605M at closing, about $80.8M of outflows in the final quarter.</p>
+  </figure>
+</section>
+</main>
+
+<footer>
+  <h2>Data notes</h2>
+  <p>Quarterly figures are FFIEC call report data as compiled in the source analysis (via BankRegReports, FDIC, California DFPI and Sunwest disclosures), Q3 2021 through Q2 2026. Charts plot numbers as reported. A few do not reconcile and are worth checking against the raw call reports:</p>
+  <ul>
+    <li>Q2 2026 reports a $2.0M net loss, but retained earnings fell $52.3M that quarter.</li>
+    <li>2025 quarterly losses sum to $50.9M, not the $75.3M annual loss cited in the DFPI order.</li>
+    <li>Q2 2026 savings and money market deposits show $1.2M, down from $123.8M, and deposit components no longer sum to the total.</li>
+    <li>A 9.11% total risk-based ratio is adequately capitalized under PCA, not undercapitalized as the source table labels it.</li>
+  </ul>
+<p class="pub-dl">Download the data: <a href="data.json">JSON</a>, <a href="data.csv">CSV</a></p>
+<!-- pub:method -->
+<style>
+.ms p{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;color:var(--fg,inherit);margin:.5rem 0;max-width:65ch}
+.ms ul{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;list-style:disc;padding-left:1.1rem;margin:.5rem 0}
+.ms li{margin:.35rem 0;max-width:65ch}
+.ms a{color:var(--accent,var(--brand,#2A6DB0))}
+.ms p.ms-note{color:var(--muted,#5A626C)}
+</style>
+<section class="ms" aria-labelledby="h-method">
+<h2 id="h-method">Method and sources</h2>
+<p>Quarterly figures cover Q3 2021 through Q2 2026 and are transcribed from a secondary analysis that cites FFIEC call reports as compiled by BankRegReports, plus FDIC, California DFPI and Sunwest Bank disclosures. They have not yet been checked line by line against the FFIEC call reports, and several do not reconcile (see Data notes). Charts plot the figures as reported; the Texas ratio, coverage and deposit shares are as stated in that analysis. The resolution split between Sunwest and the FDIC is the analysis's estimate, not an FDIC breakdown. Data was read on Nov 27, 2026.</p>
+<ul>
+<li><a href="https://www.fdic.gov/bank-failures/failed-bank-list/nano-banc" target="_blank" rel="noopener">Nano Banc failed bank information (FDIC)</a></li>
+<li><a href="https://dfpi.ca.gov/press_release/california-seizes-nano-banc/" target="_blank" rel="noopener">California seizes Nano Banc (DFPI press release)</a></li>
+<li><a href="https://www.fdic.gov/news/press-releases/2026/sunwest-bank-assumes-all-deposits-and-certain-assets-nano-banc-irvine" target="_blank" rel="noopener">Sunwest Bank assumes all deposits of Nano Banc (FDIC press release)</a></li>
+<li><a href="https://www.bankregreports.com/banks/nano-banc-3635029/balance-sheet/" target="_blank" rel="noopener">Nano Banc balance sheet, Q2 2026 (BankRegReports)</a></li>
+<li><a href="https://www.bankregreports.com/banks/nano-banc-3635029/asset-quality/" target="_blank" rel="noopener">Nano Banc asset quality, Q2 2026 (BankRegReports)</a></li>
+<li><a href="https://www.bankregreports.com/banks/nano-banc-3635029/capital/" target="_blank" rel="noopener">Nano Banc regulatory capital, Q2 2026 (BankRegReports)</a></li>
+</ul>
+<p class="ms-note">Not investment advice.</p>
+</section>
+<!-- /pub:method -->
+</footer>
+</div>
+
+<script src="../../assets/d3.min.js"></script>
+<script>
+(function(){
+  // ---------- theme ----------
+  var root = document.documentElement, toggle = document.getElementById('theme-toggle'), label = document.getElementById('theme-label');
+  var saved = null; try { saved = localStorage.getItem('nb-theme'); } catch(e) {}
+  var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(d){ root.setAttribute('data-theme', d ? 'dark' : 'light'); toggle.checked = d; toggle.setAttribute('aria-checked', String(d)); label.textContent = d ? 'Dark mode' : 'Light mode'; }
+  apply(dark);
+  toggle.addEventListener('change', function(){ apply(toggle.checked); try { localStorage.setItem('nb-theme', toggle.checked ? 'dark' : 'light'); } catch(e) {} });
+
+  // ---------- data ----------
+  var Q = ['Q3 2021','Q4 2021','Q1 2022','Q2 2022','Q3 2022','Q4 2022','Q1 2023','Q2 2023','Q3 2023','Q4 2023',
+           'Q1 2024','Q2 2024','Q3 2024','Q4 2024','Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026'];
+  var YEARS = [[2,'2022'],[6,'2023'],[10,'2024'],[14,'2025'],[18,'2026']];
+  var D = {
+    texas: [5.21,5.79,7.23,8.72,10.88,12.07,13.45,15.42,17.49,19.39,21.62,24.76,29.06,35.92,55.66,83.79,93.88,101.91,106.63,209.83],
+    nonaccrual: [6.324,7.035,8.712,10.362,12.67,13.952,15.408,17.472,19.704,21.87,24.862,29.045,34.96,43.036,78.65,98.032,107.3,114.45,118.784,123.2],
+    acl: [13.7,13.1,12.6,12.2,12.7,13.1,13.7,14.1,14.5,15.0,15.8,16.5,17.4,18.2,42.1,25.4,22.8,21.1,20.5,19.929],
+    nim: [3.82,3.80,3.72,3.58,3.39,3.12,2.94,2.76,2.67,2.56,2.48,2.44,2.41,2.34,2.22,2.15,1.99,1.88,1.80,1.76],
+    cost: [0.38,0.42,0.58,0.95,1.55,2.25,2.85,3.35,3.75,4.05,4.15,4.22,4.28,4.31,4.29,4.25,4.22,4.20,4.18,4.17],
+    brokered: [2,2.5,3.5,5,7,9,11,13,15,17,18,19,20,21,21,22,23,24,25,22.79],
+    demand: [628.1,612.7,568.08,536.36,491.64,460.5,428.16,406.08,391.46,377.1,367.84,354.32,340.62,324.72,320.62,297.045,291.1,283.72,282.08,283.4],
+    deposits: [1142,1114,1052,1012,964,921,892,864,851,838,836,824,811,792,782,724.5,710,692,688,685.846],
+    income: [1.6,1.58,0.91,0.29,-0.72,-1.63,-1.8,-2.2,-2.56,-2.98,-3.32,-3.54,-3.82,-4.44,-25.9,-7.6,-9.01,-8.34,-7.83,-1.991],
+    leverage: [8.58,8.88,9.30,9.53,9.75,10.04,10.18,10.27,10.38,10.47,10.66,10.89,11.29,11.34,11.26,11.22,11.42,11.67,11.69,5.04],
+    trbc: [11.54,12.05,12.40,12.57,12.69,12.99,13.08,13.23,13.33,13.46,13.86,14.30,15.01,15.21,15.47,16.48,17.34,18.32,19.26,9.11]
+  };
+  D.demandShare = D.demand.map(function(v,i){ return v / D.deposits[i] * 100; });
+
+  var pct1 = function(v){ return v.toFixed(1) + '%'; };
+  var pct0 = function(v){ return Math.round(v) + '%'; };
+  var usd = function(v){ return (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(1) + 'M'; };
+  var usd0 = function(v){ return (v < 0 ? '−$' : '$') + Math.abs(v) + 'M'; };
+
+  function narrow(){ return window.innerWidth < 520; }
+
+  function mount(id, draw){
+    var host = document.getElementById(id), lastW = 0;
+    new ResizeObserver(function(){
+      var w = host.clientWidth;
+      if (w && Math.abs(w - lastW) > 1) { lastW = w; host.innerHTML = ''; draw(host, w); }
+    }).observe(host);
+  }
+
+  function frame(host, W, H, m, aria){
+    return d3.select(host).append('svg')
+      .attr('width', W).attr('height', H).attr('viewBox', '0 0 ' + W + ' ' + H)
+      .attr('role', 'img').attr('aria-label', aria);
+  }
+
+  function xAxis(svg, x, H, m){
+    var g = svg.append('g');
+    YEARS.forEach(function(y){
+      g.append('line').attr('class','grid').attr('x1', x(y[0])).attr('x2', x(y[0])).attr('y1', H - m.b).attr('y2', H - m.b + 6);
+      g.append('text').attr('x', x(y[0])).attr('y', H - 6).attr('text-anchor','middle').text(y[1]);
+    });
+  }
+
+  function addNote(svg, px, py, n){
+    var tx = px + (n.dx || 0), ty = py + (n.dy || 0);
+    svg.append('line').attr('class','note-line').attr('x1', px).attr('y1', py).attr('x2', tx).attr('y2', ty + (n.dy < 0 ? 6 : -14));
+    var t = svg.append('text').attr('class','note').attr('x', tx).attr('y', ty).attr('text-anchor', n.anchor || 'start');
+    n.text.split('\n').forEach(function(line, k){
+      t.append('tspan').attr('x', tx).attr('dy', k ? '1.25em' : 0).text(line);
+    });
+  }
+
+  // ---------- line chart ----------
+  function lineChart(id, cfg){
+    var readout = document.getElementById(id + '-readout');
+    var defaultText = cfg.readout;
+    readout.textContent = defaultText;
+    mount(id, function(host, W){
+      var H = cfg.height || 260;
+      var m = { t: 24, r: cfg.right || 96, b: 32, l: cfg.left || 44 };
+      var x = d3.scaleLinear().domain([0, Q.length - 1]).range([m.l, W - m.r]);
+      var y = d3.scaleLinear().domain(cfg.y).range([H - m.b, m.t]);
+      var svg = frame(host, W, H, m, cfg.aria);
+
+      cfg.ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(cfg.tickFmt(t));
+      });
+      xAxis(svg, x, H, m);
+
+      (cfg.thresholds || []).forEach(function(th){
+        svg.append('line').attr('class','threshold').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(th.y)).attr('y2', y(th.y));
+        svg.append('text').attr('x', x(th.at || 0) + (th.at ? 0 : 4)).attr('y', y(th.y) + (th.below ? 18 : -8))
+          .attr('text-anchor', th.at ? 'middle' : 'start').text(th.label);
+      });
+
+      cfg.series.forEach(function(s){
+        var line = d3.line().x(function(d,i){ return x(i); }).y(function(d){ return y(d); }).curve(d3.curveMonotoneX);
+        svg.append('path').attr('d', line(s.values)).attr('fill','none')
+          .style('stroke', s.color).attr('stroke-width', s.w || 2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+        var li = s.values.length - 1, lx = x(li), ly = y(s.values[li]);
+        svg.append('circle').attr('cx', lx).attr('cy', ly).attr('r', 4).style('fill', s.color);
+        var t = svg.append('text').attr('x', lx + 10).attr('y', ly + (s.dy || 0));
+        t.append('tspan').attr('x', lx + 10).attr('dy', '-0.15em').style('fill', s.color).attr('font-weight', 600).text(cfg.fmt(s.values[li]));
+        t.append('tspan').attr('x', lx + 10).attr('dy', '1.25em').text(s.label);
+      });
+
+      (cfg.notes || []).forEach(function(n){
+        if (n.wideOnly && narrow()) return;
+        addNote(svg, x(n.i), y(n.v), n);
+      });
+
+      // interaction
+      var focus = svg.append('g').style('display','none');
+      focus.append('line').attr('class','rule').attr('y1', m.t).attr('y2', H - m.b);
+      var dots = cfg.series.map(function(s){ return focus.append('circle').attr('r', 5).style('fill', s.color).style('stroke','var(--color-surface)').attr('stroke-width', 2); });
+      function show(ev){
+        var px = d3.pointer(ev)[0];
+        var i = Math.max(0, Math.min(Q.length - 1, Math.round(x.invert(px))));
+        focus.style('display', null);
+        focus.select('line').attr('x1', x(i)).attr('x2', x(i));
+        cfg.series.forEach(function(s, k){ dots[k].attr('cx', x(i)).attr('cy', y(s.values[i])); });
+        readout.textContent = Q[i] + ': ' + cfg.series.map(function(s){ return s.label + ' ' + cfg.fmt(s.values[i]); }).join(', ');
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', H - m.t - m.b)
+        .attr('fill','transparent')
+        .on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ focus.style('display','none'); readout.textContent = defaultText; });
+    });
+  }
+
+  // ---------- bar chart ----------
+  function barChart(id, cfg){
+    var readout = document.getElementById(id + '-readout');
+    readout.textContent = cfg.readout;
+    mount(id, function(host, W){
+      var H = 260, m = { t: 24, r: 16, b: 32, l: 44 };
+      var x = d3.scaleBand().domain(d3.range(Q.length)).range([m.l, W - m.r]).padding(0.25);
+      var xc = function(i){ return x(i) + x.bandwidth() / 2; };
+      var y = d3.scaleLinear().domain(cfg.y).range([H - m.b, m.t]);
+      var svg = frame(host, W, H, m, cfg.aria);
+      cfg.ticks.forEach(function(t){
+        svg.append('line').attr('class', t === 0 ? 'zero' : 'grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t));
+        svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor','end').text(usd0(t));
+      });
+      YEARS.forEach(function(yy){ svg.append('text').attr('x', xc(yy[0])).attr('y', H - 6).attr('text-anchor','middle').text(yy[1]); });
+      var bars = svg.append('g').selectAll('rect').data(cfg.values).enter().append('rect')
+        .attr('x', function(d,i){ return x(i); }).attr('width', x.bandwidth())
+        .attr('y', function(d){ return y(Math.max(0, d)); })
+        .attr('height', function(d){ return Math.max(1, Math.abs(y(d) - y(0))); })
+        .style('fill', function(d){ return d < 0 ? 'var(--color-accent)' : 'var(--color-secondary)'; });
+      cfg.notes.forEach(function(n){ addNote(svg, xc(n.i), y(n.v), n); });
+      function show(ev){
+        var px = d3.pointer(ev)[0], step = x.step();
+        var i = Math.max(0, Math.min(Q.length - 1, Math.floor((px - m.l) / step)));
+        bars.style('opacity', function(d, k){ return k === i ? 1 : 0.45; });
+        readout.textContent = Q[i] + ': net income ' + usd(cfg.values[i]);
+      }
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill','transparent')
+        .on('pointermove', show).on('pointerdown', show)
+        .on('pointerleave', function(){ bars.style('opacity', 1); readout.textContent = cfg.readout; });
+    });
+  }
+
+  // ---------- charts ----------
+  lineChart('c-texas', {
+    aria: 'Line chart: Nano Banc Texas ratio rose from 5.2% in Q3 2021 to 101.9% in Q4 2025 and 209.8% in Q2 2026.',
+    y: [0, 230], ticks: [0, 50, 100, 150, 200], tickFmt: pct0, fmt: pct1, height: 300,
+    series: [{ label: 'Texas ratio', values: D.texas, color: 'var(--color-accent)', w: 2.5 }],
+    thresholds: [{ y: 100, label: '100%: insolvency warning' }],
+    notes: [
+      { i: 14, v: D.texas[14], dx: -20, dy: -12, anchor: 'end', text: 'MOM CA\nbankruptcy' },
+      { i: 17, v: D.texas[17], dx: -8, dy: 52, anchor: 'end', text: 'Q4 2025: crosses 100%' , wideOnly: true }
+    ],
+    readout: 'Tap or hover the chart for any quarter. 0th percentile of 2,778 peers in Q2 2026.'
+  });
+
+  lineChart('c-credit', {
+    aria: 'Line chart: non-accrual loans rose from $6.3M to $123.2M while the allowance for credit losses moved from $13.7M to $19.9M.',
+    y: [0, 135], ticks: [0, 40, 80, 120], tickFmt: usd0, fmt: usd, right: 104,
+    series: [
+      { label: 'Non-accrual', values: D.nonaccrual, color: 'var(--color-accent)', w: 2.5 },
+      { label: 'Reserves', values: D.acl, color: 'var(--color-secondary)' }
+    ],
+    notes: [{ i: 14, v: D.acl[14], dx: -12, dy: -30, anchor: 'end', text: 'Reserve build,\nthen charge-offs' }],
+    readout: 'Reserves covered 16% of problem loans in Q2 2026, down from 217%.'
+  });
+
+  lineChart('c-margin', {
+    aria: 'Line chart: cost of interest-bearing deposits rose from 0.38% to 4.17% while net interest margin fell from 3.82% to 1.76%, crossing in the first half of 2023.',
+    y: [0, 5], ticks: [0, 1, 2, 3, 4, 5], tickFmt: pct0, fmt: function(v){ return v.toFixed(2) + '%'; }, right: 108,
+    series: [
+      { label: 'Deposit cost', values: D.cost, color: 'var(--color-accent)', w: 2.5 },
+      { label: 'Net int. margin', values: D.nim, color: 'var(--color-secondary)' }
+    ],
+    notes: [{ i: 6.5, v: 2.9, dx: 24, dy: 60, text: 'Lines cross\nin early 2023' }],
+    readout: 'Earning-asset yield was only 4.00% in Q2 2026, below the 4.17% deposit cost.'
+  });
+
+  lineChart('c-funding', {
+    aria: 'Line chart: non-interest-bearing deposits fell from 55% to 41% of deposits while brokered deposits rose from 2% to a 25% peak, ending at 22.8%.',
+    y: [0, 60], ticks: [0, 20, 40, 60], tickFmt: pct0, fmt: pct1, right: 108,
+    series: [
+      { label: 'Non-interest', values: D.demandShare, color: 'var(--color-secondary)' },
+      { label: 'Brokered', values: D.brokered, color: 'var(--color-accent)', w: 2.5 }
+    ],
+    notes: [{ i: 18, v: 25, dx: -16, dy: -28, anchor: 'end', text: 'Peak 25% in Q1 2026' }],
+    readout: 'Brokered deposits reached $172.0M in Q1 2026.'
+  });
+
+  barChart('c-income', {
+    aria: 'Bar chart of quarterly net income: small profits through Q2 2022, then losses every quarter, with a $25.9M loss in Q1 2025.',
+    values: D.income, y: [-28, 4], ticks: [-25, -20, -15, -10, -5, 0],
+    notes: [{ i: 14, v: -25.9, dx: -16, dy: 4, anchor: 'end', text: 'Q1 2025\n−$25.9M' }],
+    readout: 'Cumulative net loss, Q3 2021 to Q2 2026: $' + Math.abs(d3.sum(D.income)).toFixed(1) + 'M.'
+  });
+
+  lineChart('c-capital', {
+    aria: 'Line chart: total risk-based capital rose from 11.5% to 19.3% in Q1 2026 then fell to 9.1%; Tier 1 leverage rose from 8.6% to 11.7% then fell to 5.0%.',
+    y: [0, 22], ticks: [0, 5, 10, 15, 20], tickFmt: pct0, fmt: pct1, right: 108,
+    series: [
+      { label: 'Total risk-based', values: D.trbc, color: 'var(--color-secondary)', w: 2.5, dy: -4 },
+      { label: 'Tier 1 leverage', values: D.leverage, color: 'var(--color-text)', dy: 6 }
+    ],
+    thresholds: [{ y: 10, label: '' }, { y: 5, label: '' }],
+    notes: [{ i: 18, v: D.trbc[18], dx: -16, dy: -12, anchor: 'end', text: 'Q1 2026 peak' }],
+    readout: 'Equity fell from $90.9M to $38.8M between Q1 and Q2 2026.'
+  });
+})();
+</script>
+</body>
+</html>

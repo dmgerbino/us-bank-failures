@@ -1,0 +1,9 @@
+[
+  {"closed": "2026-01-30", "bank": "Metropolitan Capital Bank & Trust", "city": "Chicago", "state": "IL", "acquirer": "First Independence Bank", "assets_m": 261.2, "fdic_confirmed": true, "source": "https://www.bankregreports.com/events/failures/"},
+  {"closed": "2026-05-01", "bank": "Community Bank and Trust - West Georgia", "city": "LaGrange", "state": "GA", "acquirer": "Anchor Bank", "assets_m": 305.7, "fdic_confirmed": true, "source": "https://www.bankregreports.com/events/failures/"},
+  {"closed": "2026-07-10", "bank": "Kentland Federal Savings and Loan Association", "city": "Kentland", "state": "IN", "acquirer": "Kentland Bank", "assets_m": 3.8, "fdic_confirmed": true, "source": "https://www.bankregreports.com/events/failures/"},
+  {"closed": "2026-07-17", "bank": "Small Business Bank", "city": "Lenexa", "state": "KS", "acquirer": "The Farmers State Bank of Oakley, Kansas", "assets_m": 72.9, "fdic_confirmed": true, "source": "https://www.bankregreports.com/events/failures/"},
+  {"closed": "2026-08-21", "bank": "Tioga-Franklin Savings Bank", "city": "Philadelphia", "state": "PA", "acquirer": "Second Federal Savings and Loan Association of Philadelphia", "assets_m": 68.4, "fdic_confirmed": true, "source": "https://www.bankregreports.com/events/failures/"},
+  {"closed": "2026-09-25", "bank": "Nano Banc", "city": "Irvine", "state": "CA", "acquirer": "Sunwest Bank", "assets_m": 736.2, "fdic_confirmed": true, "source": "https://www.bankregreports.com/events/failures/", "slug": "nano-banc"},
+  {"closed": "2026-11-27", "bank": "United Fidelity Bank, fsb", "short": "United Fidelity", "city": "Evansville", "state": "IN", "acquirer": "First-Citizens Bank & Trust", "assets_m": 5900.0, "fdic_confirmed": false, "source": "https://www.americanbanker.com/news/regulators-shutter-indiana-based-united-fidelity-bank"}
+]

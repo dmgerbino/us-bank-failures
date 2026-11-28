@@ -1,0 +1,29 @@
+<!-- pub:method -->
+<!--
+  Method and sources: the fixed layout every failure page uses.
+  Three parts, always in this order:
+    1. One prose paragraph: basis of the figures (call report schedules, units), any derived
+       quarters, how ratios were computed, which figures are estimates, any caveats, and
+       "Data was read on <Mon D, YYYY>."
+    2. A bulleted list of every source, each a link with a plain-English name,
+       e.g. "FDIC failed bank page for Nano Banc" or "Nano Banc call report, Q2 2026 (FFIEC CDR)".
+    3. "Not investment advice." on its own line.
+  scripts/publish.py fills {{METHOD}} and {{SOURCES}} from --method and --source "Label|URL".
+  The styles are scoped to .ms so the section looks the same whatever the report's own CSS.
+-->
+<style>
+.ms p{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;color:var(--fg,inherit);margin:.5rem 0;max-width:65ch}
+.ms ul{font-family:var(--sans,"IBM Plex Sans",system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.6;list-style:disc;padding-left:1.1rem;margin:.5rem 0}
+.ms li{margin:.35rem 0;max-width:65ch}
+.ms a{color:var(--accent,var(--brand,#2A6DB0))}
+.ms p.ms-note{color:var(--muted,#5A626C)}
+</style>
+<section class="ms" aria-labelledby="h-method">
+<h2 id="h-method">Method and sources</h2>
+<p>{{METHOD}}</p>
+<ul>
+{{SOURCES}}
+</ul>
+<p class="ms-note">Not investment advice.</p>
+</section>
+<!-- /pub:method -->

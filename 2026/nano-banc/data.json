@@ -1,0 +1,956 @@
+{
+  "bank": "Nano Banc",
+  "fdic_cert": 58590,
+  "rssd_id": 3635029,
+  "city": "Irvine",
+  "state": "CA",
+  "closed": "2026-09-25",
+  "acquirer": "Sunwest Bank",
+  "status": "preliminary",
+  "basis": "Figures transcribed from a secondary analysis (Nano Banc Financial Failure Analysis PDF) citing FFIEC call reports via BankRegReports; not yet verified against FFIEC CDR.",
+  "resolution": {
+    "deposits_assumed_m": 605,
+    "assets_purchased_m": 476,
+    "estimated_dif_cost_m": 114,
+    "total_assets_q2_2026_m": 736.172
+  },
+  "series_meta": {
+    "texas_ratio": {
+      "unit": "percent"
+    },
+    "nonaccrual_loans": {
+      "unit": "usd_millions"
+    },
+    "allowance_for_credit_losses": {
+      "unit": "usd_millions"
+    },
+    "net_interest_margin": {
+      "unit": "percent"
+    },
+    "cost_of_interest_bearing_deposits": {
+      "unit": "percent"
+    },
+    "brokered_deposit_share": {
+      "unit": "percent"
+    },
+    "noninterest_bearing_deposits": {
+      "unit": "usd_millions"
+    },
+    "total_deposits": {
+      "unit": "usd_millions"
+    },
+    "net_income_quarterly": {
+      "unit": "usd_millions"
+    },
+    "tier1_leverage_ratio": {
+      "unit": "percent"
+    },
+    "total_risk_based_capital_ratio": {
+      "unit": "percent"
+    }
+  },
+  "series": {
+    "texas_ratio": [
+      {
+        "quarter": "Q3 2021",
+        "value": 5.21
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 5.79
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 7.23
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 8.72
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 10.88
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 12.07
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 13.45
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 15.42
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 17.49
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 19.39
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 21.62
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 24.76
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 29.06
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 35.92
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 55.66
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 83.79
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 93.88
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 101.91
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 106.63
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 209.83
+      }
+    ],
+    "nonaccrual_loans": [
+      {
+        "quarter": "Q3 2021",
+        "value": 6.324
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 7.035
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 8.712
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 10.362
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 12.67
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 13.952
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 15.408
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 17.472
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 19.704
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 21.87
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 24.862
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 29.045
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 34.96
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 43.036
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 78.65
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 98.032
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 107.3
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 114.45
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 118.784
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 123.2
+      }
+    ],
+    "allowance_for_credit_losses": [
+      {
+        "quarter": "Q3 2021",
+        "value": 13.7
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 13.1
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 12.6
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 12.2
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 12.7
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 13.1
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 13.7
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 14.1
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 14.5
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 15.0
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 15.8
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 16.5
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 17.4
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 18.2
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 42.1
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 25.4
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 22.8
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 21.1
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 20.5
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 19.929
+      }
+    ],
+    "net_interest_margin": [
+      {
+        "quarter": "Q3 2021",
+        "value": 3.82
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 3.8
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 3.72
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 3.58
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 3.39
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 3.12
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 2.94
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 2.76
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 2.67
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 2.56
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 2.48
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 2.44
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 2.41
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 2.34
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 2.22
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 2.15
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 1.99
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 1.88
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 1.8
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 1.76
+      }
+    ],
+    "cost_of_interest_bearing_deposits": [
+      {
+        "quarter": "Q3 2021",
+        "value": 0.38
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 0.42
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 0.58
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 0.95
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 1.55
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 2.25
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 2.85
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 3.35
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 3.75
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 4.05
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 4.15
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 4.22
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 4.28
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 4.31
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 4.29
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 4.25
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 4.22
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 4.2
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 4.18
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 4.17
+      }
+    ],
+    "brokered_deposit_share": [
+      {
+        "quarter": "Q3 2021",
+        "value": 2.0
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 2.5
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 3.5
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 5.0
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 7.0
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 9.0
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 11.0
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 13.0
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 15.0
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 17.0
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 18.0
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 19.0
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 20.0
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 21.0
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 21.0
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 22.0
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 23.0
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 24.0
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 25.0
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 22.79
+      }
+    ],
+    "noninterest_bearing_deposits": [
+      {
+        "quarter": "Q3 2021",
+        "value": 628.1
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 612.7
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 568.08
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 536.36
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 491.64
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 460.5
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 428.16
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 406.08
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 391.46
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 377.1
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 367.84
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 354.32
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 340.62
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 324.72
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 320.62
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 297.045
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 291.1
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 283.72
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 282.08
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 283.4
+      }
+    ],
+    "total_deposits": [
+      {
+        "quarter": "Q3 2021",
+        "value": 1142.0
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 1114.0
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 1052.0
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 1012.0
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 964.0
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 921.0
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 892.0
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 864.0
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 851.0
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 838.0
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 836.0
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 824.0
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 811.0
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 792.0
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 782.0
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 724.5
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 710.0
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 692.0
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 688.0
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 685.846
+      }
+    ],
+    "net_income_quarterly": [
+      {
+        "quarter": "Q3 2021",
+        "value": 1.6
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 1.58
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 0.91
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 0.29
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": -0.72
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": -1.63
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": -1.8
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": -2.2
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": -2.56
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": -2.98
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": -3.32
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": -3.54
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": -3.82
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": -4.44
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": -25.9
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": -7.6
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": -9.01
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": -8.34
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": -7.83
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": -1.991
+      }
+    ],
+    "tier1_leverage_ratio": [
+      {
+        "quarter": "Q3 2021",
+        "value": 8.58
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 8.88
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 9.3
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 9.53
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 9.75
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 10.04
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 10.18
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 10.27
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 10.38
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 10.47
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 10.66
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 10.89
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 11.29
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 11.34
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 11.26
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 11.22
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 11.42
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 11.67
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 11.69
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 5.04
+      }
+    ],
+    "total_risk_based_capital_ratio": [
+      {
+        "quarter": "Q3 2021",
+        "value": 11.54
+      },
+      {
+        "quarter": "Q4 2021",
+        "value": 12.05
+      },
+      {
+        "quarter": "Q1 2022",
+        "value": 12.4
+      },
+      {
+        "quarter": "Q2 2022",
+        "value": 12.57
+      },
+      {
+        "quarter": "Q3 2022",
+        "value": 12.69
+      },
+      {
+        "quarter": "Q4 2022",
+        "value": 12.99
+      },
+      {
+        "quarter": "Q1 2023",
+        "value": 13.08
+      },
+      {
+        "quarter": "Q2 2023",
+        "value": 13.23
+      },
+      {
+        "quarter": "Q3 2023",
+        "value": 13.33
+      },
+      {
+        "quarter": "Q4 2023",
+        "value": 13.46
+      },
+      {
+        "quarter": "Q1 2024",
+        "value": 13.86
+      },
+      {
+        "quarter": "Q2 2024",
+        "value": 14.3
+      },
+      {
+        "quarter": "Q3 2024",
+        "value": 15.01
+      },
+      {
+        "quarter": "Q4 2024",
+        "value": 15.21
+      },
+      {
+        "quarter": "Q1 2025",
+        "value": 15.47
+      },
+      {
+        "quarter": "Q2 2025",
+        "value": 16.48
+      },
+      {
+        "quarter": "Q3 2025",
+        "value": 17.34
+      },
+      {
+        "quarter": "Q4 2025",
+        "value": 18.32
+      },
+      {
+        "quarter": "Q1 2026",
+        "value": 19.26
+      },
+      {
+        "quarter": "Q2 2026",
+        "value": 9.11
+      }
+    ]
+  }
+}
