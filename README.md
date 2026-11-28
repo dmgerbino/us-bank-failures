@@ -45,6 +45,8 @@ Live site: https://dmgerbino.github.io/us-bank-failures/ (GitHub Pages, branch `
 
 1200x630, Inter, pure black, matching bank-earnings-reports. The home card shows the current year's failure count, assets and a dot per failure; before the year's first failure it reads "No U.S. banks closed yet in <year>" with the prior year's total. A bank card shows the bank, place, closing date and acquirer, the Texas ratio over the 20 quarters before failure against the 100% line, total assets and the FDIC's estimated cost.
 
+Every page carries `author` (David Gerbino) and `article:published_time` / `article:modified_time` tags, which LinkedIn's Post Inspector reads. `scripts/og.py` records each card's render time in `data/cards.json`. The home and year pages use the home card's render time as their publish date, so it updates every time the card is re-rendered (every publish). Bank pages keep their first publish time (`published_at` in `reports.json`) and use their card's render time as the modified time. The `?v=` on each `og:image` is the render time, so social sites fetch a new card when one is made.
+
 Keep the bottom 96 px of every card empty: X lays the site domain over the bottom of a large-image card. `scripts/og.py` refuses to render anything there. Bump `CARD_VERSION` when the layout changes so social sites refetch.
 
 Rendering needs `cairosvg` and the Inter font. The rest is standard-library Python.
