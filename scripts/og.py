@@ -87,6 +87,8 @@ def stamp(png_path):
     """Record when a card was rendered. Pages use it as their publish/modified time
     and in the og:image ?v= so social sites refetch the new card."""
     rel = os.path.relpath(png_path, ROOT)
+    if rel.startswith(".."):   # a test render outside the site: nothing to record
+        return now_iso()
     times = json.load(open(CARDS)) if os.path.exists(CARDS) else {}
     times[rel] = now_iso()
     with open(CARDS, "w") as f:
@@ -157,14 +159,45 @@ def home_card(year, failures, today):
 
 
 # ------------------------------------------------------------------ bank card
+_FONTS = {}
+
+
+def text_width(s, size, weight=400):
+    """Rendered width of s in Inter at this size, measured from the font file."""
+    import subprocess
+    from PIL import ImageFont
+    style = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}[weight]
+    if style not in _FONTS:
+        path = subprocess.run(["fc-match", "-f", "%{file}", f"Inter:style={style}"],
+                              capture_output=True, text=True).stdout.strip()
+        if "Inter" not in os.path.basename(path):
+            sys.exit("Share cards need the Inter font (fc-match found none). See the skill's setup step.")
+        _FONTS[style] = path
+    return ImageFont.truetype(_FONTS[style], 100).getlength(s) * size / 100
+
+
+def short_acquirer(name):
+    """Drop legal suffixes so the card line fits: 'First-Citizens Bank & Trust Company' -> 'First-Citizens Bank & Trust'."""
+    s = re.sub(r",?\s+(Company|Co\.|Inc\.?|National Association|N\.A\.|fsb|FSB)$", "", name.strip())
+    return re.sub(r"^The\s+", "", s)
+
+
 def bank_card(c, updated=None):
     """c: name, place, closed, acquirer, texas (list), assets, assets_note, cost, cost_note, published."""
-    name_size = min(56, (W - 2 * PAD) / (0.55 * max(len(c["name"]), 1)))
+    room = W - 2 * PAD
+    name_size = min(56, 56 * room / max(text_width(c["name"], 56, 700), 1))
     b = [text(PAD, 84, c["name"], round(name_size, 1), weight=700, ls=-1)]
-    b.append(f'<text x="{PAD}" y="130" font-family="{FONT}" font-size="32">'
-             f'<tspan fill="{ACCENT}" font-weight="600">{escape(c["place"])}</tspan>'
-             f'<tspan fill="{MUTED}" font-size="30"> · closed {escape(fmt_date(c["closed"]))}, '
-             f'deposits to {escape(c["acquirer"])}</tspan></text>')
+    # Subtitle: place, closing date, acquirer. Shrink to fit; if still too long, drop the acquirer.
+    place = c["place"]
+    for tail in (f' · closed {fmt_date(c["closed"])}, deposits to {short_acquirer(c["acquirer"])}',
+                 f' · closed {fmt_date(c["closed"])}'):
+        width = text_width(place, 32, 600) + text_width(tail, 30, 400)
+        scale = min(1.0, room / width)
+        if scale >= 0.8:
+            break
+    b.append(f'<text x="{PAD}" y="130" font-family="{FONT}" font-size="{32 * scale:.1f}">'
+             f'<tspan fill="{ACCENT}" font-weight="600">{escape(place)}</tspan>'
+             f'<tspan fill="{MUTED}" font-size="{30 * scale:.1f}">{escape(tail)}</tspan></text>')
 
     vals = c["texas"]
     sx0, sy0, sw, sh = PAD, 168, W - 2 * PAD - 250, 176
