@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T06:49:47+00:00",
+ "generated": "2026-11-28T06:52:41+00:00",
  "status": "verified-source",
  "basis": "FDIC BankFind call report data (FFIEC 031/041/051 as filed), $ thousands raw; income items filed year to date and converted to quarterly; averages use adjacent quarter ends.",
  "bank": {
@@ -2213,6 +2213,88 @@
   }
  ],
  "series": {
+  "cblr": [
+   {
+    "quarter": "Q3 2021",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2021",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2022",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2023",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2024",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2025",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2025",
+    "value": false
+   },
+   {
+    "quarter": "Q3 2025",
+    "value": false
+   },
+   {
+    "quarter": "Q4 2025",
+    "value": false
+   },
+   {
+    "quarter": "Q1 2026",
+    "value": false
+   },
+   {
+    "quarter": "Q2 2026",
+    "value": false
+   }
+  ],
   "texas_ratio": [
    {
     "quarter": "Q3 2021",
@@ -3664,6 +3746,7 @@
   "texas_peak_quarter": "Q4 2025",
   "nonaccrual_peak_m": 131.515,
   "nonaccrual_peak_quarter": "Q4 2025",
+  "cblr_quarters": 0,
   "leverage_below_quarter": "Q4 2025",
   "leverage_min": 4.77,
   "leverage_min_quarter": "Q4 2025",
@@ -3709,7 +3792,7 @@
   {
    "id": "retained_vs_income",
    "status": "warn",
-   "detail": "In Q4 2023, retained earnings changed by −$0.4 million while net income was −$1.4 million. The call report doesn't explain the $1.1 million difference; it is usually a dividend, an accounting change or a restatement."
+   "detail": "In Q4 2023, retained earnings changed by −$0.4 million while net income was −$1.4 million; the call report doesn't explain the $1.1 million difference."
   },
   {
    "id": "deposit_components",

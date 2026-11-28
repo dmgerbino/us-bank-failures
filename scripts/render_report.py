@@ -103,7 +103,8 @@ def chart_meta(d):
         "funding": "Share of total deposits",
         "income": "Quarterly net income",
         "capital": "Regulatory capital ratios. Dashed lines mark the well-capitalized minimums"
-                   + (": 10% total risk-based, 5% leverage." if F.get("trbc_last") is not None else ": 5% leverage."),
+                   + (": 10% total risk-based, 5% leverage" if any(v["value"] is not None for v in d["series"]["total_rbc_ratio"]) else ": 5% leverage")
+                   + (", and 9% leverage for quarters in the community bank leverage ratio framework." if F.get("cblr_quarters") else "."),
     }
     aria = {
         "texas": f"Line chart: {b} Texas ratio went from {p1(F['texas_first'])} in {F['first_quarter']} to {p1(F['texas_last'])} in {F['last_quarter']}.",

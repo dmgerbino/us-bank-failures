@@ -103,17 +103,28 @@ def run_checks(qs, failure):
         f"Last call report {qs[-1]['quarter']} ({last.isoformat()}), {gap} days before closing.")
 
     # Net income should explain the change in retained earnings, less dividends.
-    gaps = []
+    # Retained earnings should move with net income. Growing by less than income
+    # looks like dividends to a parent (recorded as info); growing by more, or
+    # falling by more than the loss, is unexplained (a warning in the data notes).
+    gaps, divs = [], []
+    m = lambda v: ("−" if v < 0 else "") + f"${abs(v)/1000:.1f} million"
     for p, q in zip(qs, qs[1:]):
         d_ret = n(q["raw"].get("EQUPTOT")) - n(p["raw"].get("EQUPTOT"))
         diff = d_ret - q["quarterly"]["NETINC"]
-        if abs(diff) > 1000:
-            m = lambda v: ("−" if v < 0 else "") + f"${abs(v)/1000:.1f} million"
-            gaps.append(f"In {q['quarter']}, retained earnings changed by {m(d_ret)} while net income was {m(q['quarterly']['NETINC'])}. "
-                        f"The call report doesn't explain the {m(abs(diff))} difference; it is usually a dividend, "
-                        f"an accounting change or a restatement")
+        if abs(diff) <= 1000:
+            continue
+        if diff < 0 and q["quarterly"]["NETINC"] > 0:
+            divs.append(q["quarter"])
+        else:
+            gaps.append(f"In {q['quarter']}, retained earnings changed by {m(d_ret)} while net income was "
+                        f"{m(q['quarterly']['NETINC'])}; the call report doesn't explain the {m(abs(diff))} difference")
+    if len(gaps) > 3:
+        gaps = gaps[:3] + [f"{len(gaps) - 3} more quarter(s) show similar gaps"]
     add("retained_vs_income", "warn" if gaps else "pass",
-        ". ".join(gaps) + "." if gaps else "Quarterly net income explains retained earnings within $1 million every quarter.")
+        ". ".join(gaps) + "." if gaps else "Net income explains the change in retained earnings, allowing for dividends.")
+    if divs:
+        add("dividends", "info", f"Retained earnings grew by less than net income in {len(divs)} quarter(s), "
+                                 f"consistent with dividends paid ({divs[0]} to {divs[-1]}).")
 
     bad = [q["quarter"] for q in qs
            if abs(n(q["raw"].get("DEPNIDOM")) + n(q["raw"].get("DEPIDOM")) - n(q["raw"].get("DEPDOM"))) > 5]
@@ -123,7 +134,9 @@ def run_checks(qs, failure):
 
     cb = [q["quarter"] for q in qs if q["cblr"]]
     add("cblr", "warn" if cb else "pass",
-        ("Community bank leverage ratio elected in " + ", ".join(cb) + "; risk-based ratios not reported, chart shows leverage only.")
+        (f"The bank used the community bank leverage ratio framework in {len(cb)} of {len(qs)} quarters "
+         f"({cb[0]} to {cb[-1]}). In those quarters it reports no risk-based ratios, and well capitalized "
+         f"means a leverage ratio above 9%, so the capital chart shows that line too.")
         if cb else "Risk-based capital ratios reported every quarter.")
 
     est = failure.get("assets_m")
@@ -183,6 +196,7 @@ def facts_from(qs, failure):
     f["texas_peak_quarter"] = qs[peak("texas_ratio")]["quarter"]
     f["nonaccrual_peak_m"] = max(s("nonaccrual_m"))
     f["nonaccrual_peak_quarter"] = qs[peak("nonaccrual_m")]["quarter"]
+    f["cblr_quarters"] = sum(1 for q in qs if q["cblr"])
     lev = s("leverage_ratio")
     below = next((i for i, v in enumerate(lev) if v is not None and v < 5), None)
     f["leverage_below_quarter"] = qs[below]["quarter"] if below is not None else None
@@ -211,7 +225,7 @@ def facts_from(qs, failure):
     return f
 
 
-SERIES = ["texas_ratio", "nonaccrual_m", "allowance_m", "reserve_coverage", "nim", "deposit_cost", "asset_yield",
+SERIES = ["cblr", "texas_ratio", "nonaccrual_m", "allowance_m", "reserve_coverage", "nim", "deposit_cost", "asset_yield",
           "brokered_share", "noninterest_share", "net_income_m", "provision_m", "leverage_ratio",
           "total_rbc_ratio", "equity_m", "assets_m", "loans_m", "deposits_m"]
 
@@ -250,7 +264,8 @@ def main():
                                                   "resolution", "failure_page", "press_release")},
         "prior_raw": rows[0],   # the quarter before the first charted one, for averages and YTD
         "quarters": qs,
-        "series": {k: [{"quarter": q["quarter"], "value": q["metrics"][k]} for q in qs] for k in SERIES},
+        "series": {k: [{"quarter": q["quarter"], "value": q["cblr"] if k == "cblr" else q["metrics"][k]} for q in qs]
+                   for k in SERIES},
         "facts": facts_from(qs, failure),
         "checks": run_checks(qs, failure),
         "sources": [

@@ -89,7 +89,7 @@ def main():
                 errors.append(f"{q['quarter']} {k}: data.json has {theirs}, recomputed {v if v is None else round(v, 3)}")
     for k, series in d["series"].items():
         for i, pt in enumerate(series):
-            if pt["value"] != qs[i]["metrics"][k]:
+            if pt["value"] != (qs[i]["cblr"] if k == "cblr" else qs[i]["metrics"][k]):
                 errors.append(f"series {k} {pt['quarter']} doesn't match the quarter's metric")
 
     # 2-3. narrative figures

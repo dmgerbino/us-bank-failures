@@ -338,6 +338,8 @@ __NOTES__
   barChart('c-income', { aria: C.income.aria, readout: C.income.readout, values: S.net_income_m, notes: notes('income') });
   var capSeries = [{ key: 'leverage_ratio', label: 'Tier 1 leverage', values: S.leverage_ratio, color: TXT }];
   var capThresh = [{ y: 5, label: '5% well capitalized, leverage', short: '5% leverage line' }];
+  // Banks in the community bank leverage ratio framework are well capitalized above 9% leverage.
+  if (S.cblr && S.cblr.some(Boolean)) capThresh.push({ y: 9, label: '9% community bank leverage minimum', short: '9% CBLR line' });
   if (S.total_rbc_ratio.some(function(v){ return v != null; })) {
     capSeries.unshift({ key: 'total_rbc_ratio', label: 'Total risk-based', values: S.total_rbc_ratio, color: SEC, w: 2.5 });
     capThresh.unshift({ y: 10, label: '10% well capitalized, total', short: '10% total line' });
