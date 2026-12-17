@@ -243,6 +243,7 @@ ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px
 a.it{border-left:4px solid var(--loss)}
 a.it:hover,a.it:focus-visible{border-color:var(--accent);border-left-color:var(--loss)}
 a.it:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a.it.rc,a.it.rc:hover,a.it.rc:focus-visible{border-left-color:var(--accent)}
 .nm{font-weight:650}
 a.it .nm{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .mt{color:var(--muted);font-size:.875rem}
@@ -309,6 +310,26 @@ t.addEventListener("change",function(){{a(t.checked);try{{localStorage.setItem("
 """
 
 
+def recap_section():
+    """A link to each year's recap page (recap/<year>/index.html), newest first."""
+    d = os.path.join(ROOT, "recap")
+    items = []
+    for y in sorted(os.listdir(d) if os.path.isdir(d) else [], reverse=True):
+        f = os.path.join(d, y, "index.html")
+        if not os.path.isfile(f):
+            continue
+        src = open(f, encoding="utf-8").read()
+        t = re.search(r"<title>(.*?)</title>", src, re.S)
+        m = re.search(r'<meta property="og:description" content="(.*?)"', src, re.S)
+        if not t:
+            continue
+        items.append(f'<li><a class="it rc" href="recap/{y}/"><span class="nm">{t.group(1).strip()}</span>'
+                     + (f'<span class="hl">{m.group(1).strip()}</span>' if m else "") + '</a></li>')
+    if not items:
+        return ""
+    return f'<section aria-label="Recap"><ul>{"".join(items)}</ul></section>'
+
+
 def build_index(rows):
     fails = load(FAILURES)
     years = sorted({f["closed"][:4] for f in fails}, reverse=True)
@@ -319,7 +340,7 @@ def build_index(rows):
     sections = [year_section(y, [f for f in fails if f["closed"].startswith(y)], rows, "") for y in years]
     body = (f"<h1>{SITE_TITLE}</h1><p class=\"sub\">Every U.S. bank closed by regulators, by year. "
             f"Each report charts the bank's last five years of call report data. Newest first.</p>"
-            + "".join(sections))
+            + recap_section() + "".join(sections))
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page(SITE_TITLE, SITE_DESC, SITE_URL, image, body, stamp))
     for y in years:
         os.makedirs(os.path.join(ROOT, y), exist_ok=True)

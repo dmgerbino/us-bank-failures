@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var t=null;try{t=localStorage.getItem("usbf-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 banking failures recap and 2027 watch</title>
+<meta name="claude:search" content="A report on the U.S. banks and credit unions that failed in 2025 and 2026: what each cost the insurance funds, the warning signs they shared, and how many banks and credit unions fit that profile heading into 2027. Dark page with bar charts, a stacked bar for credit union closures and forced mergers, and a stressor table. No live institutions are named.">
+<meta name="description" content="9 banks and 15 credit unions failed in 2025 and 2026. 50 banks and 17 credit unions share the profile of the ones that failed.">
+<meta name="author" content="David Gerbino">
+<meta property="article:author" content="David Gerbino">
+<meta property="article:published_time" content="2026-12-17T12:00:00-05:00">
+<meta property="article:modified_time" content="2026-12-17T12:00:00-05:00">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="U.S. Bank Failures">
+<meta property="og:title" content="2026 banking failures recap and 2027 watch">
+<meta property="og:description" content="9 banks and 15 credit unions failed in 2025 and 2026. 50 banks and 17 credit unions share the profile of the ones that failed.">
+<meta property="og:url" content="https://dmgerbino.github.io/us-bank-failures/recap/2026/">
+<meta property="og:image" content="https://dmgerbino.github.io/us-bank-failures/recap/2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Recap card: bank and credit union failures in 2025 and 2026 and the number of banks that fit the failure profile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 banking failures recap and 2027 watch">
+<meta name="twitter:description" content="9 banks and 15 credit unions failed in 2025 and 2026. 50 banks and 17 credit unions share the profile of the ones that failed.">
+<meta name="twitter:image" content="https://dmgerbino.github.io/us-bank-failures/recap/2026/og.png">
+<link rel="canonical" href="https://dmgerbino.github.io/us-bank-failures/recap/2026/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Dark is the default; light applies only when the reader picks it. */
+:root {
+  font-size: 16px;
+  --color-base:#000000; --color-surface:#0D0D0D; --color-border:#1F1F1F;
+  --color-secondary:#5B9BD5; --color-secondary-lt:#0A1520;
+  --color-accent:#FF6B52; --color-accent-lt:#1A0A08;
+  --color-text:#F0EDEA; --color-text-muted:#888580;
+  --color-warning:#F5A623; --color-warning-lt:#120A00;
+  --grid:#161616; --toggle-track:#1F1F1F; --toggle-knob:#F0EDEA;
+  --space-xs:8px; --space-sm:16px; --space-md:24px; --space-lg:32px; --space-xl:48px; --space-2xl:64px;
+  --sans:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --color-base:#F7F6F3; --color-surface:#FFFFFF; --color-border:#E2DFD8;
+  --color-secondary:#2C4A6E; --color-secondary-lt:#EDF2F9;
+  --color-accent:#C8412D; --color-accent-lt:#FDECEA;
+  --color-text:#1A1918; --color-text-muted:#5C5750;
+  --color-warning:#7A4F00; --color-warning-lt:#FFF4DC;
+  --grid:#ECE9E3; --toggle-track:#E2DFD8; --toggle-knob:#FFFFFF;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+html { background: var(--color-base); }
+body {
+  margin: 0; background: var(--color-base); color: var(--color-text);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.page { max-width: 760px; margin: 0 auto; padding: var(--space-md) var(--space-sm) var(--space-2xl); }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-md); }
+.byline { font-size: .875rem; color: var(--color-text-muted); }
+.theme { display: flex; align-items: center; gap: var(--space-xs); font-size: .875rem; color: var(--color-text-muted); }
+.toggle { position: relative; display: inline-block; width: 52px; height: 28px; cursor: pointer; flex: none; }
+.toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.toggle-track { position: absolute; inset: 0; border-radius: 14px; background: var(--toggle-track); border: 1px solid var(--color-border); }
+.toggle-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--toggle-knob); border: 1px solid var(--color-border); transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
+.toggle input:checked + .toggle-track::after { transform: translateX(24px); }
+.toggle input:focus-visible + .toggle-track { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.953rem, 6vw, 3.052rem); }
+h2 { font-size: 1.563rem; }
+.dek { font-size: 1.25rem; line-height: 1.45; color: var(--color-text-muted); margin: var(--space-sm) 0 0; max-width: 62ch; }
+section { padding-top: var(--space-xl); }
+section p { max-width: 64ch; margin: var(--space-sm) 0 0; }
+figure { margin: var(--space-md) 0 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: var(--space-sm) var(--space-sm) var(--space-xs); }
+figcaption { font-size: .875rem; color: var(--color-text-muted); padding-bottom: var(--space-xs); }
+.chart { width: 100%; min-height: 240px; touch-action: pan-y; }
+.chart svg { display: block; }
+.readout { font-size: .875rem; color: var(--color-text-muted); min-height: 1.5em; margin: 0; padding-top: var(--space-xs); border-top: 1px solid var(--color-border); }
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--color-text-muted); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .zero { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .threshold { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .note-line { stroke: var(--color-text-muted); stroke-width: 1; }
+svg .note { fill: var(--color-text); }
+/* A halo in the chart's background colour keeps labels readable where a line passes behind them. */
+svg .note, svg .th-label { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
+svg .rule { stroke: var(--color-text-muted); stroke-width: 1; }
+.hero figure { margin-top: var(--space-lg); }
+.split { margin-top: var(--space-sm); }
+.split-row + .split-row { margin-top: var(--space-md); }
+.split-title { font-size: .875rem; color: var(--color-text-muted); margin: 0 0 var(--space-xs); }
+.bar { display: flex; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid var(--color-border); }
+.seg.keep { background: var(--color-secondary); }
+.seg.lose { background: var(--color-accent); }
+.seg.hatch { background: repeating-linear-gradient(135deg, var(--color-accent) 0 2px, transparent 2px 8px); }
+.seg.dim { background: var(--color-accent); opacity: .35; }
+.legend { display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-xs); font-size: .875rem; }
+.legend div { color: var(--color-text-muted); }
+.legend strong { display: block; font-size: 1rem; color: var(--color-text); font-weight: 600; }
+.legend .right { text-align: right; }
+ol.timeline { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-left: 2px solid var(--color-border); }
+ol.timeline li { position: relative; padding: 0 0 var(--space-sm) var(--space-md); max-width: 64ch; }
+ol.timeline li::before { content: ''; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+ol.timeline time { display: block; font-size: .875rem; color: var(--color-text-muted); }
+table.data { width: 100%; border-collapse: collapse; font-size: .875rem; margin-top: var(--space-sm); }
+table.data th, table.data td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+details.tbl { margin-top: var(--space-xs); font-size: .875rem; }
+details.tbl summary { cursor: pointer; color: var(--color-secondary); }
+.tbl-wrap { overflow-x: auto; }
+footer { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-text-muted); }
+footer h2 { font-family: var(--sans); font-size: 1rem; color: var(--color-text); font-weight: 600; }
+footer p, footer ul { max-width: 68ch; margin: var(--space-xs) 0 var(--space-md); }
+footer ul { padding-left: var(--space-sm); }
+footer li + li { margin-top: var(--space-xs); }
+
+.kicker { font-size: .875rem; color: var(--color-text-muted); letter-spacing: .02em; margin: 0 0 var(--space-xs); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-sm); margin-top: var(--space-lg); }
+.stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: var(--space-sm); }
+.stat strong { display: block; font-size: 1.953rem; line-height: 1.1; font-weight: 600; }
+.stat span { display: block; font-size: .875rem; color: var(--color-text-muted); margin-top: 4px; }
+.stat.accent strong { color: var(--color-accent); } .stat.blue strong { color: var(--color-secondary); }
+.hbars { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-xs) 0; }
+.hb-l { display: flex; justify-content: space-between; gap: var(--space-sm); font-size: .875rem; }
+.hb-l span { color: var(--color-text); } .hb-l strong { font-weight: 600; white-space: nowrap; }
+.hb-l .arrow { color: var(--color-text-muted); font-weight: 400; }
+.hb-t { height: 16px; background: var(--grid); border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.hb-t.thin { height: 8px; margin-top: 3px; }
+.hb-f { height: 100%; border-radius: 3px; } .hb-f.prev { background: var(--color-text-muted); opacity: .55; }
+.hb-n { font-size: .8125rem; color: var(--color-text-muted); margin-top: 4px; }
+.sbars { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xs) 0; }
+.sb-l { display: flex; justify-content: space-between; font-size: .875rem; }
+.sb-l strong { font-weight: 600; }
+.sb-t { display: flex; height: 40px; border-radius: 4px; overflow: hidden; margin-top: 4px; min-width: 40%; }
+.seg { display: flex; align-items: center; justify-content: center; font-weight: 600; color: #000; font-size: .875rem; }
+.seg.closure, .sw.closure { background: var(--color-accent); } .seg.merger, .sw.merger { background: var(--color-warning); }
+.key { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); font-size: .8125rem; color: var(--color-text-muted); margin-top: var(--space-xs); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+table.matrix { border-collapse: collapse; font-size: .8125rem; width: 100%; }
+table.matrix th, table.matrix td { border-bottom: 1px solid var(--color-border); padding: 6px 4px; text-align: center; }
+table.matrix { table-layout: fixed; } table.matrix tr.name th { text-align: left; font-weight: 500; border-bottom: none; padding: 10px 0 0; }
+table.matrix tr.name + tr td { padding-top: 2px; }
+table.matrix thead th { vertical-align: bottom; font-weight: 500; color: var(--color-text-muted); }
+table.matrix thead th { font-size: .75rem; padding: 4px 1px; } table.matrix thead th span { display: inline-block; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+.dot.full { background: var(--color-accent); } .dot.half { border: 2px solid var(--color-accent); width: 12px; height: 12px; }
+.dot.fraud { background: var(--color-warning); }
+ul.lessons { list-style: none; padding: 0; margin: var(--space-sm) 0 0; }
+ul.lessons li { padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-border); max-width: 64ch; }
+ul.lessons time { font-size: .8125rem; color: var(--color-text-muted); margin-right: 4px; }
+.callout { margin-top: var(--space-md); padding: var(--space-sm); border-left: 4px solid var(--color-secondary); background: var(--color-secondary-lt); border-radius: 4px; max-width: 64ch; }
+.callout.warn { border-left-color: var(--color-warning); background: var(--color-warning-lt); }
+table.data td.wrap { white-space: normal; text-align: left; min-width: 12em; }
+.big { font-size: clamp(3rem, 14vw, 5rem); font-weight: 600; line-height: 1; color: var(--color-accent); font-family: var(--sans); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2026 banking failures recap and 2027 watch", "description": "9 banks and 15 credit unions failed in 2025 and 2026. 50 banks and 17 credit unions share the profile of the ones that failed.", "datePublished": "2026-12-17T12:00:00-05:00", "dateModified": "2026-12-17T12:00:00-05:00", "url": "https://dmgerbino.github.io/us-bank-failures/recap/2026/", "image": "https://dmgerbino.github.io/us-bank-failures/recap/2026/og.png", "author": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}}</script>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="byline"><a href="../../">U.S. Bank Failures</a> · By David Gerbino</div>
+  <div class="theme"><span id="theme-label" aria-live="polite">Dark mode</span>
+    <label class="toggle" for="theme-toggle"><input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked><span class="toggle-track"></span></label></div>
+</header>
+<main>
+<section class="hero" style="padding-top:0">
+  <p class="kicker">Recap of 2025 and 2026 · Watch for 2027 · Call reports as of September 30, 2026</p>
+  <h1>9 banks and 15 credit unions failed in 2025 and 2026. 50 banks and 17 credit unions share the profile of the ones that failed.</h1>
+  <p class="dek">Banks that failed held $7.5 billion in assets and are expected to cost the FDIC&#x27;s insurance fund $2.1 billion. Credit union failures are expected to cost the NCUA&#x27;s fund $127.4 million. Most failures gave the same warnings in their call reports, and 50 banks and 17 credit unions give several of them today.</p>
+  <div class="stats">
+    <div class="stat accent"><strong>9</strong><span>bank failures, 2 in 2025 and 7 in 2026</span></div>
+    <div class="stat accent"><strong>$2.1B</strong><span>estimated cost to the FDIC's Deposit Insurance Fund</span></div>
+    <div class="stat"><strong>15</strong><span>credit unions closed or forced to merge</span></div>
+    <div class="stat"><strong>$127.4M</strong><span>estimated cost to the NCUA's Share Insurance Fund</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>One bank was most of the bill</h2>
+  <p>United Fidelity alone held $5.9 billion of the $7.5 billion in failed bank assets, and its estimated $1.8 billion cost is most of the FDIC's total. Cost as a share of assets makes the banks comparable: the FDIC expects to lose more than 30 cents of every dollar at 4 of them.</p>
+  <figure><figcaption>Estimated cost to the FDIC's insurance fund as a share of the bank's assets. Each name links to that bank's report.</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2025/pulaski-savings-bank/">Pulaski Savings Bank</a></span><strong>64%</strong></div><div class="hb-t"><div class="hb-f" style="width:100.0%;background:var(--color-accent)"></div></div><div class="hb-n">Jan 17, 2025 · $49.5 million in assets · $31.6 million estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/">Community Bank and Trust - West Georgia</a></span><strong>32%</strong></div><div class="hb-t"><div class="hb-f" style="width:49.9%;background:var(--color-accent)"></div></div><div class="hb-n">May 1, 2026 · $305.7 million in assets · $97.3 million estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2026/kentland-federal-savings-and-loan-association/">Kentland Federal Savings and Loan Association</a></span><strong>32%</strong></div><div class="hb-t"><div class="hb-f" style="width:49.5%;background:var(--color-accent)"></div></div><div class="hb-n">Jul 10, 2026 · $3.8 million in assets · $1.2 million estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/">United Fidelity Bank, fsb</a></span><strong>31%</strong></div><div class="hb-t"><div class="hb-f" style="width:48.5%;background:var(--color-accent)"></div></div><div class="hb-n">Nov 27, 2026 · $5.9 billion in assets · $1.8 billion estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2025/santa-anna-national-bank/">The Santa Anna National Bank</a></span><strong>16%</strong></div><div class="hb-t"><div class="hb-f" style="width:25.3%;background:var(--color-accent)"></div></div><div class="hb-n">Jun 27, 2025 · $76.9 million in assets · $12.4 million estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/">Nano Banc</a></span><strong>15%</strong></div><div class="hb-t"><div class="hb-f" style="width:24.3%;background:var(--color-accent)"></div></div><div class="hb-n">Sep 25, 2026 · $736.2 million in assets · $114.1 million estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2026/tioga-franklin-savings-bank/">Tioga-Franklin Savings Bank</a></span><strong>8%</strong></div><div class="hb-t"><div class="hb-f" style="width:12.4%;background:var(--color-accent)"></div></div><div class="hb-n">Aug 21, 2026 · $68.4 million in assets · $5.4 million estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2026/small-business-bank/">Small Business Bank</a></span><strong>8%</strong></div><div class="hb-t"><div class="hb-f" style="width:12.2%;background:var(--color-accent)"></div></div><div class="hb-n">Jul 17, 2026 · $72.9 million in assets · $5.7 million estimated cost</div></div>
+<div class="hb"><div class="hb-l"><span><a href="https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/">Metropolitan Capital Bank &amp; Trust</a></span><strong>7%</strong></div><div class="hb-t"><div class="hb-f" style="width:11.2%;background:var(--color-accent)"></div></div><div class="hb-n">Jan 30, 2026 · $261.2 million in assets · $18.6 million estimated cost</div></div>
+</div></figure>
+</section>
+
+<section>
+  <h2>Credit unions mostly failed small, and one failed big</h2>
+  <p>We count a credit union as failed when the NCUA closed it, or arranged its merger into a healthier credit union with money from the Share Insurance Fund. Ordinary voluntary mergers don't count. Closures and forced mergers end the same way for members, so they share one bar.</p>
+  <figure><figcaption>Credit unions resolved each year, by how the NCUA resolved them</figcaption><div class="sbars"><div class="sb"><div class="sb-l"><span>2025</span><strong>9 resolved</strong></div><div class="sb-t" style="width:100%"><div class="seg closure" style="flex:5">5</div><div class="seg merger" style="flex:4">4</div></div><div class="hb-n">$19.9 million estimated cost to the Share Insurance Fund</div></div><div class="sb"><div class="sb-l"><span>2026</span><strong>6 resolved</strong></div><div class="sb-t" style="width:67%"><div class="seg closure" style="flex:4">4</div><div class="seg merger" style="flex:2">2</div></div><div class="hb-n">$107.5 million estimated cost to the Share Insurance Fund</div></div><div class="key"><span><i class="sw closure"></i>Closed (liquidated)</span><span><i class="sw merger"></i>Forced merger</span></div></div></figure>
+  <p>Jackson Area Federal Credit Union, closed on September 30, 2026, accounts for $97.0 million of the $107.5 million expected 2026 cost; the inspector general's material loss review is still to come. Forced mergers often get no press release, so any from October to December 2026 will show up only in the inspector general's next report.</p>
+</section>
+
+<section>
+  <h2>Every failure was different, and most gave the same warnings</h2>
+  <p>Each bank failed its own way. One line each, from the regulators' findings and each bank's report:</p>
+  <ul class="lessons"><li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2025/pulaski-savings-bank/">Pulaski Savings Bank</a></strong> <time>Jan 17, 2025</time> Strong capital and almost no problem loans to the end; deposits it never recorded left a hole regulators found only after closing.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2025/santa-anna-national-bank/">The Santa Anna National Bank</a></strong> <time>Jun 27, 2025</time> A profit every quarter for five years, while a breakdown in controls let fraud spread through its loans.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/">Metropolitan Capital Bank &amp; Trust</a></strong> <time>Jan 30, 2026</time> Business loans went bad in 2024, and two years of losses pushed its equity below zero.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/">Community Bank and Trust - West Georgia</a></strong> <time>May 1, 2026</time> It tripled in size in four years, and the loans it added went bad faster than it grew.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2026/kentland-federal-savings-and-loan-association/">Kentland Federal Savings and Loan Association</a></strong> <time>Jul 10, 2026</time> Too small for its income to cover its costs, it lost a little money almost every quarter until capital ran out.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2026/small-business-bank/">Small Business Bank</a></strong> <time>Jul 17, 2026</time> No bad-loan crisis; four straight years of operating losses used up its capital.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2026/tioga-franklin-savings-bank/">Tioga-Franklin Savings Bank</a></strong> <time>Aug 21, 2026</time> A mortgage expansion added costs its earnings couldn&#x27;t cover, and no investor stepped in.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/">Nano Banc</a></strong> <time>Sep 25, 2026</time> Problem loans reached a quarter of its book while brokered money replaced free deposits.</li>
+<li><strong><a href="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/">United Fidelity Bank, fsb</a></strong> <time>Nov 27, 2026</time> It paid more for deposits than it earned for three years, then problem loans jumped in one quarter.</li></ul>
+  <p>Lined up against the same lenses, the pattern shows. At its last call report, 8 of the 9 banks were losing money or spending as much as they earned, 7 had problem loans at or above half their cushion, and 6 were paying half or more of their interest income to depositors and lenders. The two brought down by fraud and missing records looked sound where it counts: Santa Anna tripped no lens, and Pulaski showed strong capital and almost no problem loans. Ratios can't see those causes.</p>
+  <figure><figcaption>Which lenses each failed bank tripped in its call reports</figcaption><div class="tbl-wrap"><table class="matrix"><thead><tr><th><span>Losses</span></th><th><span>Texas ratio</span></th><th><span>Squeeze</span></th><th><span>Concen&shy;tration</span></th><th><span>CRE</span></th><th><span>Funding</span></th><th><span>Securities</span></th><th><span>Fraud, records</span></th></tr></thead><tbody>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2025/pulaski-savings-bank/">Pulaski Savings Bank</a></th></tr><tr><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td></td><td></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td></td><td></td><td><i class="dot fraud" role="img" aria-label="found by regulators"></i></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2025/santa-anna-national-bank/">The Santa Anna National Bank</a></th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><i class="dot fraud" role="img" aria-label="found by regulators"></i></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2026/metropolitan-capital-bank-and-trust/">Metropolitan Capital Bank &amp; Trust</a></th></tr><tr><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2026/community-bank-and-trust-west-georgia/">Community Bank and Trust - West Georgia</a></th></tr><tr><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td></td><td></td><td></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2026/kentland-federal-savings-and-loan-association/">Kentland Federal Savings and Loan Association</a></th></tr><tr><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td></td><td></td><td></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2026/small-business-bank/">Small Business Bank</a></th></tr><tr><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td></td><td></td><td></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2026/tioga-franklin-savings-bank/">Tioga-Franklin Savings Bank</a></th></tr><tr><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td></td><td></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2026/nano-banc/">Nano Banc</a></th></tr><tr><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td></td><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td></td></tr>
+<tr class="name"><th colspan="8"><a href="https://dmgerbino.github.io/us-bank-failures/2026/united-fidelity-bank/">United Fidelity Bank, fsb</a></th></tr><tr><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot half" role="img" aria-label="tripped by the last report"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td><i class="dot full" role="img" aria-label="tripped a year before failing"></i></td><td></td><td></td></tr>
+</tbody></table></div><div class="key"><span><i class="dot full"></i>Tripped a year before failing</span><span><i class="dot half"></i>Tripped by the last call report</span><span><i class="dot fraud"></i>Found by regulators, not in the data</span></div></figure>
+  <p>The credit unions point the same way. Apart from Jackson Area, whose cause is still under review, the inspector general tied the two largest losses, at Unilever and Aldersgate, to fraud by insiders, and a third at Copper & Glass. Most of the rest came down to poor records, weak controls and steady losses.</p>
+  <details class="tbl"><summary>All 15 credit unions, with the inspector general's stated cause</summary>
+  <div class="tbl-wrap"><table class="data"><thead><tr><th>Credit union</th><th>Date</th><th>How</th><th>Est. fund cost</th><th>Cause</th></tr></thead><tbody><tr><td>Total Community Action FCU</td><td>Mar 18, 2025</td><td>Forced merger</td><td>$5,380</td><td class="wrap"><a href="https://www.oversight.gov/sites/default/files/documents/reports/2025-05/NCUA%20OIG%20Semiannual%20Report%20October%201%2C%202024-March%2031%2C%202025_Final_508.pdf">Weak leadership, high delinquencies and loan losses, and inaccurate books</a></td></tr>
+<tr><td>Unilever FCU</td><td>Apr 30, 2025</td><td>Closed</td><td>$8.4 million</td><td class="wrap"><a href="https://ncua.gov/newsroom/press-release/2025/unilever-federal-credit-union-closes">Two employees hid borrowings to conceal fraud</a></td></tr>
+<tr><td>Eastern Kentucky FCU</td><td>Jun 5, 2025</td><td>Forced merger</td><td>$1.5 million</td><td class="wrap"><a href="https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf">Management didn&#x27;t follow up on or know its loan book</a></td></tr>
+<tr><td>Soul Community FCU</td><td>Jun 20, 2025</td><td>Closed</td><td>$91,425</td><td class="wrap"><a href="https://ncua.gov/newsroom/press-release/2025/soul-community-federal-credit-union-closes">Insolvent and run in an unsafe and unsound manner</a></td></tr>
+<tr><td>Butler Heritage FCU</td><td>Jun 30, 2025</td><td>Closed</td><td>$192,525</td><td class="wrap"><a href="https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf">Continued losses and gaps in records, Bank Secrecy Act and IT compliance</a></td></tr>
+<tr><td>Aldersgate FCU</td><td>Jul 1, 2025</td><td>Closed</td><td>$8.0 million</td><td class="wrap"><a href="https://ncua.gov/newsroom/press-release/2025/aldersgate-federal-credit-union-closes">Management&#x27;s fraud across loans and share accounts</a></td></tr>
+<tr><td>Members First of Maryland FCU</td><td>Aug 29, 2025</td><td>Closed</td><td>$230,520</td><td class="wrap"><a href="https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf">Poor records, weak earnings, high expenses and falling net worth</a></td></tr>
+<tr><td>Team Financial FCU</td><td>Dec 23, 2025</td><td>Forced merger</td><td>$699,321</td><td class="wrap"><a href="https://ncua.gov/files/oig/semiannual-report-congress-march-2026.pdf">Wide operational and financial failures left it insolvent</a></td></tr>
+<tr><td>Teamsters Local 92 FCU</td><td>Dec 29, 2025</td><td>Forced merger</td><td>$787,148</td><td class="wrap"><a href="https://ncua.gov/files/oig/semiannual-report-congress-march-2026.pdf">Persistent recordkeeping and internal control failures</a></td></tr>
+<tr><td>North Bay CU</td><td>Mar 2, 2026</td><td>Forced merger</td><td>$4.2 million</td><td class="wrap"><a href="https://ncua.gov/files/oig/semiannual-report-congress-march-2026.pdf">Growth into higher-risk lines, including marijuana-related businesses and fintechs</a></td></tr>
+<tr><td>Copper &amp; Glass FCU</td><td>Apr 1, 2026</td><td>Closed</td><td>$2.9 million</td><td class="wrap"><a href="https://ncua.gov/newsroom/press-release/2026/copper-glass-closes-omega-federal-credit-union-assumes-loans-assets-shares">Weak controls let insider fraud make it insolvent</a></td></tr>
+<tr><td>Noteworthy FCU</td><td>Apr 21, 2026</td><td>Forced merger</td><td>$275,000</td><td class="wrap"><a href="https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf">Not yet stated by the inspector general</a></td></tr>
+<tr><td>People Trust Community FCU</td><td>Apr 30, 2026</td><td>Closed</td><td>$3.0 million</td><td class="wrap"><a href="https://ncua.gov/newsroom/press-release/2026/people-trust-community-federal-credit-union-closes">Insolvent and run in an unsafe and unsound manner</a></td></tr>
+<tr><td>African Diaspora FCU</td><td>Aug 6, 2026</td><td>Closed</td><td>$152,877</td><td class="wrap"><a href="https://ncua.gov/newsroom/press-release/2026/african-diaspora-federal-credit-union-closes">Insolvent about a year after it was chartered</a></td></tr>
+<tr><td>Jackson Area FCU</td><td>Sep 30, 2026</td><td>Closed</td><td>$97.0 million</td><td class="wrap"><a href="https://ncua.gov/newsroom/press-release/2026/jackson-area-federal-credit-union-closes-five-star-credit-union-assumes-members-and-shares">Insolvent with numerous violations; a material loss review is under way</a></td></tr></tbody></table></div></details>
+</section>
+
+<section>
+  <h2>Eight lenses, seven of them taught by a failure</h2>
+  <p>Each lens turns a lesson into a test any bank's call report can answer. A bank trips a lens when it crosses the line below. The thresholds are ours, set with these failures in view.</p>
+  <div class="tbl-wrap"><table class="data"><thead><tr><th>Lens</th><th>Trips when</th><th>Lesson from</th></tr></thead><tbody><tr><td>Costs outrun revenue</td><td class="wrap">A year-to-date loss, or an efficiency ratio at or above 100%</td><td class="wrap">Small Business Bank, Kentland Federal and Tioga-Franklin; also the earnings reports</td></tr>
+<tr><td>Texas ratio</td><td class="wrap">Problem loans and foreclosed property at or above 50% of tangible equity plus reserves</td><td class="wrap">Metropolitan Capital, Community Bank and Trust - West Georgia and Nano Banc</td></tr>
+<tr><td>Funding squeeze</td><td class="wrap">Interest expense at or above half of interest income</td><td class="wrap">United Fidelity, which paid more for deposits than it earned</td></tr>
+<tr><td>Loan concentration</td><td class="wrap">Any loan type at or above 400% of capital, or construction loans at or above 100%</td><td class="wrap">Kentland Federal, Tioga-Franklin and Pulaski Savings</td></tr>
+<tr><td>Commercial real estate</td><td class="wrap">Construction, multifamily and non-owner-occupied commercial property loans at or above 300% of capital</td><td class="wrap">Community Bank and Trust - West Georgia, Nano Banc and United Fidelity</td></tr>
+<tr><td>Flight-prone deposits</td><td class="wrap">Uninsured deposits at or above 50%, or brokered deposits at or above 20%, of deposits</td><td class="wrap">Nano Banc and Metropolitan Capital, which leaned on brokered money</td></tr>
+<tr><td>Unrealized losses</td><td class="wrap">Unrealized losses on securities at or above 50% of tier 1 capital</td><td class="wrap">Metropolitan Capital, where it reflected capital near zero</td></tr>
+<tr><td>Loans to nonbank lenders</td><td class="wrap">Loans to nondepository financial institutions at or above 50% of capital</td><td class="wrap">None of the failed banks; it is the exposure <a href="https://ndfi-tracker.com">ndfi-tracker.com</a> follows at the largest banks, added because it is growing</td></tr></tbody></table></div>
+  <p>We also give each bank a CAMELS-style score from 1 (strongest) to 5 (weakest) for capital, asset quality, management, earnings, liquidity and sensitivity to rates. It is our proxy from public data, not the regulators' rating, which is confidential. Management can't be read from a call report, so it is stood in for by the efficiency ratio.</p>
+</section>
+
+<section>
+  <h2>A year early, the profile caught 6 of the 7 banks that failed in 2026</h2>
+  <p>A bank fits the profile when it trips three or more lenses and scores 4 or 5 on the proxy. In the September 30, 2025 call reports, 75 of 4,452 banks fit it. 6 of them failed by December 2026. Of the other 4,377 banks, 1 failed.</p>
+  <div class="stats">
+    <div class="stat accent"><strong>8%</strong><span>of banks in the profile failed within 15 months</span></div>
+    <div class="stat"><strong>0.02%</strong><span>of all other banks failed</span></div>
+  </div>
+  <p class="callout warn">The thresholds were chosen after seeing these failures, so this is a check that the lenses describe what happened, not proof they predict. Most banks in the profile did not fail, and fraud slips past every lens.</p>
+</section>
+
+<section>
+  <h2>50 banks fit the profile going into 2027, down from 75</h2>
+  <p>We ran every lens across all 4,283 banks in the September 30, 2026 call reports, leaving out the one that has since failed. We publish counts only and name no bank. Together the 50 hold $39.6 billion in assets, and none is larger than $10 billion.</p>
+  <div class="big">50</div>
+  <figure><figcaption>Banks in the profile, by size</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>Under $100 million</span><strong>10</strong></div><div class="hb-t"><div class="hb-f" style="width:30.3%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>$100 million to $1 billion</span><strong>33</strong></div><div class="hb-t"><div class="hb-f" style="width:100.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>$1 billion to $10 billion</span><strong>7</strong></div><div class="hb-t"><div class="hb-f" style="width:21.2%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Over $10 billion</span><strong>0</strong></div><div class="hb-t"><div class="hb-f" style="width:0.6%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <figure><figcaption>How many of the 50 trip each lens</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>Costs outrun revenue</span><strong>42 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:84.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Texas ratio</span><strong>9 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:18.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Funding squeeze</span><strong>21 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:42.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Loan concentration</span><strong>35 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:70.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Commercial real estate</span><strong>21 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:42.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Flight-prone deposits</span><strong>21 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:42.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Unrealized losses</span><strong>13 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:26.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Loans to nonbank lenders</span><strong>3 of 50</strong></div><div class="hb-t"><div class="hb-f" style="width:6.0%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <p>Losing money is the most common trait, as it was among the banks that failed. Unrealized securities losses are the lens that grew most in a year.</p>
+  <figure><figcaption>Banks tripping each lens, September 30, 2025 (gray) to September 30, 2026 (blue)</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>Costs outrun revenue</span><strong>251 <span class="arrow">to</span> 191</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:33.6%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:25.6%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Texas ratio</span><strong>29 <span class="arrow">to</span> 39</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:3.9%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:5.2%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Funding squeeze</span><strong>286 <span class="arrow">to</span> 133</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:38.3%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:17.8%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Loan concentration</span><strong>747 <span class="arrow">to</span> 721</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:100.0%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:96.5%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Commercial real estate</span><strong>392 <span class="arrow">to</span> 357</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:52.5%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:47.8%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Flight-prone deposits</span><strong>467 <span class="arrow">to</span> 404</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:62.5%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:54.1%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Unrealized losses</span><strong>75 <span class="arrow">to</span> 164</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:10.0%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:22.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Loans to nonbank lenders</span><strong>71 <span class="arrow">to</span> 80</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:9.5%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:10.7%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <figure><figcaption>All banks by number of lenses tripped, September 30, 2025 (gray) to September 30, 2026 (blue)</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>No flags</span><strong>2,829 <span class="arrow">to</span> 2,745</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:100.0%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:97.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>One flag</span><strong>1,105 <span class="arrow">to</span> 1,099</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:39.1%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:38.8%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Two flags</span><strong>379 <span class="arrow">to</span> 346</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:13.4%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:12.2%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Three or more</span><strong>139 <span class="arrow">to</span> 93</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:4.9%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:3.3%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <figure><figcaption>All banks by CAMELS-style proxy score, September 30, 2025 (gray) to September 30, 2026 (blue)</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>Score 1</span><strong>1,773 <span class="arrow">to</span> 1,525</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:87.3%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:75.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Score 2</span><strong>1,976 <span class="arrow">to</span> 2,032</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:97.2%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:100.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Score 3</span><strong>385 <span class="arrow">to</span> 463</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:18.9%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:22.8%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Score 4</span><strong>318 <span class="arrow">to</span> 263</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:15.6%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:12.9%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Score 5</span><strong>0 <span class="arrow">to</span> 0</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:0.0%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:0.0%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <p>The proxy is stricter than examiners: it puts 263 banks at a 4 or worse, more than six times the 39 banks on the FDIC's problem bank list at September 30. Read it as a screen for where to look, not a rating.</p>
+</section>
+
+<section>
+  <h2>17 credit unions fit the profile going into 2027, down from 24</h2>
+  <p>We ran the same lenses across all 4,271 credit unions in the NCUA's September 30, 2026 call reports. As with banks, we publish counts only and name no credit union. Together the 17 hold $8.6 billion in assets, and 11 of them are under $100 million.</p>
+  <div class="big">17</div>
+  <figure><figcaption>Credit unions in the profile, by size</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>Under $100 million</span><strong>11</strong></div><div class="hb-t"><div class="hb-f" style="width:100.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>$100 million to $1 billion</span><strong>3</strong></div><div class="hb-t"><div class="hb-f" style="width:27.3%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>$1 billion to $10 billion</span><strong>3</strong></div><div class="hb-t"><div class="hb-f" style="width:27.3%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Over $10 billion</span><strong>0</strong></div><div class="hb-t"><div class="hb-f" style="width:0.6%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <figure><figcaption>How many of the 17 trip each lens</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>Costs outrun revenue</span><strong>16 of 17</strong></div><div class="hb-t"><div class="hb-f" style="width:94.1%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Loan concentration</span><strong>15 of 17</strong></div><div class="hb-t"><div class="hb-f" style="width:88.2%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Funding squeeze</span><strong>10 of 17</strong></div><div class="hb-t"><div class="hb-f" style="width:58.8%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Texas ratio</span><strong>6 of 17</strong></div><div class="hb-t"><div class="hb-f" style="width:35.3%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Unrealized losses</span><strong>6 of 17</strong></div><div class="hb-t"><div class="hb-f" style="width:35.3%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Commercial real estate</span><strong>2 of 17</strong></div><div class="hb-t"><div class="hb-f" style="width:11.8%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Flight-prone deposits</span><strong>0 of 17</strong></div><div class="hb-t"><div class="hb-f" style="width:0.6%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <p>Losing money and a lopsided loan book go together here: in 13 of the 17, auto loans or first mortgages run past four times net worth.</p>
+  <figure><figcaption>Credit unions tripping each lens, September 30, 2025 (gray) to September 30, 2026 (blue)</figcaption><div class="hbars">
+<div class="hb"><div class="hb-l"><span>Costs outrun revenue</span><strong>542 <span class="arrow">to</span> 528</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:100.0%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:97.4%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Loan concentration</span><strong>474 <span class="arrow">to</span> 419</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:87.5%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:77.3%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Funding squeeze</span><strong>137 <span class="arrow">to</span> 103</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:25.3%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:19.0%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Texas ratio</span><strong>25 <span class="arrow">to</span> 17</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:4.6%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:3.1%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Unrealized losses</span><strong>13 <span class="arrow">to</span> 25</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:2.4%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:4.6%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Commercial real estate</span><strong>21 <span class="arrow">to</span> 22</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:3.9%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:4.1%;background:var(--color-secondary)"></div></div></div>
+<div class="hb"><div class="hb-l"><span>Flight-prone deposits</span><strong>6 <span class="arrow">to</span> 3</strong></div><div class="hb-t thin"><div class="hb-f prev" style="width:1.1%"></div></div><div class="hb-t thin"><div class="hb-f" style="width:0.6%;background:var(--color-secondary)"></div></div></div>
+</div></figure>
+  <p>The backtest works the same way. Of the 24 credit unions in the profile a year ago, 3 have since been closed or merged by the NCUA, against 5 of the other 4,395.</p>
+  <div class="stats">
+    <div class="stat accent"><strong>12.5%</strong><span>of credit unions in the profile failed within 15 months</span></div>
+    <div class="stat"><strong>0.11%</strong><span>of all other credit unions failed</span></div>
+  </div>
+  <p class="callout warn">The lenses missed the biggest loss. Jackson Area Federal Credit Union tripped none of them a year before it closed, much like Santa Anna National on the bank side: its problems did not show in the call reports. Three of the other four misses were losing money but tripped no other lens.</p>
+</section>
+</main>
+
+<footer>
+  <h2>Method and sources</h2>
+  <ul>
+    <li><strong>Bank failures:</strong> the FDIC failed bank list and each bank's FDIC press release and failure page; costs are the FDIC's latest estimates. Each bank's own report on this site has its sources.</li>
+    <li><strong>Credit union failures:</strong> NCUA inspector general semiannual reports to Congress (<a href="https://www.oversight.gov/sites/default/files/documents/reports/2025-05/NCUA%20OIG%20Semiannual%20Report%20October%201%2C%202024-March%2031%2C%202025_Final_508.pdf">October 2024 to March 2025</a>, <a href="https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf">April to September 2025</a>, <a href="https://ncua.gov/files/oig/semiannual-report-congress-march-2026.pdf">October 2025 to March 2026</a>, <a href="https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf">April to September 2026</a>), which review every loss to the Share Insurance Fund, and NCUA press releases for dates and assets. Where a press release and the inspector general give different dates, we use the press release. Losses are estimates.</li>
+    <li><strong>Definition:</strong> a credit union failure is an NCUA liquidation, including one followed by a purchase of its accounts, or an NCUA-arranged merger with cash assistance from the Share Insurance Fund. Voluntary mergers are excluded.</li>
+    <li><strong>Watch screen:</strong> FDIC BankFind call report data for every insured bank, September 30, 2026 and September 30, 2025. Capital means tier 1 capital plus loan loss reserves; income ratios are year to date, annualized. Proxy scores: each component scored 1 to 5 on fixed bands, then a weighted average, never more than one notch better than the weakest component.</li>
+    <li><strong>Credit union watch screen:</strong> NCUA quarterly call report (Form 5300) data for every federally insured credit union, September 30, 2026 and September 30, 2025. Capital means net worth plus the allowance for loan losses. Problem loans are loans 60 or more days delinquent, the measure credit unions report, where the bank screen uses noncurrent loans. The funding lens uses uninsured shares only, because the 5300 does not report brokered deposits in a form we could match to the bank rule, and there is no nonbank lender line. The proxy's capital bands are set on the net worth ratio (11%, 9%, 7% and 6%). The backtest matches failed credit unions to the 2025 profile by name; names in the profile are not published.</li>
+    <li><strong>Loans to nonbank lenders:</strong> the call report line for loans to nondepository financial institutions, for every bank. <a href="https://ndfi-tracker.com">ndfi-tracker.com</a> follows the same exposure at the largest banks; its figures are not used here.</li>
+    <li><strong>Problem bank list:</strong> the FDIC's <a href="https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-third-quarter-2026.pdf">Quarterly Banking Profile for the third quarter of 2026</a>, which put 39 banks on the list.</li>
+    <li><strong>Earnings lens:</strong> the cost lens reflects the weakness that recurs in the <a href="https://dmgerbino.github.io/bank-earnings-reports/">bank earnings reports</a>: costs growing faster than revenue.</li>
+    <li>Figures as of December 17, 2026. Aggregate data: <a href="data.json">data.json</a>.</li>
+  </ul>
+</footer>
+</div>
+<script>
+(function(){ var KEY='usbf-theme', root=document.documentElement, t=document.getElementById('theme-toggle'), l=document.getElementById('theme-label');
+function apply(dk){ root.setAttribute('data-theme', dk?'dark':'light'); t.checked=dk; t.setAttribute('aria-checked', String(dk)); l.textContent = dk?'Dark mode':'Light mode'; }
+apply(root.getAttribute('data-theme')!=='light');
+t.addEventListener('change', function(){ apply(t.checked); try{localStorage.setItem(KEY, t.checked?'dark':'light')}catch(e){} }); })();
+</script>
+</body>
+</html>

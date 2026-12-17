@@ -1,0 +1,597 @@
+{
+ "as_of_call_reports": "2026-09-30",
+ "prior_call_reports": "2025-09-30",
+ "generated": "2026-12-17",
+ "figures": {
+  "banks": 9,
+  "banks_2025": 2,
+  "banks_2026": 7,
+  "bank_assets_m": 7490.1,
+  "bank_cost_m": 2116.3,
+  "bank_assets_2026_m": 7363.7,
+  "bank_cost_2026_m": 2072.3,
+  "bank_assets_2025_m": 126.4,
+  "bank_cost_2025_m": 44.0,
+  "cus": 15,
+  "cus_2025": 9,
+  "cus_2026": 6,
+  "cu_closures_2025": 5,
+  "cu_mergers_2025": 4,
+  "cu_closures_2026": 4,
+  "cu_mergers_2026": 2,
+  "cu_loss": 127416131,
+  "cu_loss_2025": 19893980,
+  "cu_loss_2026": 107522151,
+  "profile_now": 50,
+  "profile_prev": 75,
+  "profile_now_assets_b": 39.6,
+  "banks_screened": 4283,
+  "banks_screened_prev": 4452,
+  "three_plus_now": 93,
+  "three_plus_prev": 139,
+  "bt_failed": 6,
+  "bt_others_failed": 1,
+  "bt_others_n": 4377,
+  "fit_year_before": 6,
+  "proxy4_year_before": 7,
+  "costs_last": 8,
+  "texas_last": 7,
+  "squeeze_last": 6,
+  "conc_last": 7
+ },
+ "watch": {
+  "now": {
+   "rep": "20260930",
+   "n": 4283,
+   "flags": {
+    "0": 2745,
+    "1": 1099,
+    "2": 346,
+    "3": 93
+   },
+   "flags_assets_b": {
+    "0": 5373.267397000001,
+    "1": 5490.606577,
+    "2": 14525.448767000018,
+    "3": 1557.3818969999998
+   },
+   "lens": {
+    "texas": 39,
+    "squeeze": 133,
+    "cre": 357,
+    "unreal": 164,
+    "funding": 404,
+    "ndfi": 80,
+    "costs": 191,
+    "concentration": 721
+   },
+   "camels": {
+    "1": 1525,
+    "2": 2032,
+    "3": 463,
+    "4": 263,
+    "5": 0
+   },
+   "camels_assets_b": {
+    "1": 4635.676126999999,
+    "2": 17858.798291,
+    "3": 3942.2480200000023,
+    "4": 509.9822,
+    "5": 0
+   },
+   "profile": 50,
+   "profile_assets_b": 39.57837,
+   "profile_size": {
+    "Under $100 million": 10,
+    "$100 million to $1 billion": 33,
+    "$1 billion to $10 billion": 7,
+    "Over $10 billion": 0
+   },
+   "profile_lens": {
+    "texas": 9,
+    "squeeze": 21,
+    "cre": 21,
+    "unreal": 13,
+    "funding": 21,
+    "ndfi": 3,
+    "costs": 42,
+    "concentration": 35
+   }
+  },
+  "prev": {
+   "rep": "20250930",
+   "n": 4452,
+   "flags": {
+    "0": 2829,
+    "1": 1105,
+    "2": 379,
+    "3": 139
+   },
+   "flags_assets_b": {
+    "0": 5474.96252600001,
+    "1": 10978.443289000012,
+    "2": 7763.483519999996,
+    "3": 1153.6767699999996
+   },
+   "lens": {
+    "texas": 29,
+    "squeeze": 286,
+    "cre": 392,
+    "unreal": 75,
+    "funding": 467,
+    "ndfi": 71,
+    "costs": 251,
+    "concentration": 747
+   },
+   "camels": {
+    "1": 1773,
+    "2": 1976,
+    "3": 385,
+    "4": 318,
+    "5": 0
+   },
+   "camels_assets_b": {
+    "1": 7239.24189899999,
+    "2": 16506.159296000016,
+    "3": 1008.5488369999993,
+    "4": 616.6160729999993,
+    "5": 0
+   },
+   "profile": 75,
+   "profile_assets_b": 197.073874,
+   "profile_size": {
+    "Under $100 million": 13,
+    "$100 million to $1 billion": 42,
+    "$1 billion to $10 billion": 16,
+    "Over $10 billion": 4
+   },
+   "profile_lens": {
+    "texas": 12,
+    "squeeze": 54,
+    "cre": 30,
+    "unreal": 6,
+    "funding": 33,
+    "ndfi": 3,
+    "costs": 69,
+    "concentration": 51
+   }
+  }
+ },
+ "lenses": {
+  "costs": {
+   "name": "Costs outrun revenue",
+   "rule": "A year-to-date loss, or an efficiency ratio at or above 100%"
+  },
+  "texas": {
+   "name": "Texas ratio",
+   "rule": "Problem loans and foreclosed property at or above 50% of tangible equity plus reserves"
+  },
+  "squeeze": {
+   "name": "Funding squeeze",
+   "rule": "Interest expense at or above half of interest income"
+  },
+  "concentration": {
+   "name": "Loan concentration",
+   "rule": "Any loan type at or above 400% of capital, or construction loans at or above 100%"
+  },
+  "cre": {
+   "name": "Commercial real estate",
+   "rule": "Construction, multifamily and non-owner-occupied commercial property loans at or above 300% of capital"
+  },
+  "funding": {
+   "name": "Flight-prone deposits",
+   "rule": "Uninsured deposits at or above 50%, or brokered deposits at or above 20%, of deposits"
+  },
+  "unreal": {
+   "name": "Unrealized losses",
+   "rule": "Unrealized losses on securities at or above 50% of tier 1 capital"
+  },
+  "ndfi": {
+   "name": "Loans to nonbank lenders",
+   "rule": "Loans to nondepository financial institutions at or above 50% of capital"
+  }
+ },
+ "failed_banks": [
+  {
+   "name": "Pulaski Savings Bank",
+   "closed": "2025-01-17",
+   "assets_m": 49.5,
+   "est_cost_m": 31.6,
+   "flags_last_report": [
+    "costs",
+    "concentration"
+   ],
+   "flags_year_before": [
+    "concentration"
+   ],
+   "proxy_last": 4,
+   "proxy_year_before": 3
+  },
+  {
+   "name": "The Santa Anna National Bank",
+   "closed": "2025-06-27",
+   "assets_m": 76.9,
+   "est_cost_m": 12.4,
+   "flags_last_report": [],
+   "flags_year_before": [],
+   "proxy_last": 2,
+   "proxy_year_before": 2
+  },
+  {
+   "name": "Metropolitan Capital Bank & Trust",
+   "closed": "2026-01-30",
+   "assets_m": 261.2,
+   "est_cost_m": 18.6,
+   "flags_last_report": [
+    "texas",
+    "unreal",
+    "funding",
+    "costs",
+    "concentration"
+   ],
+   "flags_year_before": [
+    "texas",
+    "unreal",
+    "funding",
+    "costs",
+    "concentration"
+   ],
+   "proxy_last": 5,
+   "proxy_year_before": 4
+  },
+  {
+   "name": "Community Bank and Trust - West Georgia",
+   "closed": "2026-05-01",
+   "assets_m": 305.7,
+   "est_cost_m": 97.3,
+   "flags_last_report": [
+    "texas",
+    "squeeze",
+    "cre",
+    "costs",
+    "concentration"
+   ],
+   "flags_year_before": [
+    "texas",
+    "concentration"
+   ],
+   "proxy_last": 4,
+   "proxy_year_before": 4
+  },
+  {
+   "name": "Kentland Federal Savings and Loan Association",
+   "closed": "2026-07-10",
+   "assets_m": 3.8,
+   "est_cost_m": 1.2,
+   "flags_last_report": [
+    "texas",
+    "squeeze",
+    "costs",
+    "concentration"
+   ],
+   "flags_year_before": [
+    "texas",
+    "squeeze",
+    "costs",
+    "concentration"
+   ],
+   "proxy_last": 4,
+   "proxy_year_before": 4
+  },
+  {
+   "name": "Small Business Bank",
+   "closed": "2026-07-17",
+   "assets_m": 72.9,
+   "est_cost_m": 5.7,
+   "flags_last_report": [
+    "texas",
+    "squeeze",
+    "costs",
+    "concentration"
+   ],
+   "flags_year_before": [
+    "squeeze",
+    "costs",
+    "concentration"
+   ],
+   "proxy_last": 4,
+   "proxy_year_before": 4
+  },
+  {
+   "name": "Tioga-Franklin Savings Bank",
+   "closed": "2026-08-21",
+   "assets_m": 68.4,
+   "est_cost_m": 5.4,
+   "flags_last_report": [
+    "texas",
+    "squeeze",
+    "cre",
+    "costs",
+    "concentration"
+   ],
+   "flags_year_before": [
+    "texas",
+    "squeeze",
+    "cre",
+    "costs",
+    "concentration"
+   ],
+   "proxy_last": 4,
+   "proxy_year_before": 4
+  },
+  {
+   "name": "Nano Banc",
+   "closed": "2026-09-25",
+   "assets_m": 736.2,
+   "est_cost_m": 114.1,
+   "flags_last_report": [
+    "texas",
+    "squeeze",
+    "cre",
+    "funding",
+    "costs"
+   ],
+   "flags_year_before": [
+    "texas",
+    "funding",
+    "costs"
+   ],
+   "proxy_last": 4,
+   "proxy_year_before": 4
+  },
+  {
+   "name": "United Fidelity Bank, fsb",
+   "closed": "2026-11-27",
+   "assets_m": 5915.5,
+   "est_cost_m": 1830.0,
+   "flags_last_report": [
+    "texas",
+    "squeeze",
+    "cre",
+    "costs",
+    "concentration"
+   ],
+   "flags_year_before": [
+    "squeeze",
+    "cre",
+    "funding",
+    "costs",
+    "concentration"
+   ],
+   "proxy_last": 4,
+   "proxy_year_before": 4
+  }
+ ],
+ "credit_unions": [
+  {
+   "name": "Total Community Action Federal Credit Union",
+   "date": "2025-03-18",
+   "kind": "merger",
+   "loss": 5379.85,
+   "cause": "Weak leadership, high delinquencies and loan losses, and inaccurate books",
+   "src": "https://www.oversight.gov/sites/default/files/documents/reports/2025-05/NCUA%20OIG%20Semiannual%20Report%20October%201%2C%202024-March%2031%2C%202025_Final_508.pdf"
+  },
+  {
+   "name": "Unilever Federal Credit Union",
+   "date": "2025-04-30",
+   "kind": "closure",
+   "loss": 8440000,
+   "assets": 46669599,
+   "cause": "Two employees hid borrowings to conceal fraud",
+   "src": "https://ncua.gov/newsroom/press-release/2025/unilever-federal-credit-union-closes",
+   "src2": "https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf"
+  },
+  {
+   "name": "Eastern Kentucky Federal Credit Union",
+   "date": "2025-06-05",
+   "kind": "merger",
+   "loss": 1471759,
+   "cause": "Management didn't follow up on or know its loan book",
+   "src": "https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf"
+  },
+  {
+   "name": "Soul Community Federal Credit Union",
+   "date": "2025-06-20",
+   "kind": "closure",
+   "loss": 91425,
+   "cause": "Insolvent and run in an unsafe and unsound manner",
+   "src": "https://ncua.gov/newsroom/press-release/2025/soul-community-federal-credit-union-closes",
+   "src2": "https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf"
+  },
+  {
+   "name": "Butler Heritage Federal Credit Union",
+   "date": "2025-06-30",
+   "kind": "closure",
+   "loss": 192525,
+   "cause": "Continued losses and gaps in records, Bank Secrecy Act and IT compliance",
+   "src": "https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf"
+  },
+  {
+   "name": "Aldersgate Federal Credit Union",
+   "date": "2025-07-01",
+   "kind": "closure",
+   "loss": 7975902,
+   "assets": 10577346,
+   "cause": "Management's fraud across loans and share accounts",
+   "src": "https://ncua.gov/newsroom/press-release/2025/aldersgate-federal-credit-union-closes",
+   "src2": "https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf"
+  },
+  {
+   "name": "Members First of Maryland Federal Credit Union",
+   "date": "2025-08-29",
+   "kind": "closure",
+   "loss": 230520,
+   "cause": "Poor records, weak earnings, high expenses and falling net worth",
+   "src": "https://www.oversight.gov/sites/default/files/documents/reports/2025-11/NCUA%20OIG%20Semiannual%20Report%20April%201%2C%202025%20-%20Sept%2030%2C%202025_Final_Redacted_0.pdf"
+  },
+  {
+   "name": "Team Financial Federal Credit Union",
+   "date": "2025-12-23",
+   "kind": "merger",
+   "loss": 699321,
+   "cause": "Wide operational and financial failures left it insolvent",
+   "src": "https://ncua.gov/files/oig/semiannual-report-congress-march-2026.pdf",
+   "src2": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  },
+  {
+   "name": "Teamsters Local 92 Federal Credit Union",
+   "date": "2025-12-29",
+   "kind": "merger",
+   "loss": 787148,
+   "cause": "Persistent recordkeeping and internal control failures",
+   "src": "https://ncua.gov/files/oig/semiannual-report-congress-march-2026.pdf",
+   "src2": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  },
+  {
+   "name": "North Bay Credit Union",
+   "date": "2026-03-02",
+   "kind": "merger",
+   "loss": 4240000,
+   "cause": "Growth into higher-risk lines, including marijuana-related businesses and fintechs",
+   "src": "https://ncua.gov/files/oig/semiannual-report-congress-march-2026.pdf",
+   "src2": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  },
+  {
+   "name": "Copper & Glass Federal Credit Union",
+   "date": "2026-04-01",
+   "kind": "closure",
+   "loss": 2890428,
+   "assets": 5300000,
+   "cause": "Weak controls let insider fraud make it insolvent",
+   "src": "https://ncua.gov/newsroom/press-release/2026/copper-glass-closes-omega-federal-credit-union-assumes-loans-assets-shares",
+   "src2": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  },
+  {
+   "name": "Noteworthy Federal Credit Union",
+   "date": "2026-04-21",
+   "kind": "merger",
+   "loss": 275000,
+   "cause": "Not yet stated by the inspector general",
+   "src": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  },
+  {
+   "name": "People Trust Community Federal Credit Union",
+   "date": "2026-04-30",
+   "kind": "closure",
+   "loss": 2963846,
+   "assets": 1454253,
+   "cause": "Insolvent and run in an unsafe and unsound manner",
+   "src": "https://ncua.gov/newsroom/press-release/2026/people-trust-community-federal-credit-union-closes",
+   "src2": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  },
+  {
+   "name": "African Diaspora Federal Credit Union",
+   "date": "2026-08-06",
+   "kind": "closure",
+   "loss": 152877,
+   "assets": 547479,
+   "cause": "Insolvent about a year after it was chartered",
+   "src": "https://ncua.gov/newsroom/press-release/2026/african-diaspora-federal-credit-union-closes",
+   "src2": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  },
+  {
+   "name": "Jackson Area Federal Credit Union",
+   "date": "2026-09-30",
+   "kind": "closure",
+   "loss": 97000000,
+   "assets": 60000000,
+   "cause": "Insolvent with numerous violations; a material loss review is under way",
+   "src": "https://ncua.gov/newsroom/press-release/2026/jackson-area-federal-credit-union-closes-five-star-credit-union-assumes-members-and-shares",
+   "src2": "https://ncua.gov/files/oig/semiannual-report-congress-september-2026.pdf"
+  }
+ ],
+ "credit_union_watch": {
+  "now": {
+   "n": 4271,
+   "lens": {
+    "texas": 17,
+    "squeeze": 103,
+    "cre": 22,
+    "unreal": 25,
+    "funding": 3,
+    "costs": 528,
+    "concentration": 419
+   },
+   "flags": {
+    "0": 3318,
+    "1": 810,
+    "2": 126,
+    "3+": 17
+   },
+   "camels": {
+    "1": 1232,
+    "2": 1845,
+    "3": 631,
+    "4": 563,
+    "5": 0
+   },
+   "profile": 17,
+   "profile_assets_b": 8.612182864000001,
+   "profile_size": {
+    "Under $100 million": 11,
+    "$100 million to $1 billion": 3,
+    "$1 billion to $10 billion": 3,
+    "Over $10 billion": 0
+   },
+   "profile_lens": {
+    "texas": 6,
+    "squeeze": 10,
+    "cre": 2,
+    "unreal": 6,
+    "funding": 0,
+    "costs": 16,
+    "concentration": 15
+   }
+  },
+  "prev": {
+   "n": 4419,
+   "lens": {
+    "texas": 25,
+    "squeeze": 137,
+    "cre": 21,
+    "unreal": 13,
+    "funding": 6,
+    "costs": 542,
+    "concentration": 474
+   },
+   "flags": {
+    "0": 3394,
+    "1": 859,
+    "2": 141,
+    "3+": 25
+   },
+   "camels": {
+    "1": 1386,
+    "2": 1873,
+    "3": 595,
+    "4": 564,
+    "5": 1
+   },
+   "profile": 24,
+   "profile_assets_b": 17.467176856,
+   "profile_size": {
+    "Under $100 million": 13,
+    "$100 million to $1 billion": 6,
+    "$1 billion to $10 billion": 5,
+    "Over $10 billion": 0
+   },
+   "profile_lens": {
+    "texas": 11,
+    "squeeze": 13,
+    "cre": 1,
+    "unreal": 2,
+    "funding": 1,
+    "costs": 23,
+    "concentration": 23
+   }
+  },
+  "backtest": {
+   "profile_sep_2025": 24,
+   "failed_after_in_profile": 3,
+   "failed_after_outside": 5,
+   "others_n": 4395
+  },
+  "lens_notes": "Same lenses as banks, with net worth plus the loan loss allowance as capital, loans 60 or more days delinquent as problem loans, uninsured shares only for funding, and no nonbank lender line."
+ },
+ "note": "Watch figures are counts and totals only. No live institution is named."
+}
