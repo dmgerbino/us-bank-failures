@@ -5,6 +5,15 @@
     "text": "Added this change log, with a link to it in the footer of every page."
   },
   {
+    "date": "2026-12-19",
+    "area": "Report",
+    "text": "Updated The Santa Anna National Bank report to the FDIC's latest estimate of the failure's cost to the Deposit Insurance Fund: $12.4M, up from $9.8M, or 16.1% of the bank's assets. Its share image shows the new figure too.",
+    "link": {
+      "text": "The Santa Anna National Bank",
+      "url": "2025/santa-anna-national-bank/"
+    }
+  },
+  {
     "date": "2026-12-17",
     "area": "Recap",
     "text": "Published the 2026 banking failures recap and 2027 watch: every bank and credit union failure of 2025 and 2026, the lesson in each, and how many institutions fit the same warning signs now.",

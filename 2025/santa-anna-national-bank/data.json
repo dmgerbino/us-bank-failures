@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T07:13:46+00:00",
+ "generated": "2026-12-19T17:42:44+00:00",
  "status": "verified-source",
  "basis": "FDIC BankFind call report data (FFIEC 031/041/051 as filed), $ thousands raw; income items filed year to date and converted to quarterly; averages use adjacent quarter ends.",
  "bank": {
@@ -23,7 +23,7 @@
   "deposits_m": 71.4,
   "assets_as_of": "last call report before failure",
   "assets_purchased_m": null,
-  "est_cost_m": 9.8,
+  "est_cost_m": 12.4,
   "est_cost_initial_m": 23.7,
   "cost_source": "FDIC BankFind failures data (latest estimate)",
   "resolution": "PI",
@@ -3741,9 +3741,9 @@
   "fdic_assets_m": 76.9,
   "fdic_deposits_m": 71.4,
   "assets_purchased_m": null,
-  "est_cost_m": 9.8,
+  "est_cost_m": 12.4,
   "est_cost_initial_m": 23.7,
-  "cost_pct_assets": 12.7,
+  "cost_pct_assets": 16.1,
   "texas_peak": 4.43,
   "texas_peak_quarter": "Q1 2023",
   "nonaccrual_peak_m": 0.219,

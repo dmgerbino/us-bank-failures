@@ -36,18 +36,6 @@
     "published_at": "2026-11-28T02:18:10-05:00"
   },
   {
-    "slug": "2025/santa-anna-national-bank",
-    "year": 2025,
-    "bank": "The Santa Anna National Bank",
-    "city": "Santa Anna",
-    "state": "TX",
-    "closed": "2025-06-27",
-    "acquirer": "Coleman County State Bank",
-    "headline": "The Santa Anna National Bank reported a profit every quarter for five years; a breakdown in its controls had let fraudulent activity spread through its loans",
-    "added": "2026-11-28",
-    "published_at": "2026-11-28T02:18:10-05:00"
-  },
-  {
     "slug": "2026/metropolitan-capital-bank-and-trust",
     "year": 2026,
     "bank": "Metropolitan Capital Bank & Trust",
@@ -106,5 +94,18 @@
     "headline": "Tioga-Franklin Savings Bank's mortgage expansion added costs its earnings couldn't cover; after three years of losses, no investor stepped in",
     "added": "2026-11-28",
     "published_at": "2026-11-28T02:18:13-05:00"
+  },
+  {
+    "slug": "2025/santa-anna-national-bank",
+    "year": 2025,
+    "bank": "The Santa Anna National Bank",
+    "city": "Santa Anna",
+    "state": "TX",
+    "closed": "2025-06-27",
+    "acquirer": "Coleman County State Bank",
+    "headline": "The Santa Anna National Bank reported a profit every quarter for five years; a breakdown in its controls had let fraudulent activity spread through its loans",
+    "added": "2026-11-28",
+    "published_at": "2026-11-28T02:18:10-05:00",
+    "updated": "2026-12-19"
   }
 ]
