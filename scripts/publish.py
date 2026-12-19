@@ -18,12 +18,24 @@ Rebuild every page and the home and year indexes from what is in the repo:
 Re-render share cards (all, or one) and rebuild:
   python3 scripts/publish.py og [--slug 2026/nano-banc]
 
+Change log (data/changes.json, shown at /changes/ and linked from every page's
+footer). `add` logs its own line: a new report, a report marked final, or
+"Updated the <bank> report" (pass --change "what changed" to say more). build
+and og take --change too. Any other change to the site gets a line by hand:
+  python3 scripts/publish.py log --area Site "Made the year labels larger."
+Before every commit:
+  python3 scripts/publish.py check
+fails when the site changed but the log didn't, or the Changes page is stale.
+
 data/failures.json is the list of every U.S. failure (with or without a report).
 It sets the home card's count, so add each new closing there first, even before
 its report exists.
 """
-import argparse, csv, html, json, os, re, shutil, sys
+import argparse, csv, html, json, os, re, shutil, subprocess, sys
 from datetime import date
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import changes  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "reports.json")
@@ -43,6 +55,10 @@ MAX_BYTES = 50 * 1024 * 1024
 THEME_KEY = "usbf-theme"
 THEME_HEAD = ('<script>(function(){var t=null;try{t=localStorage.getItem("%s")}catch(e){}'
               'document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>' % THEME_KEY)
+CHANGES_MARK = ("<!-- pub:changes -->", "<!-- /pub:changes -->")
+# Repository files that aren't part of the published site; changing only these
+# needs no change-log line (they may still get one).
+NOT_SITE = ("README.md", ".gitignore", "skill/", "scripts/__pycache__/")
 CDN_D3 = re.compile(r'<script[^>]+src="https://[^"]*d3[^"]*\.js"[^>]*></script>')
 
 
@@ -203,7 +219,22 @@ def build_page(slug, row):
     k = src.find(METHOD_MARK[0])
     if k >= 0:
         src = src[:k] + dl + "\n" + src[k:]
+    src = add_changes_link(src, depth)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(src)
+
+
+def changes_link(root):
+    return (f'{CHANGES_MARK[0]}<p class="pub-chg"><a href="{root}changes/">Change log</a>: '
+            f'every change to this site, by date.</p>{CHANGES_MARK[1]}')
+
+
+def add_changes_link(src, root):
+    """Put the change log link at the end of the page's footer (once; rebuilds replace it)."""
+    src = re.sub(re.escape(CHANGES_MARK[0]) + r".*?" + re.escape(CHANGES_MARK[1]) + r"\n?", "", src, flags=re.S)
+    k = src.rfind("</footer>")
+    if k < 0:
+        k = src.rfind("</body>")
+    return src[:k] + changes_link(root) + "\n" + src[k:]
 
 
 def write_csv(slug):
@@ -252,6 +283,12 @@ a.it .nm{color:var(--accent);text-decoration:underline;text-underline-offset:2px
 .none{color:var(--muted);font-size:.875rem}
 footer{margin-top:2.5rem;color:var(--muted);font-size:.875rem}
 footer a{color:var(--accent)}
+footer p{margin:.5rem 0 0}
+.chg{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:0 16px;gap:0}
+.chg li{padding:12px 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:2px;line-height:1.45}
+.chg li:first-child{border-top:0}
+.chg .ar{font-size:.875rem;font-weight:600;color:var(--muted)}
+.chg a{color:var(--accent);text-underline-offset:2px}
 """
 
 
@@ -282,7 +319,7 @@ def year_section(year, fails, reports, prefix, heading_link=True):
             f'<ul>{"".join(items)}</ul></section>')
 
 
-def page(title, desc, url, image, body, stamp, kind="website"):
+def page(title, desc, url, image, body, stamp, kind="website", root="", log_link=True):
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
           "description": desc, "url": url, "image": image.split("?")[0],
           "datePublished": stamp, "dateModified": stamp,
@@ -300,7 +337,7 @@ def page(title, desc, url, image, body, stamp, kind="website"):
 <div class="top"><span id="theme-label" aria-live="polite">Dark mode</span>
 <label class="toggle" for="theme-toggle"><input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked><span class="toggle-track"></span></label></div>
 {body}
-<footer>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Failure list from the FDIC; reports built from call report data. Not investment advice.</footer>
+<footer>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Failure list from the FDIC; reports built from call report data. Not investment advice.{"" if not log_link else chr(10) + changes_link(root)}</footer>
 </main>
 <script>(function(){{var r=document.documentElement,t=document.getElementById("theme-toggle"),l=document.getElementById("theme-label");
 function a(d){{r.setAttribute("data-theme",d?"dark":"light");t.checked=d;t.setAttribute("aria-checked",String(d));l.textContent=d?"Dark mode":"Light mode"}}
@@ -349,8 +386,55 @@ def build_index(rows):
         d = f"All {len(yf)} U.S. bank failures in {y}, with reports charting the data behind each."
         body = (f'<nav class="yr"><a href="../">← All years</a></nav><h1>{t}</h1>'
                 + year_section(y, yf, rows, "../", heading_link=False))
-        open(os.path.join(ROOT, y, "index.html"), "w", encoding="utf-8").write(page(t, d, f"{SITE_URL}{y}/", image, body, stamp))
+        open(os.path.join(ROOT, y, "index.html"), "w", encoding="utf-8").write(
+            page(t, d, f"{SITE_URL}{y}/", image, body, stamp, root="../"))
+    build_changes(stamp, image)
+    for y in os.listdir(os.path.join(ROOT, "recap")) if os.path.isdir(os.path.join(ROOT, "recap")) else []:
+        f = os.path.join(ROOT, "recap", y, "index.html")
+        if os.path.isfile(f):
+            src = open(f, encoding="utf-8").read()
+            out = add_changes_link(src, "../../")
+            if out != src:
+                open(f, "w", encoding="utf-8").write(out)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
+
+
+CHANGES_TITLE = "Change log"
+CHANGES_DESC = ("Every change to the U.S. Bank Failures site, by date: new reports, corrections, "
+                "data refreshes and design changes, down to typography.")
+
+
+def changes_html(stamp, image):
+    rows = changes.load()
+    days = []
+    for r in rows:
+        if not days or days[-1][0] != r["date"]:
+            days.append((r["date"], []))
+        days[-1][1].append(r)
+    secs = []
+    for day, items in days:
+        lis = []
+        for r in items:
+            t = html.escape(r["text"], quote=False)
+            if r.get("link"):
+                lt = html.escape(r["link"]["text"], quote=False)
+                t = t.replace(lt, f'<a href="../{html.escape(r["link"]["url"], quote=True)}">{lt}</a>', 1)
+            lis.append(f'<li><span class="ar">{html.escape(r["area"])}</span><span>{t}</span></li>')
+        word = "change" if len(items) == 1 else "changes"
+        secs.append(f'<section aria-labelledby="d{day}"><h2 id="d{day}">{fmt_date(day)} '
+                    f'<span class="ct">{len(items)} {word}</span></h2><ul class="chg">{"".join(lis)}</ul></section>')
+    body = (f'<nav class="yr"><a href="../">← All U.S. bank failures</a></nav><h1>{CHANGES_TITLE}</h1>'
+            f'<p class="sub">Every change to this site, newest first: new reports, corrections, data refreshes '
+            f'and design changes, down to typography. Dates are Eastern time.</p>'
+            + "".join(secs)
+            + '<p class="mt" style="margin-top:1.5rem">Download the log: <a href="../data/changes.json">JSON</a></p>')
+    return page(f"{CHANGES_TITLE}: {SITE_TITLE}", CHANGES_DESC, f"{SITE_URL}changes/", image, body, stamp,
+                root="../", log_link=False)
+
+
+def build_changes(stamp, image):
+    os.makedirs(os.path.join(ROOT, "changes"), exist_ok=True)
+    open(os.path.join(ROOT, "changes", "index.html"), "w", encoding="utf-8").write(changes_html(stamp, image))
 
 
 def check_sizes():
@@ -442,17 +526,70 @@ def cmd_add(a):
             row["updated"] = today
     rows = [r for r in rows if r["slug"] != slug] + [row]
     save(rows)
+    link = {"text": bank["name"], "url": f"{slug}/"}
+    if not old:
+        changes.add(f'Added a report on {bank["name"]}, closed {fmt_date(fail["closed"])}'
+                    + (", published as preliminary for review." if a.preliminary else "."), "Report", link)
+    elif old.get("preliminary") and not a.preliminary:
+        changes.add(f'Marked the {bank["name"]} report final after review.', "Report", link)
+    elif a.preliminary and not old.get("preliminary"):
+        changes.add(f'Marked the {bank["name"]} report preliminary again while its figures are checked.', "Report", link)
+    lines = list(a.change)
+    if old and not lines and bool(old.get("preliminary")) == bool(a.preliminary):
+        lines = [f'Updated the {bank["name"]} report.']
+    for c in lines:
+        changes.add(c, a.area, link if bank["name"] in c else None)
     render_cards(rows, slugs=[slug])
     cmd_build(None)
 
 
+def log_changes(a):
+    for c in getattr(a, "change", None) or []:
+        changes.add(c, a.area)
+
+
 def cmd_og(a):
+    log_changes(a)
     rows = load()
     render_cards(rows, slugs=a.slug, force=not a.slug)
     cmd_build(None)
 
 
-def cmd_build(_):
+def cmd_log(a):
+    link = {"text": a.link_text, "url": a.link} if a.link else None
+    if not changes.add(a.text, a.area, link):
+        print("Already logged today.")
+    cmd_build(None)
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True).stdout
+
+
+def cmd_check(_):
+    """Fail if the site changed without a change-log line, or the Changes page is out of date."""
+    bad = []
+    stamp = card_time("og.png")
+    want = changes_html(stamp, f"{SITE_URL}og.png?v={version(stamp)}")
+    have_p = os.path.join(ROOT, "changes", "index.html")
+    if not os.path.exists(have_p) or open(have_p, encoding="utf-8").read() != want:
+        bad.append("The Changes page is out of date: run python3 scripts/publish.py build.")
+    paths = {l[3:].split(" -> ")[-1].strip('"') for l in git("status", "--porcelain", "-uall").splitlines() if l.strip()}
+    if git("rev-parse", "--abbrev-ref", "@{upstream}").strip():
+        paths |= set(git("diff", "--name-only", "@{upstream}", "HEAD").split())
+    site = sorted(p for p in paths if not p.startswith(NOT_SITE) and p not in ("data/changes.json", "changes/index.html"))
+    if site and "data/changes.json" not in paths:
+        bad.append("The site changed but data/changes.json didn't. Log each change with "
+                   "python3 scripts/publish.py log --area <Area> \"What changed\". Changed: " + ", ".join(site[:8])
+                   + (" …" if len(site) > 8 else ""))
+    if bad:
+        sys.exit("\n".join("FAIL " + b for b in bad))
+    print("PASS change log")
+
+
+def cmd_build(a):
+    if a is not None:
+        log_changes(a)
     rows = load()
     for r in rows:
         build_page(r["slug"], r)
@@ -468,10 +605,25 @@ if __name__ == "__main__":
     p.add_argument("--slug", required=True)
     p.add_argument("--dir", required=True)
     p.add_argument("--preliminary", action="store_true")
+    def change_args(q, area):
+        q.add_argument("--change", action="append", default=[],
+                       help="A change-log line in plain words (repeatable)")
+        q.add_argument("--area", default=area, choices=changes.AREAS)
+    change_args(p, "Report")
     p.set_defaults(fn=cmd_add)
-    sp.add_parser("build").set_defaults(fn=cmd_build)
+    b = sp.add_parser("build")
+    change_args(b, "Site")
+    b.set_defaults(fn=cmd_build)
     o = sp.add_parser("og")
     o.add_argument("--slug", action="append", default=[])
+    change_args(o, "Site")
     o.set_defaults(fn=cmd_og)
+    lg = sp.add_parser("log", help="Add one line to the change log and rebuild the Changes page")
+    lg.add_argument("text")
+    lg.add_argument("--area", default="Site", choices=changes.AREAS)
+    lg.add_argument("--link", help="Site-relative URL to link, e.g. 2026/nano-banc/")
+    lg.add_argument("--link-text", help="The words in the line to put the link on")
+    lg.set_defaults(fn=cmd_log)
+    sp.add_parser("check", help="Before every commit: the change log covers the site's changes").set_defaults(fn=cmd_check)
     a = ap.parse_args()
     a.fn(a)

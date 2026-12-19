@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("usbf-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Change log: U.S. Bank Failures</title>
+<meta name="description" content="Every change to the U.S. Bank Failures site, by date: new reports, corrections, data refreshes and design changes, down to typography.">
+<link rel="canonical" href="https://dmgerbino.github.io/us-bank-failures/changes/">
+<!-- pub:og -->
+<meta name="author" content="David Gerbino">
+<meta property="article:author" content="David Gerbino">
+<meta property="article:published_time" content="2026-11-28T02:35:56-05:00">
+<meta property="article:modified_time" content="2026-11-28T02:35:56-05:00">
+<meta property="og:updated_time" content="2026-11-28T02:35:56-05:00">
+<meta name="publish_date" content="2026-11-28T02:35:56-05:00">
+<meta property="og:publish_date" content="2026-11-28T02:35:56-05:00">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="U.S. Bank Failures">
+<meta property="og:title" content="Change log: U.S. Bank Failures">
+<meta property="og:description" content="Every change to the U.S. Bank Failures site, by date: new reports, corrections, data refreshes and design changes, down to typography.">
+<meta property="og:url" content="https://dmgerbino.github.io/us-bank-failures/changes/">
+<meta property="og:image" content="https://dmgerbino.github.io/us-bank-failures/og.png?v=20261128T023556-1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="U.S. Bank Failures by @dmgerbino: count of bank closures this year">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Change log: U.S. Bank Failures">
+<meta name="twitter:description" content="Every change to the U.S. Bank Failures site, by date: new reports, corrections, data refreshes and design changes, down to typography.">
+<meta name="twitter:image" content="https://dmgerbino.github.io/us-bank-failures/og.png?v=20261128T023556-1">
+<meta name="twitter:image:alt" content="U.S. Bank Failures by @dmgerbino: count of bank closures this year">
+<!-- /pub:og -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Change log: U.S. Bank Failures", "description": "Every change to the U.S. Bank Failures site, by date: new reports, corrections, data refreshes and design changes, down to typography.", "url": "https://dmgerbino.github.io/us-bank-failures/changes/", "image": "https://dmgerbino.github.io/us-bank-failures/og.png", "datePublished": "2026-11-28T02:35:56-05:00", "dateModified": "2026-11-28T02:35:56-05:00", "author": {"@type": "Person", "name": "David Gerbino", "url": "https://dmgerbino.com"}}</script>
+<style>
+:root{--bg:#000000;--surface:#0D0D0D;--fg:#F0EDEA;--muted:#A39F99;--rule:#1F1F1F;--accent:#5B9BD5;--loss:#FF6B52;--warn:#F5A623;--knob:#F0EDEA;color-scheme:dark}
+:root[data-theme="light"]{--bg:#F7F6F3;--surface:#FFFFFF;--fg:#1A1918;--muted:#5C5750;--rule:#E2DFD8;--accent:#2C4A6E;--loss:#C8412D;--warn:#7A4F00;--knob:#FFFFFF;color-scheme:light}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:.875rem;color:var(--muted);margin-bottom:16px}
+.toggle{position:relative;display:inline-block;width:52px;height:28px;cursor:pointer}
+.toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.toggle-track{position:absolute;inset:0;border-radius:14px;background:var(--rule);border:1px solid var(--rule)}
+.toggle-track::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--knob);border:1px solid var(--rule);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.toggle input:checked+.toggle-track::after{transform:translateX(24px)}
+.toggle input:focus-visible+.toggle-track{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.toggle-track::after{transition:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:46rem;margin:0 auto;padding:2rem max(16px,env(safe-area-inset-right,0px)) 4rem max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:1.953rem;line-height:1.2;margin:0 0 .5rem;text-wrap:balance}
+h2{font-size:1.25rem;margin:2rem 0 .25rem;display:flex;align-items:baseline;gap:8px}
+h2 a{color:inherit;text-decoration:none}
+h2 .ct{font-size:.875rem;font-weight:500;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 1rem;max-width:60ch}
+.yr{color:var(--muted);font-size:.875rem;margin:0 0 12px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.it{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;color:inherit;text-decoration:none;min-width:0}
+a.it{border-left:4px solid var(--loss)}
+a.it:hover,a.it:focus-visible{border-color:var(--accent);border-left-color:var(--loss)}
+a.it:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a.it.rc,a.it.rc:hover,a.it.rc:focus-visible{border-left-color:var(--accent)}
+.nm{font-weight:650}
+a.it .nm{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.mt{color:var(--muted);font-size:.875rem}
+.hl{margin-top:4px;line-height:1.4}
+.tag{font-size:.875rem;color:var(--warn);margin-left:8px;white-space:nowrap}
+.none{color:var(--muted);font-size:.875rem}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.875rem}
+footer a{color:var(--accent)}
+footer p{margin:.5rem 0 0}
+.chg{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:0 16px;gap:0}
+.chg li{padding:12px 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:2px;line-height:1.45}
+.chg li:first-child{border-top:0}
+.chg .ar{font-size:.875rem;font-weight:600;color:var(--muted)}
+.chg a{color:var(--accent);text-underline-offset:2px}
+</style></head><body><main>
+<div class="top"><span id="theme-label" aria-live="polite">Dark mode</span>
+<label class="toggle" for="theme-toggle"><input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="true" checked><span class="toggle-track"></span></label></div>
+<nav class="yr"><a href="../">← All U.S. bank failures</a></nav><h1>Change log</h1><p class="sub">Every change to this site, newest first: new reports, corrections, data refreshes and design changes, down to typography. Dates are Eastern time.</p><section aria-labelledby="d2026-12-19"><h2 id="d2026-12-19">Dec 19, 2026 <span class="ct">1 change</span></h2><ul class="chg"><li><span class="ar">Site</span><span>Added this change log, with a link to it in the footer of every page.</span></li></ul></section><section aria-labelledby="d2026-12-17"><h2 id="d2026-12-17">Dec 17, 2026 <span class="ct">4 changes</span></h2><ul class="chg"><li><span class="ar">Recap</span><span>Published the <a href="../recap/2026/">2026 banking failures recap and 2027 watch</a>: every bank and credit union failure of 2025 and 2026, the lesson in each, and how many institutions fit the same warning signs now.</span></li><li><span class="ar">Site</span><span>Added a link to the recap at the top of the home page.</span></li><li><span class="ar">Data</span><span>Refreshed the failure list with the FDIC's newest figures. Assets and deposits for United Fidelity Bank, Nano Banc and Tioga-Franklin Savings Bank now come from each bank's last call report before it failed, the same measure the other banks use, so the 2026 total on the home page and the 2026 page went from $7.3B to $7.4B.</span></li><li><span class="ar">Data</span><span>Updated five FDIC cost estimates in the failure list to the FDIC's latest: The Santa Anna National Bank from $9.8M to $12.4M, Metropolitan Capital Bank &amp; Trust from $19.6M to $18.6M, Pulaski Savings Bank from $31.9M to $31.6M, Nano Banc from $114.0M to $114.1M and Tioga-Franklin Savings Bank from $5.5M to $5.4M. The bank reports still show the estimate from when each was published.</span></li></ul></section><section aria-labelledby="d2026-11-28"><h2 id="d2026-11-28">Nov 28, 2026 <span class="ct">30 changes</span></h2><ul class="chg"><li><span class="ar">Site</span><span>Opened the site with its first report, on <a href="../2026/nano-banc/">Nano Banc</a>, published as preliminary for review.</span></li><li><span class="ar">Site</span><span>Fixed chart labels that overlapped. A note that would run into other text now moves or is left off, chart margins fit their labels, year labels thin out on narrow screens, and charts redraw once the web fonts load.</span></li><li><span class="ar">Method</span><span>Added a layout check that tests every report at four screen widths, from phone to desktop, in light and dark mode, before it is published.</span></li><li><span class="ar">Site</span><span>Added the author's name and the publish and update dates to every page, so search engines and social sites can show them.</span></li><li><span class="ar">Site</span><span>Every page now opens in dark mode. Light mode appears only when a reader picks it with the toggle, and the choice carries across the site. The home and year pages got the same toggle as the reports.</span></li><li><span class="ar">Method</span><span>Rebuilt the site on FDIC data. The failure list now comes from the FDIC's failed bank list, each report's figures come from the bank's own call reports, and every figure is recomputed independently before it is published.</span></li><li><span class="ar">Data</span><span>Added the two 2025 failures, Pulaski Savings Bank and The Santa Anna National Bank, to the failure list, with a <a href="../2025/">page for 2025</a>.</span></li><li><span class="ar">Report</span><span>Rebuilt the <a href="../2026/nano-banc/">Nano Banc report</a> from the bank's own call reports. The first version took several figures from an outside analysis that turned out wrong: the worst quarter, the path of the bank's capital, the peak in brokered deposits and its total losses.</span></li><li><span class="ar">Method</span><span>Data checks now tell apart a gap in equity that looks like a dividend from one the call report doesn't explain. Only the second kind appears as a data note.</span></li><li><span class="ar">Site</span><span>For banks that use the community bank leverage ratio, the capital chart now shows that framework's 9% well-capitalized line.</span></li><li><span class="ar">Report</span><span>Marked the Nano Banc report final after review.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2026/united-fidelity-bank/">United Fidelity Bank, fsb</a>, closed Nov 27, 2026, published as preliminary for review.</span></li><li><span class="ar">Method</span><span>Reports gained more figures to draw on: the loan mix, the prior quarter's numbers, negative margins and yearly noninterest income.</span></li><li><span class="ar">Site</span><span>Share cards now measure text in the Inter font, so long bank and buyer names fit.</span></li><li><span class="ar">Report</span><span>Marked the United Fidelity Bank report final after review.</span></li><li><span class="ar">Site</span><span>Reports now add a note when the FDIC's cost estimate has moved more than 10% from its closing-day figure, and use the latest estimate.</span></li><li><span class="ar">Site</span><span>Very small dollar amounts now show in thousands, such as $67,000, and a timeline event known only by its year shows just the year.</span></li><li><span class="ar">Site</span><span>The lowest label at the end of a chart line now stays clear of the year labels under the chart, on the Nano Banc and United Fidelity Bank reports and every report after them.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2025/pulaski-savings-bank/">Pulaski Savings Bank</a>, closed Jan 17, 2025.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2025/santa-anna-national-bank/">The Santa Anna National Bank</a>, closed Jun 27, 2025.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2026/metropolitan-capital-bank-and-trust/">Metropolitan Capital Bank &amp; Trust</a>, closed Jan 30, 2026.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2026/community-bank-and-trust-west-georgia/">Community Bank and Trust - West Georgia</a>, closed May 1, 2026.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2026/kentland-federal-savings-and-loan-association/">Kentland Federal Savings and Loan Association</a>, closed Jul 10, 2026.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2026/small-business-bank/">Small Business Bank</a>, closed Jul 17, 2026.</span></li><li><span class="ar">Report</span><span>Added a report on <a href="../2026/tioga-franklin-savings-bank/">Tioga-Franklin Savings Bank</a>, closed Aug 21, 2026, published as preliminary for review.</span></li><li><span class="ar">Site</span><span>Rebuilt the home page, the year pages and the share cards to list the new reports.</span></li><li><span class="ar">Report</span><span>The Tioga-Franklin Savings Bank report now cites the FDIC inspector general's review of the failure directly, and is marked final.</span></li><li><span class="ar">Method</span><span>Added a check for inspector general reviews of each failure, from the FDIC and the Treasury, so a report can be updated to cite a review when one comes out.</span></li><li><span class="ar">Data</span><span>Linked six inspector general reviews to five failures in the failure list: Pulaski Savings Bank (two), The Santa Anna National Bank, Metropolitan Capital Bank &amp; Trust, Community Bank and Trust - West Georgia and Tioga-Franklin Savings Bank.</span></li><li><span class="ar">Method</span><span>Wrote down the build steps, and the rules learned while building the 2025 and 2026 reports, in the site's code repository.</span></li></ul></section><p class="mt" style="margin-top:1.5rem">Download the log: <a href="../data/changes.json">JSON</a></p>
+<footer>By <a href="https://dmgerbino.com">dmgerbino.com</a>. Failure list from the FDIC; reports built from call report data. Not investment advice.</footer>
+</main>
+<script>(function(){var r=document.documentElement,t=document.getElementById("theme-toggle"),l=document.getElementById("theme-label");
+function a(d){r.setAttribute("data-theme",d?"dark":"light");t.checked=d;t.setAttribute("aria-checked",String(d));l.textContent=d?"Dark mode":"Light mode"}
+a(r.getAttribute("data-theme")!=="light");
+t.addEventListener("change",function(){a(t.checked);try{localStorage.setItem("usbf-theme",t.checked?"dark":"light")}catch(e){}})})()</script>
+</body></html>

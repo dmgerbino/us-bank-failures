@@ -22,6 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fdic  # noqa: E402
+import changes  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "data", "failures.json")
@@ -32,6 +33,33 @@ def slugify(name):
     s = s.replace("&", " and ")
     s = re.sub(r",?\s+(fsb|n\.?a\.?|inc\.?)$", "", s, flags=re.I)
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def money(m):
+    return f"${m/1000:.1f}B" if m >= 1000 else f"${m:.1f}M"
+
+
+def log_changes(prev, row):
+    """One change-log line for a new closing, or for FDIC figures that moved."""
+    if not prev:
+        changes.add(f'Added {row["bank"]} of {row["city"]}, {row["state"]}, closed {fdic_date(row["closed"])}, '
+                    f'to the failure list.', "Data")
+        return
+    moved = []
+    for key, label in (("assets_m", "assets"), ("deposits_m", "deposits"), ("est_cost_m", "the FDIC's estimated cost")):
+        a, b = prev.get(key), row.get(key)
+        if a is not None and b is not None and round(a, 1) != round(b, 1):
+            moved.append(f"{label} from {money(a)} to {money(b)}")
+        elif a is None and b is not None:
+            moved.append(f"{label} of {money(b)} added")
+    if moved:
+        changes.add(f'Updated {row["bank"]} in the failure list with the FDIC\'s newest figures: '
+                    + ", ".join(moved) + ".", "Data")
+
+
+def fdic_date(s):
+    from datetime import date
+    return date.fromisoformat(s).strftime("%b %-d, %Y")
 
 
 def main():
@@ -85,6 +113,7 @@ def main():
             row["gaps"] = missing
         row["fdic_confirmed"] = True
         new_rows.append(row)
+        log_changes(prev, row)
         if not prev:
             added.append(row)
 

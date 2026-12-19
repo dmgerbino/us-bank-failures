@@ -23,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fdic  # noqa: E402
+import changes  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "data", "failures.json")
@@ -34,6 +35,16 @@ STOP = {"the", "bank", "savings", "and", "trust", "of", "national", "federal", "
 
 def words(s):
     return {w for w in re.sub(r"[^a-z0-9 ]", " ", s.lower()).split() if w not in STOP}
+
+
+KIND_WORDS = {"failed-bank-review": "failed bank review", "depth-review": "in-depth review",
+              "material-loss-review": "material loss review"}
+
+
+def log_review(f, rec):
+    who = "Treasury" if rec.get("office") == "Treasury OIG" else "FDIC"
+    changes.add(f'Linked the {who} inspector general\'s {KIND_WORDS[rec["kind"]]} of {f["bank"]} '
+                f'to the failure list.', "Data")
 
 
 def main():
@@ -79,6 +90,7 @@ def main():
         f.setdefault("oig_reviews", []).append(rec)
         new += 1
         print(json.dumps({"new_review": f["bank"], "slug": f.get("slug"), **rec}))
+        log_review(f, rec)
     new += treasury(fails)
     with open(PATH, "w") as fh:
         json.dump(fails, fh, indent=2, ensure_ascii=False)
@@ -118,6 +130,7 @@ def treasury(fails):
         f.setdefault("oig_reviews", []).append(rec)
         new += 1
         print(json.dumps({"new_review": f["bank"], "slug": f.get("slug"), **rec}))
+        log_review(f, rec)
     return new
 
 

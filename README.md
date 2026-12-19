@@ -13,6 +13,7 @@ Live site: https://dmgerbino.github.io/us-bank-failures/ (GitHub Pages, branch `
   - `data.json` — facts table and quarterly series; `data.csv` is generated from it.
   - `og.json` + `og.png` — the bank's share card figures and image.
 - `data/failures.json` — every U.S. failure, with or without a report. It drives the home and year lists and the home card's count. Add each closing here first. `fdic_confirmed: false` marks a closing reported in the news but not yet on the FDIC failed bank list.
+- `data/changes.json` — the change log: one dated line, in plain words, for every change to the site, from a new report down to a typography fix. `changes/index.html` shows it (generated), and every page's footer links to it.
 - `reports.json` — published reports (slug, year, bank, closed, headline, added, updated, preliminary).
 - `og.png` — home share card with the current year's failure count. Re-rendered on every publish.
 - `assets/d3.min.js` — vendored D3 7.8.5. `publish.py` swaps any CDN D3 tag for this file, so old reports keep working.
@@ -31,7 +32,21 @@ The `bank-failures` skill runs these steps. Data comes from the FDIC: the failed
 5. `python3 scripts/verify.py --dir <year>/<slug>` — recomputes every metric independently, rejects typed numbers in the narrative, and checks the page carries exactly the data. Must print PASS.
 6. `python3 scripts/publish.py add --slug <slug> --dir <year>/<slug> [--preliminary]` — method section, CSV, share card, home and year pages.
 7. `python3 scripts/check_layout.py <year>/<slug>` — every line must read PASS.
-8. Commit and push to `main`.
+8. `python3 scripts/publish.py check` — must print PASS (see Change log below). Then commit and push to `main`.
+
+## Change log
+
+Every change to the published site gets a line in `data/changes.json`, dated in Eastern time, shown at `/changes/` and linked from the footer of every page: home, year pages, each report and each recap.
+
+- `publish.py add` logs its own line: "Added a report on …", "Marked the … report final after review", or "Updated the … report". On a refresh, say what changed: `--change "The Nano Banc report now cites the FDIC inspector general's review."`
+- `fetch_failures.py` logs each new closing it adds to the failure list and any FDIC asset, deposit or cost figure that moves. `fetch_oig.py` logs each inspector general review it links.
+- Anything else (a template, a style, a recap, a correction, a data fix) gets a line by hand, which also rebuilds the Changes page:
+  `python3 scripts/publish.py log --area Site "Made the chart year labels larger on phones."`
+  Areas: Report, Recap, Site, Data, Method. `--link 2026/nano-banc/ --link-text "Nano Banc"` puts a link on words in the line. `build` and `og` take `--change` and `--area` too.
+- `python3 scripts/publish.py check` before every commit fails when site files changed (in the working tree or in commits not yet pushed) and `data/changes.json` didn't, or when the Changes page is out of date. Changes to `README.md` and `skill/` alone don't need a line.
+- `publish.py build` adds the footer link to recap pages built elsewhere (`recap/<year>/index.html`), so rebuild after copying a recap in.
+
+Write lines for readers: what changed and what it means, in plain American English, one or two sentences. Log only what was actually done.
 
 ## Theme
 

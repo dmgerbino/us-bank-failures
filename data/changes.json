@@ -1,0 +1,225 @@
+[
+  {
+    "date": "2026-12-19",
+    "area": "Site",
+    "text": "Added this change log, with a link to it in the footer of every page."
+  },
+  {
+    "date": "2026-12-17",
+    "area": "Recap",
+    "text": "Published the 2026 banking failures recap and 2027 watch: every bank and credit union failure of 2025 and 2026, the lesson in each, and how many institutions fit the same warning signs now.",
+    "link": {
+      "text": "2026 banking failures recap and 2027 watch",
+      "url": "recap/2026/"
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "area": "Site",
+    "text": "Added a link to the recap at the top of the home page."
+  },
+  {
+    "date": "2026-12-17",
+    "area": "Data",
+    "text": "Refreshed the failure list with the FDIC's newest figures. Assets and deposits for United Fidelity Bank, Nano Banc and Tioga-Franklin Savings Bank now come from each bank's last call report before it failed, the same measure the other banks use, so the 2026 total on the home page and the 2026 page went from $7.3B to $7.4B."
+  },
+  {
+    "date": "2026-12-17",
+    "area": "Data",
+    "text": "Updated five FDIC cost estimates in the failure list to the FDIC's latest: The Santa Anna National Bank from $9.8M to $12.4M, Metropolitan Capital Bank & Trust from $19.6M to $18.6M, Pulaski Savings Bank from $31.9M to $31.6M, Nano Banc from $114.0M to $114.1M and Tioga-Franklin Savings Bank from $5.5M to $5.4M. The bank reports still show the estimate from when each was published."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Opened the site with its first report, on Nano Banc, published as preliminary for review.",
+    "link": {
+      "text": "Nano Banc",
+      "url": "2026/nano-banc/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Fixed chart labels that overlapped. A note that would run into other text now moves or is left off, chart margins fit their labels, year labels thin out on narrow screens, and charts redraw once the web fonts load."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Method",
+    "text": "Added a layout check that tests every report at four screen widths, from phone to desktop, in light and dark mode, before it is published."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Added the author's name and the publish and update dates to every page, so search engines and social sites can show them."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Every page now opens in dark mode. Light mode appears only when a reader picks it with the toggle, and the choice carries across the site. The home and year pages got the same toggle as the reports."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Method",
+    "text": "Rebuilt the site on FDIC data. The failure list now comes from the FDIC's failed bank list, each report's figures come from the bank's own call reports, and every figure is recomputed independently before it is published."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Data",
+    "text": "Added the two 2025 failures, Pulaski Savings Bank and The Santa Anna National Bank, to the failure list, with a page for 2025.",
+    "link": {
+      "text": "page for 2025",
+      "url": "2025/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Rebuilt the Nano Banc report from the bank's own call reports. The first version took several figures from an outside analysis that turned out wrong: the worst quarter, the path of the bank's capital, the peak in brokered deposits and its total losses.",
+    "link": {
+      "text": "Nano Banc report",
+      "url": "2026/nano-banc/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Method",
+    "text": "Data checks now tell apart a gap in equity that looks like a dividend from one the call report doesn't explain. Only the second kind appears as a data note."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "For banks that use the community bank leverage ratio, the capital chart now shows that framework's 9% well-capitalized line."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Marked the Nano Banc report final after review."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on United Fidelity Bank, fsb, closed Nov 27, 2026, published as preliminary for review.",
+    "link": {
+      "text": "United Fidelity Bank, fsb",
+      "url": "2026/united-fidelity-bank/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Method",
+    "text": "Reports gained more figures to draw on: the loan mix, the prior quarter's numbers, negative margins and yearly noninterest income."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Share cards now measure text in the Inter font, so long bank and buyer names fit."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Marked the United Fidelity Bank report final after review."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Reports now add a note when the FDIC's cost estimate has moved more than 10% from its closing-day figure, and use the latest estimate."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Very small dollar amounts now show in thousands, such as $67,000, and a timeline event known only by its year shows just the year."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "The lowest label at the end of a chart line now stays clear of the year labels under the chart, on the Nano Banc and United Fidelity Bank reports and every report after them."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on Pulaski Savings Bank, closed Jan 17, 2025.",
+    "link": {
+      "text": "Pulaski Savings Bank",
+      "url": "2025/pulaski-savings-bank/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on The Santa Anna National Bank, closed Jun 27, 2025.",
+    "link": {
+      "text": "The Santa Anna National Bank",
+      "url": "2025/santa-anna-national-bank/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on Metropolitan Capital Bank & Trust, closed Jan 30, 2026.",
+    "link": {
+      "text": "Metropolitan Capital Bank & Trust",
+      "url": "2026/metropolitan-capital-bank-and-trust/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on Community Bank and Trust - West Georgia, closed May 1, 2026.",
+    "link": {
+      "text": "Community Bank and Trust - West Georgia",
+      "url": "2026/community-bank-and-trust-west-georgia/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on Kentland Federal Savings and Loan Association, closed Jul 10, 2026.",
+    "link": {
+      "text": "Kentland Federal Savings and Loan Association",
+      "url": "2026/kentland-federal-savings-and-loan-association/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on Small Business Bank, closed Jul 17, 2026.",
+    "link": {
+      "text": "Small Business Bank",
+      "url": "2026/small-business-bank/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "Added a report on Tioga-Franklin Savings Bank, closed Aug 21, 2026, published as preliminary for review.",
+    "link": {
+      "text": "Tioga-Franklin Savings Bank",
+      "url": "2026/tioga-franklin-savings-bank/"
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Site",
+    "text": "Rebuilt the home page, the year pages and the share cards to list the new reports."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Report",
+    "text": "The Tioga-Franklin Savings Bank report now cites the FDIC inspector general's review of the failure directly, and is marked final."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Method",
+    "text": "Added a check for inspector general reviews of each failure, from the FDIC and the Treasury, so a report can be updated to cite a review when one comes out."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Data",
+    "text": "Linked six inspector general reviews to five failures in the failure list: Pulaski Savings Bank (two), The Santa Anna National Bank, Metropolitan Capital Bank & Trust, Community Bank and Trust - West Georgia and Tioga-Franklin Savings Bank."
+  },
+  {
+    "date": "2026-11-28",
+    "area": "Method",
+    "text": "Wrote down the build steps, and the rules learned while building the 2025 and 2026 reports, in the site's code repository."
+  }
+]
